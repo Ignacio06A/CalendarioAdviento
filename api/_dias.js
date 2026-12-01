@@ -18,7 +18,7 @@ export const ZONA = "America/Costa_Rica";
 export const ANIO = 2026;
 
 export const DIAS = [
-  { tipo: "digital", titulo: "Empieza la cuenta regresiva", texto: "Hice esto para que cada día de diciembre sepas cuánto te quiero. (Escribe aquí tu mensaje.)" },
+  { tipo: "digital", titulo: "Empieza la cuenta regresiva", texto: "Hice esto porque quería darte un pequeño regalo, un calendario de adviento. \nEste primer día me gustaría que lo veas un poco y me cuentes que te parece la idea, que lo explores un poco. Te amo un poquito mucho mi niña hermosa, te amo con todo mi corazón." },
   { tipo: "fisico",  titulo: "Algo dulce", texto: "Busca el paquete número 2. Pista: está donde guardas algo que usas cada mañana." },
   { tipo: "digital", titulo: "Nuestra canción", texto: "Cada vez que la escucho pienso en ti.", enlace: "https://open.spotify.com/", boton: "Escuchar" },
   { tipo: "vale",    titulo: "Vale por un masaje", texto: "Canjeable cuando quieras. Sin quejas de mi parte." },
