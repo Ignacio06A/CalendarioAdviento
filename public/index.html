@@ -565,7 +565,7 @@
   <svg viewBox="0 0 1000 56" preserveAspectRatio="none"><path id="cable"></path></svg>
 </div>
 
-<div id="intro">
+<div id="intro" hidden>
   <p class="intro-titulo">Tienes una carta</p>
   <div class="sobre">
     <div class="sobre-fondo"><div class="sobre-forro"></div></div>
@@ -733,8 +733,10 @@
   // Orden desordenado, como un calendario de adviento de verdad
   const ORDEN = [7,15,2,22,11,19,4,13,24,9,1,17,20,6,14,3,10,23,18,5,12,21,8,16];
 
+  // Qué puertas ya abrió: lo guarda el SERVIDOR (no este navegador), así se ve igual en todos sus dispositivos
   let abiertas = [];
-  try { abiertas = JSON.parse(localStorage.getItem(CLAVE)) || []; } catch {}
+  try { localStorage.removeItem(CLAVE); } catch {} // limpia lo que guardaban versiones anteriores
+  const conClave = (ruta) => ruta + (claveURL ? (ruta.includes("?") ? "&" : "?") + "clave=" + encodeURIComponent(claveURL) : "");
 
   // El SERVIDOR decide qué días están abiertos (cambiar la fecha del dispositivo no sirve)
   let DATOS = {};        // días desbloqueados, con su contenido
@@ -783,21 +785,27 @@
   }
 
   /* ---------- Pedir los días al servidor ---------- */
-  let reintento;
+  let reintento, entradaDecidida = false;
   async function cargar() {
     clearTimeout(reintento);
     try {
-      const r = await fetch("/api/dias" + (claveURL ? "?clave=" + encodeURIComponent(claveURL) : ""), { cache: "no-store" });
+      const r = await fetch(conClave("/api/dias"), { cache: "no-store" });
       if (!r.ok) throw new Error("HTTP " + r.status);
       const datos = await r.json();
       servidor = datos;
       DATOS = datos.dias || {};
       prueba = Boolean(datos.prueba);
+      // En modo prueba se recuerdan solo mientras la página esté abierta
+      abiertas = [...new Set([...(prueba ? [] : datos.abiertas || []), ...abiertas])].filter((n) => DATOS[n]);
       desfase = datos.ahora - Date.now();
       if (datos.claveIncorrecta) avisar("Esa clave de prueba no es correcta");
       actualizar();
       reloj();
+      // La primera vez que responde el servidor se decide si mostrar la entrada
+      if (!entradaDecidida) { entradaDecidida = true; iniciarEntrada(!datos.entradaVista); }
     } catch {
+      // Sin conexión no se muestra la entrada: se ve el calendario con el aviso
+      if (!entradaDecidida) { entradaDecidida = true; iniciarEntrada(false); }
       $("estado").textContent = location.protocol === "file:"
         ? "Abre el calendario desde su enlace de internet 💌"
         : "No pude conectarme… lo intento de nuevo en un momento";
@@ -853,7 +861,12 @@
     const yaAbierta = b.classList.contains("abierta");
     if (!abiertas.includes(n)) {
       abiertas.push(n);
-      try { localStorage.setItem(CLAVE, JSON.stringify(abiertas)); } catch {}
+      fetch(conClave("/api/abrir"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ dia: n }),
+        keepalive: true,
+      }).catch(() => {});
     }
     actualizar();
     ultimoFoco = b;
@@ -880,7 +893,7 @@
 
   // Sonidos sintetizados (no necesitan archivos)
   // Volumen general de los efectos de sonido: 0 = mudo, 1 = el original
-  const VOLUMEN = 0.4;
+  const VOLUMEN = 0.1;
   let audioCtx = null;
   function sonido(tipo) {
     try {
@@ -1726,18 +1739,17 @@
     addEventListener("keydown", derretir);
   }
 
-  /* ---------- Sobre de entrada ---------- */
-  (function sobre() {
+  /* ---------- Entrada: cristal empañado + sobre ---------- */
+  // Se muestra solo hasta que ella abre la carta (lo recuerda el servidor, en todos sus dispositivos)
+  function iniciarEntrada(mostrar) {
     const intro = $("intro");
     const revelar = () => {
       $("principal").inert = false;
       document.body.classList.add("revelado");
       setTimeout(iniciarTitulo, 500);
     };
-    // Se muestra cada vez que abre la página en una pestaña nueva (no al recargar).
-    let mostrar = true;
-    try { mostrar = !sessionStorage.getItem(CLAVE + "-sobre"); } catch {}
     if (!mostrar) { intro.remove(); revelar(); return; }
+    intro.hidden = false;
 
     const nombre = CONFIG.nombre || "Para ti";
     $("intro-nombre").textContent = nombre;
@@ -1756,7 +1768,7 @@
       setTimeout(() => intro.remove(), 1100);
     }
     $("lacre").onclick = () => {
-      try { sessionStorage.setItem(CLAVE + "-sobre", "1"); } catch {}
+      fetch(conClave("/api/entrada"), { method: "POST", keepalive: true }).catch(() => {});
       if (reducido) { terminar(); return; }
       intro.classList.add("abriendo");
       confeti();
@@ -1767,7 +1779,7 @@
       }, 1200);
       setTimeout(terminar, 6000);
     };
-  })();
+  }
 
   /* ---------- Confeti de corazones y estrellas ---------- */
   function confeti() {

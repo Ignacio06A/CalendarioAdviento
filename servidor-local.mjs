@@ -4,6 +4,8 @@
 //   CLAVE_PRUEBA=tu-clave-secreta     -> abre http://localhost:3000/?clave=tu-clave-secreta
 //   FECHA_SIMULADA=2026-12-10T08:00:00-06:00   -> finge que es otra fecha (solo aquí)
 // Si cambias api/_dias.js, detén el servidor (Ctrl+C) y vuelve a iniciarlo.
+// Lo abierto se guarda en memoria (se borra al reiniciar), salvo que pongas en .env.local
+// KV_REST_API_URL y KV_REST_API_TOKEN de tu base de datos de Vercel.
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
@@ -27,14 +29,19 @@ const TIPOS = {
   ".json": "application/json", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
   ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml", ".ico": "image/x-icon",
 };
-const API = { "/api/dias": "./api/dias.js", "/api/foto": "./api/foto.js" };
+const API = { "/api/dias": "./api/dias.js", "/api/foto": "./api/foto.js", "/api/abrir": "./api/abrir.js", "/api/entrada": "./api/entrada.js" };
 
 http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://localhost:" + PUERTO);
     if (API[url.pathname]) {
-      const { GET } = await import(API[url.pathname]);
-      const r = await GET(new Request(url));
+      const modulo = await import(API[url.pathname]);
+      const manejar = modulo[req.method];
+      if (!manejar) { res.writeHead(405).end(); return; }
+      const partes = [];
+      for await (const parte of req) partes.push(parte);
+      const cuerpo = partes.length ? Buffer.concat(partes) : undefined;
+      const r = await manejar(new Request(url, { method: req.method, headers: { "content-type": req.headers["content-type"] || "" }, body: cuerpo }));
       res.writeHead(r.status, Object.fromEntries(r.headers));
       res.end(Buffer.from(await r.arrayBuffer()));
       return;
