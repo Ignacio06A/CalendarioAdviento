@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bocetos: cómo decorar las puertitas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root { --oro:#f2c66d; --oro2:#b8862f; --crema:#fff6e6; --rojo:#b3243a; --rojo2:#6e1022; --glaseado:#fbf7f0; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; color:var(--crema); font-family:"Cormorant Garamond", Georgia, serif;
+    background:radial-gradient(ellipse 80% 50% at 50% -5%, rgba(80,110,220,.45), transparent 70%), linear-gradient(180deg, #060b1f, #101a44 60%, #1b2b5c);
+    background-attachment:fixed; overflow-x:hidden;
+  }
+  header { text-align:center; padding:28px 16px 8px; }
+  header h1 { margin:0; font:400 clamp(2.4rem, 7vw, 3.6rem)/1.2 "Great Vibes", cursive; color:var(--oro); }
+  header p { margin:4px 0 18px; font-style:italic; opacity:.8; }
+  .pestanas { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+  .pestanas button {
+    padding:10px 20px; border-radius:99px; border:1px solid rgba(242,198,109,.4); background:rgba(255,255,255,.06);
+    color:var(--crema); font:700 1.05rem "Cormorant Garamond", serif; cursor:pointer;
+  }
+  .pestanas button.activa { background:var(--oro); color:#3a2208; border-color:var(--oro); }
+  .op { display:none; padding:40px 14px 90px; }
+  .op.activa { display:block; }
+  .nota { max-width:640px; margin:0 auto 34px; text-align:center; font-style:italic; font-size:1.1rem; opacity:.85; }
+  .num { font:400 clamp(1.3rem, 3.6vw, 2rem)/1 "Great Vibes", cursive; }
+  @keyframes titilar { from { opacity:.35; } to { opacity:1; } }
+  @keyframes humo { from { transform:translate(0,0) scale(.5); opacity:.7; } to { transform:translate(-14px,-60px) scale(1.8); opacity:0; } }
+  @keyframes llama { to { transform:translateX(-50%) scale(.85, 1.12) rotate(4deg); } }
+
+  /* ================= 1) CASITA DE JENGIBRE ================= */
+  .casa { position:relative; width:min(900px, 100%); margin:0 auto; }
+  .techo { position:relative; z-index:3; display:block; width:100%; height:auto; margin-bottom:-4%; overflow:visible; filter:drop-shadow(0 10px 12px rgba(0,0,0,.45)); }
+  .techo .humo { transform-box:fill-box; transform-origin:center; animation:humo 5s ease-out infinite; }
+  .techo .foco { animation:titilar 1.3s ease-in-out infinite alternate; }
+
+  .fachada {
+    position:relative; z-index:2; width:90%; margin:0 auto; padding:7% 9% 0;
+    background:
+      radial-gradient(circle, rgba(70,30,5,.25) 1px, transparent 1.6px) 0 0 / 9px 9px,
+      radial-gradient(circle, rgba(255,220,170,.12) 1px, transparent 1.8px) 4px 5px / 13px 13px,
+      radial-gradient(ellipse at 50% 30%, #c98345, #9a5a2a 70%, #7b4420);
+    box-shadow:0 40px 70px rgba(0,0,0,.55), inset 0 0 60px rgba(70,30,5,.55);
+  }
+  /* Bastones de caramelo a los lados */
+  .baston { position:absolute; top:0; bottom:0; width:6.5%; z-index:2; border-radius:8px;
+    background:repeating-linear-gradient(-45deg, #fff 0 10px, #d9253f 10px 20px);
+    box-shadow:inset -6px 0 8px rgba(0,0,0,.25), inset 4px 0 6px rgba(255,255,255,.6), 0 6px 12px rgba(0,0,0,.35); }
+  .baston.izq { left:-1%; } .baston.der { right:-1%; }
+  .baston::before { /* menta en la punta */
+    content:""; position:absolute; left:50%; top:-14px; width:180%; aspect-ratio:1; transform:translateX(-50%); border-radius:50%;
+    background:conic-gradient(#d9253f 0 30deg, #fff 30deg 60deg, #d9253f 60deg 90deg, #fff 90deg 120deg, #d9253f 120deg 150deg, #fff 150deg 180deg, #d9253f 180deg 210deg, #fff 210deg 240deg, #d9253f 240deg 270deg, #fff 270deg 300deg, #d9253f 300deg 330deg, #fff 330deg);
+    box-shadow:0 0 0 3px #fff, 0 4px 8px rgba(0,0,0,.4);
+  }
+  .piso { display:grid; grid-template-columns:repeat(6, 1fr); gap:clamp(8px, 2.2vw, 22px); }
+  @media (max-width:640px) { .piso { grid-template-columns:repeat(3, 1fr); } }
+  /* Cornisa de glaseado con gomitas entre pisos */
+  .cornisa { position:relative; height:26px; margin:14px -9% 20px; }
+  .cornisa::before { content:""; position:absolute; left:0; right:0; top:0; height:10px; background:var(--glaseado); border-radius:6px; box-shadow:0 3px 4px rgba(0,0,0,.25); }
+  .cornisa::after { content:""; position:absolute; left:0; right:0; top:8px; height:14px;
+    background:radial-gradient(circle at 50% 0, var(--glaseado) 8px, transparent 8.5px) 0 0 / 22px 14px repeat-x; }
+  .gomitas { position:absolute; left:4%; right:4%; top:-7px; display:flex; justify-content:space-between; z-index:1; }
+  .gomitas i { width:12px; height:10px; border-radius:50% 50% 30% 30%; box-shadow:inset -2px -2px 3px rgba(0,0,0,.25), inset 2px 2px 2px rgba(255,255,255,.5); }
+
+  .ventana { position:relative; aspect-ratio:3/4; perspective:500px; }
+  .marco-v {
+    position:absolute; inset:0; border-radius:50% 50% 8px 8px / 30% 30% 8px 8px; overflow:hidden;
+    border:6px solid var(--glaseado); box-shadow:0 0 0 2px #e6d9c2, inset 0 0 0 2px rgba(0,0,0,.15), 0 8px 12px rgba(0,0,0,.4);
+  }
+  .marco-v::after { /* puntitos de glaseado en el arco */
+    content:""; position:absolute; inset:-2px; border-radius:inherit; pointer-events:none;
+    border:3px dotted rgba(255,255,255,.95);
+  }
+  .cuarto { position:absolute; inset:0; }
+  .cuarto.lampara { background:repeating-linear-gradient(90deg, #f4d9a0 0 8px, #efc985 8px 16px); }
+  .cuarto.lampara::before { content:""; position:absolute; left:50%; top:22%; width:26%; aspect-ratio:1; transform:translateX(-50%); border-radius:50%; background:#fff8d8; box-shadow:0 0 22px 12px rgba(255,220,130,.9); }
+  .cuarto.lampara::after { content:""; position:absolute; left:20%; right:20%; bottom:0; height:22%; border-radius:6px 6px 0 0; background:#8a3a2a; }
+  .cuarto.chimenea { background:linear-gradient(180deg, #5a2a2e, #3a1c20); }
+  .cuarto.chimenea::before { content:""; position:absolute; left:18%; right:18%; bottom:0; height:46%; border-radius:4px 4px 0 0; background:#7d6a5e; box-shadow:inset 0 0 0 4px #5d4c42; }
+  .cuarto.chimenea::after { content:""; position:absolute; left:32%; right:32%; bottom:4%; height:26%; border-radius:50% 50% 10% 10%; background:radial-gradient(circle at 50% 80%, #fff3b0, #ff9f2e 45%, #d9401f 75%); box-shadow:0 0 28px 12px rgba(255,140,40,.6); animation:titilar .6s ease-in-out infinite alternate; }
+  .cuarto.arbol { background:radial-gradient(circle at 50% 70%, #3b2a5a, #1f1538); }
+  .cuarto.arbol::before { content:""; position:absolute; left:50%; bottom:10%; width:56%; height:66%; transform:translateX(-50%); background:linear-gradient(180deg, #2f8a63, #0f3a2b); clip-path:polygon(50% 0, 100% 100%, 0 100%); }
+  .cuarto.arbol::after { content:""; position:absolute; left:50%; bottom:22%; width:40%; height:40%; transform:translateX(-50%);
+    background:radial-gradient(circle, #ffd166 2px, transparent 2.6px) 0 0 / 9px 9px, radial-gradient(circle, #ff4d6a 2px, transparent 2.6px) 4px 5px / 11px 11px;
+    clip-path:polygon(50% 0, 100% 100%, 0 100%); animation:titilar 1s ease-in-out infinite alternate; }
+  .postigo {
+    position:absolute; top:0; bottom:0; width:50%; z-index:1; transition:transform 1s;
+    background:
+      radial-gradient(circle at 50% 30%, rgba(0,0,0,.35) 3px, transparent 3.5px),
+      linear-gradient(180deg, var(--c1), var(--c2));
+    box-shadow:inset 0 0 0 4px rgba(255,255,255,.18), inset 0 0 0 7px rgba(0,0,0,.12);
+  }
+  .postigo.izq { left:0; transform-origin:left center; border-right:1px solid rgba(0,0,0,.25); }
+  .postigo.der { right:0; transform-origin:right center; }
+  .postigo::after { /* corazoncito calado */
+    content:"❤"; position:absolute; left:50%; top:16%; transform:translateX(-50%); font-size:.75rem; color:rgba(40,10,10,.45);
+  }
+  .ventana.abierta .postigo.izq { transform:rotateY(-72deg); }
+  .ventana.abierta .postigo.der { transform:rotateY(72deg); }
+  .placa-num {
+    position:absolute; left:50%; bottom:14%; z-index:2; transform:translateX(-50%); min-width:52%; padding:3px 6px 1px; text-align:center;
+    border-radius:50%; background:radial-gradient(circle at 40% 30%, #fff3c4, #e8b95a 60%, #a8761f); color:#5a2a08;
+    box-shadow:0 2px 4px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .ventana.abierta .placa-num { bottom:auto; top:-12px; }
+  .jardinera { position:absolute; left:-10%; right:-10%; bottom:-12px; z-index:3; height:16px; border-radius:3px;
+    background:linear-gradient(180deg, #fff 0 45%, #6b3a1f 45%); box-shadow:0 4px 6px rgba(0,0,0,.35); }
+  .jardinera::after { content:""; position:absolute; left:12%; right:12%; top:-4px; height:8px;
+    background:radial-gradient(circle, #d9253f 2.4px, transparent 3px) 0 0 / 12px 8px, radial-gradient(ellipse, #1f6b48 4px, transparent 4.5px) 6px 0 / 12px 8px; }
+
+  .planta-baja { position:relative; display:flex; align-items:flex-end; justify-content:center; gap:5%; margin-top:6px; }
+  .puerta-casa { position:relative; width:clamp(90px, 18%, 140px); aspect-ratio:2/3; border-radius:50% 50% 0 0 / 34% 34% 0 0;
+    background:repeating-linear-gradient(90deg, #6b1d2a 0 14px, #5a1622 14px 16px); border:7px solid var(--glaseado); border-bottom:0;
+    box-shadow:0 0 0 2px #e6d9c2, inset 0 0 20px rgba(0,0,0,.4); }
+  .puerta-casa::after { content:""; position:absolute; right:14%; top:56%; width:10px; height:10px; border-radius:50%; background:radial-gradient(circle at 35% 35%, #fff3c4, var(--oro2)); }
+  .corona { position:absolute; left:50%; top:20%; width:52%; aspect-ratio:1; transform:translateX(-50%); border-radius:50%;
+    border:9px solid #1f6b48; box-shadow:inset 0 0 0 2px #2c8a5f, 0 0 0 2px #164d34; }
+  .corona::after { content:""; position:absolute; left:50%; bottom:-14px; width:26px; height:14px; transform:translateX(-50%);
+    background:radial-gradient(ellipse at 30% 50%, #d9253f 6px, transparent 6.5px), radial-gradient(ellipse at 70% 50%, #d9253f 6px, transparent 6.5px); }
+  .arbusto { width:clamp(50px, 12%, 90px); aspect-ratio:1.6; border-radius:50% 50% 12px 12px; background:radial-gradient(circle at 40% 30%, #2f8a63, #0f3a2b);
+    position:relative; box-shadow:inset 0 10px 0 -2px #fff; }
+  .arbusto::after { content:""; position:absolute; inset:20% 10% 10%;
+    background:radial-gradient(circle, #ffd166 2px, transparent 2.6px) 0 0 / 14px 12px, radial-gradient(circle, #6cc4ff 2px, transparent 2.6px) 7px 6px / 14px 12px;
+    animation:titilar 1.1s ease-in-out infinite alternate; }
+  .paleta { position:relative; width:6px; height:clamp(60px, 10vw, 90px); background:#fff; border-radius:3px; align-self:flex-end; }
+  .paleta::before { content:""; position:absolute; left:50%; top:-26px; width:46px; aspect-ratio:1; transform:translateX(-50%); border-radius:50%;
+    background:conic-gradient(#d9253f 0 45deg, #fff 45deg 90deg, #3f7be8 90deg 135deg, #fff 135deg 180deg, #d9253f 180deg 225deg, #fff 225deg 270deg, #3f7be8 270deg 315deg, #fff 315deg);
+    box-shadow:0 0 0 3px #fff, 0 4px 8px rgba(0,0,0,.4); }
+  .escalones { width:clamp(120px, 26%, 200px); height:22px; margin:0 auto; background:linear-gradient(180deg, #fff 0 30%, #d8cbb6 30% 50%, #fff 50% 70%, #cbbda5 70%); border-radius:4px; }
+  .suelo { height:46px; margin-top:-8px; border-radius:50%; background:radial-gradient(ellipse at 50% 30%, #fff, #dfe8ff); box-shadow:0 -8px 24px rgba(255,255,255,.25); }
+
+  /* ================= 2) MARCO DE MADERA ================= */
+  .marco-wrap { position:relative; width:min(900px, 100%); margin:0 auto; padding:0 clamp(26px, 6vw, 70px); }
+  .fronton { position:relative; z-index:3; display:block; width:78%; margin:0 auto -3.6%; height:auto; overflow:visible; filter:drop-shadow(0 8px 10px rgba(0,0,0,.5)); }
+  .guirnalda { position:absolute; z-index:4; left:-3%; top:-30px; width:106%; height:auto; overflow:visible; pointer-events:none; }
+  .guirnalda .foco { animation:titilar 1.2s ease-in-out infinite alternate; }
+  .marco {
+    position:relative; z-index:2; padding:clamp(22px, 4.6vw, 46px);
+    background:
+      repeating-linear-gradient(92deg, rgba(255,255,255,.035) 0 1px, transparent 1px 7px),
+      repeating-linear-gradient(88deg, rgba(0,0,0,.14) 0 2px, transparent 2px 13px),
+      linear-gradient(160deg, #6e3a1e, #4a230f 45%, #2d1407);
+    border-radius:10px;
+    box-shadow:
+      0 40px 80px rgba(0,0,0,.65),
+      inset 0 2px 0 rgba(255,255,255,.15), inset 0 0 0 3px #1f0e05,
+      inset 0 0 0 6px #c9952f, inset 0 0 0 8px #1f0e05,
+      inset 0 0 60px rgba(0,0,0,.5);
+  }
+  .perlas { position:absolute; inset:12px; border-radius:6px; pointer-events:none;
+    background:
+      radial-gradient(circle, #f6d58a 2.4px, transparent 3px) 0 0 / 11px 11px repeat-x,
+      radial-gradient(circle, #f6d58a 2.4px, transparent 3px) 0 100% / 11px 11px repeat-x,
+      radial-gradient(circle, #f6d58a 2.4px, transparent 3px) 0 0 / 11px 11px repeat-y,
+      radial-gradient(circle, #f6d58a 2.4px, transparent 3px) 100% 0 / 11px 11px repeat-y;
+  }
+  .pilastra { position:absolute; top:8%; bottom:6%; width:clamp(18px, 3.4vw, 34px); z-index:3; border-radius:4px;
+    background:repeating-linear-gradient(90deg, #5a2c14 0 4px, #7a4022 4px 6px, #3a1a0a 6px 9px);
+    box-shadow:inset 0 0 0 2px #c9952f, 0 6px 10px rgba(0,0,0,.5); }
+  .pilastra.izq { left:clamp(-10px, -1vw, -4px); } .pilastra.der { right:clamp(-10px, -1vw, -4px); }
+  .pilastra::before, .pilastra::after { content:""; position:absolute; left:-30%; right:-30%; height:16px; border-radius:4px;
+    background:linear-gradient(180deg, #fff3c4, #d9a845 50%, #8a5f1c); box-shadow:0 3px 5px rgba(0,0,0,.45); }
+  .pilastra::before { top:-8px; } .pilastra::after { bottom:-8px; }
+  .candelabro { position:absolute; top:44%; z-index:4; width:clamp(34px, 6vw, 56px); }
+  .candelabro.izq { left:clamp(-36px, -4vw, -20px); } .candelabro.der { right:clamp(-36px, -4vw, -20px); transform:scaleX(-1); }
+  .candelabro .llama { transform-box:fill-box; transform-origin:50% 100%; animation:titilar .7s ease-in-out infinite alternate; }
+
+  .rejilla-marco {
+    position:relative; display:grid; grid-template-columns:repeat(6, 1fr); gap:clamp(8px, 1.6vw, 14px); padding:clamp(10px, 2vw, 18px);
+    background:linear-gradient(180deg, #2a1408, #1b0c04); border-radius:6px;
+    box-shadow:inset 0 6px 18px rgba(0,0,0,.75), 0 0 0 2px #c9952f, 0 0 0 5px #3a1a0a, 0 0 0 7px #e2b55a;
+  }
+  @media (max-width:640px) { .rejilla-marco { grid-template-columns:repeat(4, 1fr); } }
+  .puertita { position:relative; aspect-ratio:3/4; perspective:500px; }
+  .hueco { position:absolute; inset:0; border-radius:4px; background:radial-gradient(circle at 50% 60%, #ffe3a0, #c9792e 45%, #3a1a0a 85%); box-shadow:inset 0 0 14px rgba(0,0,0,.7); }
+  .hoja-m {
+    position:absolute; inset:0; border-radius:4px; transform-origin:left center; transition:transform 1s;
+    display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:12% 0 14%;
+    background:radial-gradient(ellipse at 35% 20%, rgba(255,255,255,.22), transparent 55%), linear-gradient(160deg, var(--c1), var(--c2));
+    box-shadow:inset 0 0 0 2px #e2b55a, inset 0 0 0 6px rgba(0,0,0,.18), inset 0 0 0 7px rgba(242,198,109,.55), 0 3px 6px rgba(0,0,0,.5);
+  }
+  .puertita.abierta .hoja-m { transform:rotateY(-105deg); }
+  .motivo { width:34%; color:#f6d58a; filter:drop-shadow(0 1px 0 rgba(0,0,0,.4)); }
+  .motivo svg { display:block; width:100%; height:auto; }
+  .ovalo { min-width:58%; padding:4px 6px 2px; text-align:center; border-radius:50%;
+    background:radial-gradient(circle at 40% 30%, #fffaf0, #efe0c0); color:#7a1426; box-shadow:0 0 0 2px #c9952f, 0 2px 4px rgba(0,0,0,.4); }
+  .ovalo .num { font-size:clamp(1.1rem, 3vw, 1.7rem); }
+  .perilla { position:absolute; right:9%; top:52%; width:8px; height:8px; border-radius:50%; background:radial-gradient(circle at 35% 35%, #fff3c4, #8a5f1c); box-shadow:0 1px 2px rgba(0,0,0,.5); }
+  .faldon { position:relative; z-index:1; display:block; width:70%; height:auto; margin:-2px auto 0; filter:drop-shadow(0 8px 10px rgba(0,0,0,.5)); }
+
+  /* ================= 3) ESTANTERÍA ================= */
+  .estante {
+    position:relative; width:min(880px, 100%); margin:0 auto; padding:30px clamp(14px, 3vw, 30px) 20px; border-radius:14px;
+    background:repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 2px, transparent 2px 120px), linear-gradient(180deg, #3b2415, #2a180c);
+    box-shadow:0 30px 60px rgba(0,0,0,.55), inset 0 0 50px rgba(0,0,0,.5);
+  }
+  .guirnalda-pino { position:absolute; left:-10px; right:-10px; top:-18px; height:44px; z-index:3; }
+  .fila { position:relative; display:flex; align-items:flex-end; justify-content:space-around; gap:8px; padding:0 6px; min-height:112px; }
+  .tabla { height:16px; margin:0 -10px 26px; border-radius:3px; background:linear-gradient(180deg, #a26a3f, #7b4b28 60%, #5a3419); box-shadow:0 10px 14px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.2); }
+  .caja { position:relative; flex:0 1 13%; min-width:48px; max-width:118px; border-radius:4px 4px 2px 2px; display:grid; place-items:center; box-shadow:inset -8px 0 12px rgba(0,0,0,.25), 0 4px 6px rgba(0,0,0,.35); }
+  .caja::before { content:""; position:absolute; top:0; bottom:0; left:50%; width:14%; transform:translateX(-50%); background:linear-gradient(90deg, #b8862f, #ffe7a8, #b8862f); }
+  .caja::after { content:""; position:absolute; left:-5%; right:-5%; top:-6px; height:14px; border-radius:3px; background:inherit; filter:brightness(1.15); box-shadow:0 3px 4px rgba(0,0,0,.3); }
+  .caja .etiqueta { position:relative; z-index:1; padding:3px 8px 2px; border-radius:4px; background:#fff8ea; color:var(--rojo); transform:rotate(-6deg); box-shadow:0 2px 4px rgba(0,0,0,.35); }
+  .caja .etiqueta .num { font-size:clamp(1.1rem, 3vw, 1.6rem); }
+  .c-azul { background:linear-gradient(160deg, #3d79e0, #173d8f); } .c-rojo { background:linear-gradient(160deg, #d9405a, #7c1427); }
+  .c-verde { background:linear-gradient(160deg, #2f8a63, #0f3a2b); } .c-crema { background:linear-gradient(160deg, #fffaf0, #e3cfa6); } .c-oro { background:linear-gradient(160deg, #f8dc96, #b8862f); }
+  .vela { position:relative; width:clamp(12px, 2vw, 18px); height:46px; border-radius:3px 3px 2px 2px; background:linear-gradient(90deg, #f3ead8, #fffaf0 40%, #d9ccb0); }
+  .vela::before { content:""; position:absolute; left:50%; top:-20px; width:10px; height:18px; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; transform:translateX(-50%);
+    background:radial-gradient(circle at 50% 70%, #fff6c8, #ffbf3f 50%, rgba(255,120,30,.2) 75%); box-shadow:0 0 18px 6px rgba(255,190,80,.55); animation:llama 1.2s ease-in-out infinite alternate; }
+  .ramita { width:clamp(30px, 6vw, 54px); align-self:flex-end; }
+  @media (max-width:640px) { .vela, .ramita { display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>¿Cómo decoramos las puertitas?</h1>
+  <p>Bocetos para elegir. Ninguno cambia todavía tu calendario.</p>
+  <div class="pestanas">
+    <button data-op="casa" class="activa">1 · Casita de jengibre</button>
+    <button data-op="marco">2 · Marco de madera</button>
+    <button data-op="estante">3 · Estantería navideña</button>
+  </div>
+</header>
+
+<!-- ================= 1) CASITA ================= -->
+<section class="op activa" id="casa">
+  <p class="nota">Una casita de jengibre con bastones de caramelo, glaseado y gomitas. Cada ventana es un día: al abrirla, los postigos se abren y se ve una habitación distinta (aquí abiertas la 1, la 2 y la 3).</p>
+  <div class="casa">
+    <svg class="techo" viewBox="0 0 900 300" id="techo" aria-hidden="true"></svg>
+    <div class="fachada">
+      <div class="baston izq"></div><div class="baston der"></div>
+      <div id="pisos"></div>
+      <div class="planta-baja">
+        <div class="paleta"></div><div class="arbusto"></div>
+        <div class="puerta-casa"><div class="corona"></div></div>
+        <div class="arbusto"></div><div class="paleta"></div>
+      </div>
+    </div>
+    <div class="escalones"></div>
+    <div class="suelo"></div>
+  </div>
+</section>
+
+<!-- ================= 2) MARCO ================= -->
+<section class="op" id="marco">
+  <p class="nota">Un mueble antiguo tallado a mano: frontón con volutas doradas, guirnalda de pino, columnas, candelabros encendidos y puertitas esmaltadas con perilla de bronce (aquí abiertas la 1, la 2 y la 3).</p>
+  <div class="marco-wrap">
+    <svg class="fronton" viewBox="0 0 700 170" id="fronton" aria-hidden="true"></svg>
+    <div class="marco">
+      <svg class="guirnalda" viewBox="0 0 900 90" id="guirnalda" aria-hidden="true"></svg>
+      <div class="perlas"></div>
+      <div class="pilastra izq"></div><div class="pilastra der"></div>
+      <svg class="candelabro izq" viewBox="0 0 50 110" aria-hidden="true">
+        <defs><radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="25" cy="18" r="24" fill="url(#halo)"/>
+        <path class="llama" d="M25 4C29 12 31 18 25 24 19 18 21 12 25 4Z" fill="#ffcf5a"/><path d="M25 12C27 16 27 19 25 22 23 19 23 16 25 12Z" fill="#fff6c8"/>
+        <rect x="21" y="24" width="8" height="30" rx="2" fill="#fffaf0"/>
+        <path d="M14 56H36L32 62H18Z" fill="#d9a845"/><path d="M25 62V80Q25 96 44 98" stroke="#c9952f" stroke-width="4" fill="none"/><circle cx="44" cy="98" r="5" fill="#d9a845"/>
+      </svg>
+      <svg class="candelabro der" viewBox="0 0 50 110" aria-hidden="true">
+        <circle cx="25" cy="18" r="24" fill="url(#halo)"/>
+        <path class="llama" d="M25 4C29 12 31 18 25 24 19 18 21 12 25 4Z" fill="#ffcf5a"/><path d="M25 12C27 16 27 19 25 22 23 19 23 16 25 12Z" fill="#fff6c8"/>
+        <rect x="21" y="24" width="8" height="30" rx="2" fill="#fffaf0"/>
+        <path d="M14 56H36L32 62H18Z" fill="#d9a845"/><path d="M25 62V80Q25 96 44 98" stroke="#c9952f" stroke-width="4" fill="none"/><circle cx="44" cy="98" r="5" fill="#d9a845"/>
+      </svg>
+      <div class="rejilla-marco" id="rejilla-marco"></div>
+    </div>
+    <svg class="faldon" viewBox="0 0 600 90" id="faldon" aria-hidden="true"></svg>
+  </div>
+</section>
+
+<!-- ================= 3) ESTANTERÍA ================= -->
+<section class="op" id="estante">
+  <p class="nota">Las puertas son cajitas de regalo sobre repisas de madera, con etiquetas numeradas, ramitas de pino y velitas encendidas entre ellas.</p>
+  <div class="estante">
+    <svg class="guirnalda-pino" viewBox="0 0 900 44" preserveAspectRatio="none" aria-hidden="true" id="guirnalda-pino"></svg>
+    <div id="repisas"></div>
+  </div>
+</section>
+
+<script>
+  const ORDEN = [7,15,2,22,11,19,4,13,24,9,1,17,20,6,14,3,10,23,18,5,12,21,8,16];
+  const num = (n) => '<span class="num">' + n + '</span>';
+  const $ = (id) => document.getElementById(id);
+  const abiertas = [1, 2, 3];
+
+  document.querySelectorAll(".pestanas button").forEach((b) => b.onclick = () => {
+    document.querySelectorAll(".pestanas button, .op").forEach((e) => e.classList.remove("activa"));
+    b.classList.add("activa");
+    $(b.dataset.op).classList.add("activa");
+  });
+
+  /* ================= 1) CASITA ================= */
+  (function techo() {
+    let s = '<defs>' +
+      '<pattern id="galletas" width="40" height="26" patternUnits="userSpaceOnUse">' +
+        '<rect width="40" height="26" fill="#6e3a1c"/>' +
+        '<path d="M0 0a20 20 0 0 0 40 0" fill="#a8622f" stroke="#fbf7f0" stroke-width="2.5"/>' +
+        '<path d="M-20 13a20 20 0 0 0 40 0M20 13a20 20 0 0 0 40 0" fill="#97562a" stroke="#fbf7f0" stroke-width="2.5"/>' +
+        '<circle cx="20" cy="9" r="1.6" fill="#fbf7f0"/><circle cx="0" cy="22" r="1.6" fill="#fbf7f0"/><circle cx="40" cy="22" r="1.6" fill="#fbf7f0"/>' +
+      '</pattern>' +
+      '<pattern id="ladrillo" width="20" height="12" patternUnits="userSpaceOnUse"><rect width="20" height="12" fill="#a24e2e"/>' +
+        '<path d="M0 0H20M0 6H20M10 0V6M0 6V12M20 6V12" stroke="#f3e6d2" stroke-width="1.4"/></pattern>' +
+      '<radialGradient id="luz-atico"><stop offset="0" stop-color="#fff3c4"/><stop offset=".6" stop-color="#ffcf6a"/><stop offset="1" stop-color="#e08a2a"/></radialGradient>' +
+      '</defs>';
+    // Chimenea con humo
+    s += '<rect x="640" y="50" width="64" height="150" fill="url(#ladrillo)"/><rect x="630" y="38" width="84" height="18" rx="6" fill="#fbf7f0"/>' +
+      '<path d="M634 56q6 10 12 0t12 0 12 0 12 0 12 0 12 0" stroke="#fbf7f0" stroke-width="6" fill="none" stroke-linecap="round"/>';
+    for (let i = 0; i < 3; i++) s += '<circle class="humo" cx="672" cy="26" r="12" fill="#e3e9f5" style="animation-delay:-' + (i * 1.7) + 's"/>';
+    // Techo de galletas con glaseado
+    s += '<path d="M30 290L450 36 870 290Z" fill="url(#galletas)"/>';
+    s += '<path d="M450 20L886 284 870 300 450 46 30 300 14 284Z" fill="#fbf7f0"/>';
+    // Goteo de glaseado en el alero (dos aleros inclinados)
+    let gotas = "";
+    for (let k = 0; k <= 1; k++) for (let i = 1; i < 18; i++) {
+      const t = i / 18, x = k ? 450 + t * 420 : 450 - t * 420, y = 46 + t * 254, l = 6 + ((i * 7) % 11);
+      gotas += '<path d="M' + (x - 6) + " " + y + "q6 " + (l + 6) + " 12 0Z" + '" fill="#fbf7f0"/>';
+    }
+    s += gotas;
+    // Gomitas en la cumbrera y lucecitas en el alero
+    const tonos = ["#ff4d6a", "#ffd166", "#5ee0a0", "#6cc4ff", "#ff9ff3"];
+    for (let k = 0; k <= 1; k++) for (let i = 1; i < 14; i++) {
+      const t = i / 14, x = k ? 450 + t * 436 : 450 - t * 436, y = 30 + t * 264;
+      s += '<path d="M' + (x - 7) + " " + (y - 4) + "a7 7 0 0 1 14 0Z" + '" fill="' + tonos[(i + k) % 5] + '" stroke="rgba(0,0,0,.15)"/>';
+      s += '<circle class="foco" cx="' + x + '" cy="' + (y + 24) + '" r="4.5" fill="' + tonos[(i + k + 2) % 5] + '" style="animation-delay:-' + ((i * 0.33) % 1.3).toFixed(2) + 's;filter:drop-shadow(0 0 4px ' + tonos[(i + k + 2) % 5] + ')"/>';
+    }
+    // Ventana del ático con corona
+    s += '<circle cx="450" cy="170" r="44" fill="#fbf7f0"/><circle cx="450" cy="170" r="36" fill="url(#luz-atico)"/>' +
+      '<path d="M450 134V206M414 170H486" stroke="#fbf7f0" stroke-width="6"/>' +
+      '<circle cx="450" cy="170" r="48" fill="none" stroke="#1f6b48" stroke-width="10"/><circle cx="450" cy="170" r="48" fill="none" stroke="#2c8a5f" stroke-width="3" stroke-dasharray="3 7"/>' +
+      '<g fill="#d9253f"><circle cx="410" cy="150" r="4"/><circle cx="492" cy="160" r="4"/><circle cx="470" cy="214" r="4"/><circle cx="420" cy="204" r="4"/></g>' +
+      '<path d="M438 218c-14 2-18 14-8 14 6 0 8-6 8-14zm24 0c14 2 18 14 8 14-6 0-8-6-8-14z" fill="#d9253f"/><circle cx="450" cy="219" r="6" fill="#b3243a"/>' +
+      '<g fill="#fff"><circle cx="450" cy="30" r="16"/><circle cx="300" cy="122" r="12"/><circle cx="600" cy="122" r="12"/></g>';
+    $("techo").innerHTML = s;
+  })();
+
+  (function fachada() {
+    const colores = [["#7fb2ff", "#3f7be8"], ["#ff8fa3", "#d9405a"], ["#7fd6a8", "#2f8a63"], ["#ffd98a", "#e0a640"], ["#c9a8ff", "#8a5ad9"]];
+    const cuartos = { 1: "lampara", 2: "chimenea", 3: "arbol" };
+    const gomitas = () => '<div class="gomitas">' + Array.from({ length: 16 }, (_, i) =>
+      '<i style="background:' + ["#ff4d6a", "#ffd166", "#5ee0a0", "#6cc4ff", "#ff9ff3"][i % 5] + '"></i>').join("") + "</div>";
+    let h = "";
+    for (let f = 0; f < 4; f++) {
+      h += '<div class="piso">';
+      ORDEN.slice(f * 6, f * 6 + 6).forEach((n, i) => {
+        const [c1, c2] = colores[(i + f) % colores.length];
+        h += '<div class="ventana' + (abiertas.includes(n) ? " abierta" : "") + '" style="--c1:' + c1 + ";--c2:" + c2 + '">' +
+          '<div class="marco-v"><div class="cuarto ' + (cuartos[n] || "lampara") + '"></div>' +
+          '<div class="postigo izq"></div><div class="postigo der"></div></div>' +
+          '<div class="placa-num">' + num(n) + '</div><div class="jardinera"></div></div>';
+      });
+      h += '</div><div class="cornisa">' + gomitas() + "</div>";
+    }
+    $("pisos").innerHTML = h;
+  })();
+
+  /* ================= 2) MARCO ================= */
+  (function fronton() {
+    let s = '<defs><linearGradient id="oro-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c4"/><stop offset=".5" stop-color="#e2b55a"/><stop offset="1" stop-color="#8a5f1c"/></linearGradient>' +
+      '<linearGradient id="madera-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4022"/><stop offset="1" stop-color="#3a1a0a"/></linearGradient></defs>';
+    // Frontón arqueado de madera
+    s += '<path d="M20 170C20 120 120 104 220 96 270 40 430 40 480 96 580 104 680 120 680 170Z" fill="url(#madera-f)" stroke="#1f0e05" stroke-width="3"/>';
+    s += '<path d="M40 166C48 130 140 116 232 110 280 62 420 62 468 110 560 116 652 130 660 166" fill="none" stroke="url(#oro-f)" stroke-width="4"/>';
+    // Volutas doradas a ambos lados
+    const voluta = 'M0 0C30-30 80-30 96 0 106 20 84 40 64 28 48 18 58 0 72 6M96 0C120 -10 150 0 170 20';
+    s += '<path d="' + voluta + '" transform="translate(120 140) scale(1 -1)" fill="none" stroke="url(#oro-f)" stroke-width="5" stroke-linecap="round"/>';
+    s += '<path d="' + voluta + '" transform="translate(580 140) scale(-1 -1)" fill="none" stroke="url(#oro-f)" stroke-width="5" stroke-linecap="round"/>';
+    s += '<g fill="url(#oro-f)"><circle cx="190" cy="132" r="5"/><circle cx="510" cy="132" r="5"/></g>';
+    // Medallón con estrella
+    s += '<circle cx="350" cy="92" r="40" fill="url(#oro-f)"/><circle cx="350" cy="92" r="33" fill="#1b2a5e"/>' +
+      '<circle cx="350" cy="92" r="33" fill="none" stroke="#f6d58a" stroke-width="1.5" stroke-dasharray="2 4"/>' +
+      '<path d="M350 66l7 15 17 2-12 12 3 17-15-8-15 8 3-17-12-12 17-2z" fill="#ffd76a" stroke="#fff3c4"/>' +
+      '<g fill="#fff"><ellipse cx="350" cy="52" rx="30" ry="9"/><ellipse cx="230" cy="96" rx="34" ry="8"/><ellipse cx="470" cy="96" rx="34" ry="8"/>' +
+      '<ellipse cx="90" cy="128" rx="40" ry="8"/><ellipse cx="610" cy="128" rx="40" ry="8"/></g>';
+    $("fronton").innerHTML = s;
+
+    // Guirnalda de pino colgando con esferas y moño
+    let g = "";
+    const curva = (t) => 22 + Math.sin(t * Math.PI * 2) ** 2 * 14;
+    for (let i = 0; i <= 60; i++) {
+      const t = i / 60, x = 20 + t * 860, y = curva(t);
+      for (const a of [-0.9, 0.9, 2.3, -2.3]) g += '<path d="M' + x + " " + y + "l" + (Math.cos(a) * 16).toFixed(1) + " " + (Math.sin(a) * 12).toFixed(1) + '" stroke="' + (i % 2 ? "#1f6b48" : "#2c8a5f") + '" stroke-width="5" stroke-linecap="round"/>';
+    }
+    const colores = ["#d9405a", "#3f7be8", "#f2c66d", "#e8eef9"];
+    for (let i = 1; i < 12; i++) {
+      const t = i / 12, x = 20 + t * 860, y = curva(t);
+      if (i % 2) g += '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (y + 10) + '" stroke="#c9952f"/><circle cx="' + x + '" cy="' + (y + 17) + '" r="7.5" fill="' + colores[i % 4] + '"/><circle cx="' + (x - 2.5) + '" cy="' + (y + 14.5) + '" r="3" fill="#fff" opacity=".7"/>';
+      else g += '<circle class="foco" cx="' + x + '" cy="' + (y + 6) + '" r="4" fill="#ffd166" style="filter:drop-shadow(0 0 4px #ffd166);animation-delay:-' + (i * .2) + 's"/>';
+    }
+    g += '<g transform="translate(450 26) scale(.8)"><path d="M0 0C-30-26-64-12-50 8-40 20-14 12 0 0ZM0 0C30-26 64-12 50 8 40 20 14 12 0 0Z" fill="#e2b55a" stroke="#8a5f1c" stroke-width="2"/>' +
+      '<path d="M-4 4L-22 50-10 44-4 54 2 6ZM4 4L22 50 10 44 4 54-2 6Z" fill="#d9a845" stroke="#8a5f1c" stroke-width="1.5"/><circle r="9" fill="#c9952f" stroke="#8a5f1c" stroke-width="2"/></g>';
+    $("guirnalda").innerHTML = g;
+
+    // Faldón tallado con placa
+    $("faldon").innerHTML = '<defs><linearGradient id="oro-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c4"/><stop offset=".5" stop-color="#e2b55a"/><stop offset="1" stop-color="#8a5f1c"/></linearGradient></defs>' +
+      '<path d="M0 0H600L560 40C520 70 470 50 430 70 390 90 210 90 170 70 130 50 80 70 40 40Z" fill="#4a230f" stroke="#1f0e05" stroke-width="3"/>' +
+      '<path d="M40 10C80 40 130 24 170 48M560 10C520 40 470 24 430 48" stroke="url(#oro-p)" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+      '<rect x="220" y="20" width="160" height="40" rx="20" fill="url(#oro-p)" stroke="#8a5f1c" stroke-width="2"/>' +
+      '<text x="300" y="50" text-anchor="middle" font-family="Great Vibes, cursive" font-size="30" fill="#5a2a08">Para ti</text>';
+  })();
+
+  (function puertitas() {
+    const esmaltes = [["#8f1d33", "#4f0c1a"], ["#1d4f3a", "#0b2a1f"], ["#1f3a85", "#0c1a45"], ["#f4e6c8", "#cdb385"]];
+    const motivos = [
+      '<svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 16.3 6.2 19.8l1.6-6.6L2.6 8.8l6.8-.5z" fill="currentColor"/></svg>',
+      '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5l-2-2M12 5l2-2M12 19l-2 2M12 19l2 2"/></svg>',
+      '<svg viewBox="0 0 24 24"><path d="M12 13C8 6 3 7 3 10s4 3 9 3zm0 0c4-7 9-6 9-3s-4 3-9 3z" fill="currentColor"/><circle cx="10" cy="15" r="2.2" fill="#e8394f"/><circle cx="14" cy="15" r="2.2" fill="#e8394f"/><circle cx="12" cy="17.5" r="2.2" fill="#e8394f"/></svg>',
+      '<svg viewBox="0 0 24 24"><path d="M12 3c-4 0-6 3-6 7v5l-2 3h16l-2-3v-5c0-4-2-7-6-7z" fill="currentColor"/><circle cx="12" cy="20.5" r="2" fill="currentColor"/></svg>',
+    ];
+    $("rejilla-marco").innerHTML = ORDEN.map((n, i) => {
+      const [c1, c2] = esmaltes[i % 4];
+      const crema = i % 4 === 3;
+      return '<div class="puertita' + (abiertas.includes(n) ? " abierta" : "") + '"><div class="hueco"></div>' +
+        '<div class="hoja-m" style="--c1:' + c1 + ";--c2:" + c2 + '"><span class="motivo"' + (crema ? ' style="color:#b8862f"' : "") + ">" + motivos[(i + Math.floor(i / 6)) % 4] + "</span>" +
+        '<span class="ovalo">' + num(n) + '</span><span class="perilla"></span></div></div>';
+    }).join("");
+  })();
+
+  /* ================= 3) ESTANTERÍA ================= */
+  (function estante() {
+    const tonos = ["c-azul", "c-rojo", "c-verde", "c-crema", "c-oro"];
+    const ramita = '<svg class="ramita" viewBox="0 0 50 40"><path d="M2 38C14 30 30 22 48 6" stroke="#5a3a22" stroke-width="2" fill="none"/>' +
+      Array.from({ length: 9 }, (_, i) => { const x = 6 + i * 4.6, y = 35 - i * 3.3; return '<path d="M' + x + " " + y + "l-5 -7M" + x + " " + y + 'l7 -3" stroke="#2c8a5f" stroke-width="2.2" stroke-linecap="round"/>'; }).join("") +
+      '<circle cx="22" cy="24" r="3" fill="#d9405a"/><circle cx="27" cy="22" r="2.6" fill="#d9405a"/></svg>';
+    let h = "";
+    for (let f = 0; f < 4; f++) {
+      h += '<div class="fila">' + (f % 2 ? '<div class="vela"></div>' : ramita);
+      ORDEN.slice(f * 6, f * 6 + 6).forEach((n, i) => {
+        const alto = [74, 92, 66, 84, 78, 98][(i + f) % 6];
+        h += '<div class="caja ' + tonos[(i + f * 2) % tonos.length] + '" style="height:' + alto + 'px"><span class="etiqueta">' + num(n) + "</span></div>";
+        if (i === 2) h += f % 2 ? ramita : '<div class="vela"></div>';
+      });
+      h += (f % 2 ? ramita : '<div class="vela"></div>') + '</div><div class="tabla"></div>';
+    }
+    $("repisas").innerHTML = h;
+    let g = '<path d="M0 10Q225 44 450 14T900 10" stroke="#1e6b48" stroke-width="16" fill="none" stroke-linecap="round"/>';
+    for (let i = 0; i < 46; i++) {
+      const x = i * 20, y = 10 + 16 * Math.sin((x / 900) * Math.PI * 2) * -1 + 8;
+      g += '<path d="M' + x + " " + y + "l-8 -6M" + x + " " + y + "l8 -6M" + x + " " + y + 'l0 9" stroke="#2c8a5f" stroke-width="3" stroke-linecap="round"/>';
+      if (i % 3 === 0) g += '<circle cx="' + x + '" cy="' + (y + 4) + '" r="3.5" fill="' + ["#ff4d6a", "#ffd166", "#6cc4ff"][(i / 3) % 3] + '"/>';
+    }
+    $("guirnalda-pino").innerHTML = g;
+  })();
+</script>
+</body>
+</html>

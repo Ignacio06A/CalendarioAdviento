@@ -41,3 +41,33 @@ export async function marcarEntradaVista() {
   if (conBaseDeDatos) await redis("SET", LLAVE_ENTRADA, "1");
   else entradaEnMemoria = true;
 }
+
+// Deseos que ella escribe en el buzón: una lista guardada como texto JSON
+const LLAVE_DESEOS = "adviento:" + ANIO + ":deseos";
+let deseosEnMemoria = [];
+
+export async function leerDeseos() {
+  if (!conBaseDeDatos) return deseosEnMemoria;
+  const texto = await redis("GET", LLAVE_DESEOS);
+  try { return texto ? JSON.parse(texto) : []; } catch { return []; }
+}
+
+async function guardarDeseos(lista) {
+  if (conBaseDeDatos) await redis("SET", LLAVE_DESEOS, JSON.stringify(lista));
+  else deseosEnMemoria = lista;
+}
+
+export async function agregarDeseo(deseo) {
+  const lista = await leerDeseos();
+  lista.push(deseo);
+  await guardarDeseos(lista);
+}
+
+export async function cumplirDeseo(id, hecho) {
+  const lista = await leerDeseos();
+  const d = lista.find((x) => x.id === id);
+  if (!d) return false;
+  d.hecho = Boolean(hecho);
+  await guardarDeseos(lista);
+  return true;
+}

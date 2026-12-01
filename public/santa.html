@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Taller de Santa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; padding:28px 16px 60px; font-family:"Cormorant Garamond", Georgia, serif; color:#2b2440;
+    background:linear-gradient(180deg, #060b1f, #101a44 60%, #1b2b5c) fixed; }
+  h1 { margin:0; text-align:center; font:400 clamp(2.4rem, 8vw, 3.4rem)/1.2 "Great Vibes", cursive; color:#f2c66d; }
+  .sub { margin:2px 0 22px; text-align:center; font-style:italic; color:#fff6e6; opacity:.75; }
+  .hoja { max-width:680px; margin:0 auto; padding:22px 24px; border-radius:20px; background:#f8f4ec; box-shadow:0 24px 50px rgba(0,0,0,.45); }
+  .resumen { display:flex; flex-wrap:wrap; gap:10px 22px; justify-content:center; margin:0 0 6px; color:#6a6080; font-size:1.05rem; }
+  .resumen b { color:#2b2440; font-size:1.3rem; }
+  .entrada { display:flex; gap:14px; align-items:flex-start; padding:16px 0; border-top:1px solid #e3dccd; }
+  .entrada:first-of-type { border-top:0; }
+  .entrada .ic { font-size:1.5rem; width:32px; text-align:center; line-height:1.4; }
+  .entrada .cuerpo { flex:1; min-width:0; }
+  .entrada .meta { font-size:.92rem; color:#8a80a0; }
+  .entrada .txt { font:600 1.45rem/1.2 "Caveat", cursive; color:#1d3a8a; margin-top:2px; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .entrada button { flex:none; padding:7px 14px; border-radius:99px; border:1px solid #c9b98f; background:#fff; color:#6b4f12;
+    font:700 .95rem "Cormorant Garamond", serif; cursor:pointer; }
+  .entrada button.hecho { background:#e5f3e5; border-color:#8cc28c; color:#2d6a2d; }
+  .entrada button:disabled { opacity:.5; cursor:wait; }
+  .vacio, .error { text-align:center; padding:20px 6px; color:#6a6080; font-style:italic; font-size:1.1rem; }
+  .error { color:#9b1c2e; }
+  .clave { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px; }
+  .clave input { padding:10px 14px; border-radius:99px; border:1px solid #c9b98f; font:500 1.05rem "Cormorant Garamond", serif; }
+  .clave button, .volver { padding:10px 20px; border-radius:99px; border:0; background:linear-gradient(180deg, #f2c66d, #b8862f); color:#2a1a05; font:700 1rem "Cormorant Garamond", serif; cursor:pointer; text-decoration:none; }
+  .pie { text-align:center; margin-top:18px; }
+  .pie a { color:#f2c66d; }
+</style>
+</head>
+<body>
+  <h1>Taller de Santa</h1>
+  <p class="sub">Los deseos que ella ha echado al buzón. Solo tú puedes marcarlos.</p>
+  <div class="hoja" id="hoja"><p class="vacio">Cargando…</p></div>
+  <p class="pie"><a href="/">Volver al calendario</a></p>
+
+<script>
+  const hoja = document.getElementById("hoja");
+  const clave = new URLSearchParams(location.search).get("clave");
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const fecha = (ms) => new Intl.DateTimeFormat("es-CR", { timeZone: "America/Costa_Rica", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(ms);
+
+  function pedirClave(mensaje) {
+    hoja.innerHTML = '<p class="' + (mensaje ? "error" : "vacio") + '">' + (mensaje || "Escribe tu clave secreta para entrar") + '</p>' +
+      '<form class="clave" id="f"><input id="c" type="password" placeholder="Tu clave" autocomplete="off" required><button>Entrar</button></form>';
+    document.getElementById("f").onsubmit = (e) => {
+      e.preventDefault();
+      location.search = "?clave=" + encodeURIComponent(document.getElementById("c").value);
+    };
+  }
+
+  async function cargar() {
+    if (!clave) return pedirClave();
+    // Comprobar la clave sin cambiar nada: /api/dias responde si es correcta
+    const [dias, lista] = await Promise.all([
+      fetch("/api/dias?clave=" + encodeURIComponent(clave), { cache: "no-store" }).then((r) => r.json()),
+      fetch("/api/deseos", { cache: "no-store" }).then((r) => r.json()),
+    ]).catch(() => [null, null]);
+    if (!dias) { hoja.innerHTML = '<p class="error">No pude conectarme con el servidor.</p>'; return; }
+    if (!dias.prueba) return pedirClave("Esa clave no es correcta");
+    const abiertos = await fetch("/api/dias", { cache: "no-store" }).then((r) => r.json()).then((d) => d.abiertas || []).catch(() => []);
+    const deseos = (lista.deseos || []).slice().sort((a, b) => b.fecha - a.fecha);
+    const cumplidos = deseos.filter((d) => d.hecho).length;
+    hoja.innerHTML =
+      '<div class="resumen"><span><b>' + deseos.length + '</b> deseos</span><span><b>' + cumplidos + '</b> cumplidos</span><span><b>' + abiertos.length + '</b> días abiertos</span></div>' +
+      (deseos.length ? "" : '<p class="vacio">Todavía no ha escrito ninguna carta ✉️</p>') +
+      deseos.map((d) =>
+        '<div class="entrada"><div class="ic">' + (d.hecho ? "🌟" : "⭐") + '</div><div class="cuerpo"><div class="meta">' + fecha(d.fecha) + '</div>' +
+        '<div class="txt">' + esc(d.txt) + '</div></div>' +
+        '<button data-id="' + esc(d.id) + '" data-hecho="' + (d.hecho ? 1 : 0) + '" class="' + (d.hecho ? "hecho" : "") + '">' + (d.hecho ? "✓ Cumplido" : "Marcar cumplido") + '</button></div>'
+      ).join("");
+    hoja.querySelectorAll("button[data-id]").forEach((b) => b.onclick = async () => {
+      b.disabled = true;
+      const r = await fetch("/api/cumplir?clave=" + encodeURIComponent(clave), {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: b.dataset.id, hecho: b.dataset.hecho !== "1" }),
+      }).catch(() => null);
+      if (!r || !r.ok) { b.disabled = false; alert("No se pudo guardar, inténtalo otra vez"); return; }
+      cargar();
+    });
+  }
+  cargar();
+</script>
+</body>
+</html>

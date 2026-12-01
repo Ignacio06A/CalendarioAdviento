@@ -29,7 +29,7 @@ const TIPOS = {
   ".json": "application/json", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
   ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml", ".ico": "image/x-icon",
 };
-const API = { "/api/dias": "./api/dias.js", "/api/foto": "./api/foto.js", "/api/abrir": "./api/abrir.js", "/api/entrada": "./api/entrada.js" };
+const API = { "/api/dias": "./api/dias.js", "/api/foto": "./api/foto.js", "/api/abrir": "./api/abrir.js", "/api/entrada": "./api/entrada.js", "/api/deseos": "./api/deseos.js", "/api/cumplir": "./api/cumplir.js" };
 
 http.createServer(async (req, res) => {
   try {

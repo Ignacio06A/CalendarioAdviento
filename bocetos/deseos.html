@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bocetos: deseos y reacciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --oro:#f2c66d; --oro2:#b8862f; --crema:#fff6e6; --rojo:#c62f45; --rojo2:#7a1426; --azul:#4a8ff0; --azul2:#1a4bb0; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; color:var(--crema); font-family:"Cormorant Garamond", Georgia, serif;
+    background:radial-gradient(ellipse 80% 50% at 50% -5%, rgba(80,110,220,.45), transparent 70%), linear-gradient(180deg, #060b1f, #101a44 60%, #1b2b5c);
+    background-attachment:fixed; overflow-x:hidden;
+  }
+  header { text-align:center; padding:28px 16px 8px; }
+  header h1 { margin:0; font:400 clamp(2.4rem, 7vw, 3.6rem)/1.2 "Great Vibes", cursive; color:var(--oro); }
+  header p { margin:4px 0 18px; font-style:italic; opacity:.8; }
+  .pestanas { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; padding:0 12px; }
+  .pestanas button {
+    padding:10px 20px; border-radius:99px; border:1px solid rgba(242,198,109,.4); background:rgba(255,255,255,.06);
+    color:var(--crema); font:700 1.05rem "Cormorant Garamond", serif; cursor:pointer; transition:.25s;
+  }
+  .pestanas button.activa { background:linear-gradient(180deg, var(--oro), var(--oro2)); color:#2a1a05; border-color:transparent; box-shadow:0 0 18px rgba(242,198,109,.4); }
+  .panel { display:none; max-width:980px; margin:22px auto 60px; padding:0 16px; }
+  .panel.activo { display:block; animation:entra .5s ease; }
+  @keyframes entra { from { opacity:0; transform:translateY(12px); } }
+  .nota { text-align:center; font-style:italic; opacity:.75; margin:0 auto 18px; max-width:620px; font-size:1.08rem; }
+  .boton {
+    display:inline-flex; align-items:center; gap:8px; padding:12px 26px; border:0; border-radius:99px; cursor:pointer;
+    background:linear-gradient(180deg, var(--oro), var(--oro2)); color:#2a1a05; font:700 1.1rem "Cormorant Garamond", serif;
+    box-shadow:0 6px 18px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.5); transition:transform .2s;
+  }
+  .boton:hover { transform:translateY(-2px); }
+  .boton.sec { background:rgba(255,255,255,.1); color:var(--crema); border:1px solid rgba(255,255,255,.25); box-shadow:none; }
+
+  /* ---------- 1. Buzón ---------- */
+  .patio {
+    position:relative; height:440px; border-radius:24px; overflow:hidden;
+    background:linear-gradient(180deg, #0c1640 0%, #1c2d66 70%);
+    box-shadow:inset 0 0 60px rgba(0,0,0,.5);
+  }
+  .patio .nieve-suelo { position:absolute; left:-5%; right:-5%; bottom:-40px; height:150px; background:#eef4ff; border-radius:50% 50% 0 0 / 60% 60% 0 0; box-shadow:0 -8px 30px rgba(200,220,255,.35); }
+  .patio .copos { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .buzon { position:absolute; left:50%; bottom:70px; width:200px; transform:translateX(-50%); cursor:pointer; transition:transform .3s; }
+  .buzon:hover { transform:translateX(-50%) scale(1.04); }
+  .buzon svg { width:100%; display:block; overflow:visible; filter:drop-shadow(0 12px 18px rgba(0,0,0,.45)); }
+  .buzon .bandera { transform-origin:156px 92px; transform:rotate(80deg); transition:transform .7s cubic-bezier(.3,1.6,.5,1); }
+  .buzon.recibido .bandera { transform:rotate(0deg); }
+  .buzon .brillo-ranura { opacity:0; transition:opacity .4s; }
+  .buzon:hover .brillo-ranura, .buzon.recibido .brillo-ranura { opacity:1; }
+  .pista {
+    position:absolute; left:50%; bottom:300px; transform:translateX(-50%); white-space:nowrap;
+    font:700 1.5rem "Caveat", cursive; color:var(--oro); animation:flota 2.4s ease-in-out infinite; pointer-events:none;
+  }
+  @keyframes flota { 50% { transform:translate(-50%, -8px); } }
+  .velo { position:fixed; inset:0; z-index:20; display:none; place-items:center; background:rgba(6,10,30,.82); padding:16px; }
+  .velo.visible { display:grid; animation:entra .4s ease; }
+  .papel {
+    position:relative; width:min(460px, 100%); padding:34px 34px 26px; border-radius:6px; color:#3a2a1a;
+    background:
+      repeating-linear-gradient(180deg, transparent 0 33px, rgba(70,110,200,.25) 33px 34px),
+      linear-gradient(180deg, #fffaf0, #f6ecd8);
+    background-position:0 74px, 0 0;
+    box-shadow:0 30px 60px rgba(0,0,0,.5); transform-origin:50% 0;
+    transition:transform .6s ease, opacity .5s ease;
+  }
+  .papel::before { content:""; position:absolute; left:52px; top:0; bottom:0; width:2px; background:rgba(200,60,80,.35); }
+  .papel h3 { margin:0 0 6px 30px; font:400 2.4rem/1.1 "Great Vibes", cursive; color:var(--rojo2); }
+  .papel textarea {
+    width:100%; min-height:170px; margin:4px 0 0; padding:2px 0 0 30px; border:0; outline:none; resize:none; background:transparent;
+    font:500 1.55rem/34px "Caveat", cursive; color:#1d3a8a;
+  }
+  .papel .firma { text-align:right; font:400 1.8rem "Great Vibes", cursive; color:var(--rojo2); margin:2px 0 14px; }
+  .papel .acciones { display:flex; justify-content:space-between; gap:10px; }
+  .papel .boton.sec { color:#6e1022; border-color:rgba(110,16,34,.35); background:rgba(110,16,34,.06); }
+  .papel .sello { position:absolute; right:22px; top:18px; width:54px; height:64px; border:3px dashed #c9a46a; border-radius:4px; display:grid; place-items:center; font-size:1.8rem; transform:rotate(6deg); background:#fdf3df; }
+  .papel.doblando { transform:perspective(900px) rotateX(78deg) scale(.6); opacity:.0; }
+  .sobre-vuela {
+    position:fixed; z-index:30; width:70px; height:46px; border-radius:4px; pointer-events:none;
+    background:linear-gradient(180deg, #fff8ea, #ead9b8); box-shadow:0 6px 16px rgba(0,0,0,.4);
+    transition:transform 1s cubic-bezier(.5,-.3,.6,1), opacity .3s ease .9s;
+  }
+  .sobre-vuela::before { content:""; position:absolute; inset:0; clip-path:polygon(0 0, 100% 0, 50% 60%); background:#dcc59a; }
+  .sobre-vuela::after { content:"❤"; position:absolute; left:50%; top:46%; transform:translate(-50%,-50%); color:var(--rojo); font-size:16px; }
+  .aviso {
+    position:fixed; left:50%; bottom:40px; z-index:40; transform:translate(-50%, 30px); opacity:0;
+    padding:14px 26px; border-radius:99px; background:rgba(15,25,70,.95); border:1px solid rgba(242,198,109,.5);
+    font:700 1.15rem "Cormorant Garamond", serif; color:var(--oro); transition:.5s; pointer-events:none; white-space:nowrap;
+  }
+  .aviso.visible { transform:translate(-50%, 0); opacity:1; }
+
+  /* ---------- 2. Estrellas ---------- */
+  .cielo-caja { position:relative; height:480px; border-radius:24px; overflow:hidden; background:radial-gradient(ellipse at 50% 120%, #233a80, #0b1236 60%, #050a20); box-shadow:inset 0 0 60px rgba(0,0,0,.6); }
+  #cielo { position:absolute; inset:0; width:100%; height:100%; cursor:default; }
+  .cielo-caja .montes { position:absolute; left:0; right:0; bottom:0; height:90px; pointer-events:none; }
+  .pedir { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); display:flex; gap:8px; width:min(520px, calc(100% - 28px)); }
+  .pedir input {
+    flex:1; min-width:0; padding:13px 20px; border-radius:99px; border:1px solid rgba(242,198,109,.45); outline:none;
+    background:rgba(8,14,44,.8); color:var(--crema); font:500 1.1rem "Cormorant Garamond", serif;
+  }
+  .pedir input::placeholder { color:rgba(255,246,230,.5); font-style:italic; }
+  .globo {
+    position:absolute; z-index:5; max-width:240px; padding:12px 16px; border-radius:14px; pointer-events:none;
+    background:rgba(255,250,235,.97); color:#2a2050; font:700 1.35rem/1.15 "Caveat", cursive; text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.45); transform:translate(-50%, calc(-100% - 18px)) scale(.8); opacity:0; transition:.25s;
+  }
+  .globo::after { content:""; position:absolute; left:50%; bottom:-8px; margin-left:-8px; border:8px solid transparent; border-bottom:0; border-top-color:rgba(255,250,235,.97); }
+  .globo.visible { opacity:1; transform:translate(-50%, calc(-100% - 18px)) scale(1); }
+  .globo.abajo { transform:translate(-50%, 22px) scale(.8); }
+  .globo.abajo.visible { transform:translate(-50%, 22px) scale(1); }
+  .globo.abajo::after { bottom:auto; top:-8px; border:8px solid transparent; border-top:0; border-bottom-color:rgba(255,250,235,.97); }
+  .globo small { display:block; margin-top:4px; font:italic 600 .85rem "Cormorant Garamond", serif; color:#9a7420; }
+  .simular { text-align:center; margin-top:14px; }
+
+  /* ---------- 4. Reacción ---------- */
+  .dia-carta {
+    max-width:520px; margin:0 auto; padding:34px 30px 30px; border-radius:22px; text-align:center;
+    background:linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.04)); border:1px solid rgba(242,198,109,.3);
+    box-shadow:0 24px 50px rgba(0,0,0,.4); backdrop-filter:blur(6px);
+  }
+  .dia-carta .etq { font:700 .85rem "Cormorant Garamond", serif; letter-spacing:.25em; text-transform:uppercase; color:var(--oro); opacity:.8; }
+  .dia-carta h2 { margin:6px 0 10px; font:400 2.7rem/1.1 "Great Vibes", cursive; color:var(--oro); }
+  .dia-carta .texto { font-size:1.2rem; line-height:1.5; opacity:.9; margin:0 0 22px; }
+  .reaccion { position:relative; margin-top:6px; padding-top:22px; border-top:1px dashed rgba(242,198,109,.35); }
+  .reaccion .preg { font:400 2rem "Great Vibes", cursive; color:var(--crema); margin:0 0 8px; }
+  .corazones { display:flex; justify-content:center; gap:6px; }
+  .corazones button { position:relative; background:none; border:0; padding:4px; cursor:pointer; transition:transform .2s; }
+  .corazones button:hover { transform:scale(1.15); }
+  .corazones svg { width:40px; height:40px; display:block; overflow:visible; }
+  .corazones .rell { fill:url(#gradCor); opacity:0; transition:opacity .25s; }
+  .corazones .borde { fill:none; stroke:rgba(255,246,230,.55); stroke-width:1.6; }
+  .corazones button.on .rell, .corazones button.prev .rell { opacity:1; }
+  .corazones button.on .borde, .corazones button.prev .borde { stroke:#bcd6ff; }
+  .corazones button.pop { animation:pop .45s ease; }
+  @keyframes pop { 40% { transform:scale(1.45); } }
+  .etiqueta-cal { height:28px; margin:6px 0 4px; font:700 1.45rem "Caveat", cursive; color:#9cc3ff; transition:.2s; }
+  .mensajito { display:block; width:100%; min-height:86px; margin:6px 0 14px; padding:12px 16px; border-radius:14px; border:1px solid rgba(255,255,255,.2); outline:none; resize:none; background:rgba(5,10,35,.5); color:var(--crema); font:500 1.35rem/1.3 "Caveat", cursive; }
+  .mensajito::placeholder { color:rgba(255,246,230,.45); }
+  .gracias { display:none; padding:12px 0 4px; }
+  .gracias .gran { font-size:2.6rem; animation:pop .6s ease; }
+  .gracias p { margin:4px 0 0; font:700 1.5rem "Caveat", cursive; color:#9cc3ff; }
+  .chispa { position:absolute; width:8px; height:8px; border-radius:50%; pointer-events:none; background:#9cc3ff; box-shadow:0 0 8px #9cc3ff; }
+
+  /* ---------- Página privada ---------- */
+  .privada { max-width:680px; margin:0 auto; padding:26px; border-radius:20px; background:#f8f4ec; color:#2b2440; box-shadow:0 24px 50px rgba(0,0,0,.45); }
+  .privada h2 { margin:0 0 4px; font:700 1.6rem "Cormorant Garamond", serif; }
+  .privada .sub { margin:0 0 18px; color:#6a6080; font-style:italic; }
+  .entrada { display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-top:1px solid #e3dccd; }
+  .entrada .ic { font-size:1.6rem; width:36px; text-align:center; }
+  .entrada .cuerpo { flex:1; }
+  .entrada .meta { font-size:.9rem; color:#8a80a0; }
+  .entrada .txt { font:600 1.35rem/1.2 "Caveat", cursive; color:#1d3a8a; margin-top:2px; }
+  .entrada .cor { color:#3d7ae0; letter-spacing:2px; }
+  .entrada button { padding:6px 14px; border-radius:99px; border:1px solid #c9b98f; background:#fff; color:#6b4f12; font:700 .95rem "Cormorant Garamond", serif; cursor:pointer; white-space:nowrap; }
+  .entrada button.hecho { background:#e5f3e5; border-color:#8cc28c; color:#2d6a2d; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gradCor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fbcff"/><stop offset="1" stop-color="#1a4bb0"/></linearGradient>
+  </defs>
+</svg>
+
+<header>
+  <h1>Deseos y reacciones</h1>
+  <p>Bocetos para que ella te pueda dejar cosas</p>
+  <nav class="pestanas">
+    <button class="activa" data-p="buzon">1 · Buzón de deseos</button>
+    <button data-p="estrellas">2 · Deseos en estrellas</button>
+    <button data-p="reaccion">4 · Reacción del día</button>
+    <button data-p="privada">🔒 Lo que ves tú</button>
+  </nav>
+</header>
+
+<!-- 1. BUZÓN -->
+<section class="panel activo" id="buzon">
+  <p class="nota">Un buzón junto a la puerta de la casita. Ella lo toca, escribe en una cartita y la carta se dobla y entra al buzón. Pruébalo.</p>
+  <div class="patio">
+    <canvas class="copos" id="copos"></canvas>
+    <div class="nieve-suelo"></div>
+    <div class="pista">¡Escríbele a Santa! ✉️</div>
+    <div class="buzon" id="buzonEl" role="button" tabindex="0" aria-label="Abrir buzón de deseos">
+      <svg viewBox="0 0 200 230">
+        <defs>
+          <linearGradient id="bzRojo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a1426"/><stop offset=".35" stop-color="#d8384f"/><stop offset=".6" stop-color="#c62f45"/><stop offset="1" stop-color="#6e1022"/></linearGradient>
+          <linearGradient id="bzPalo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a3317"/><stop offset=".5" stop-color="#9a6332"/><stop offset="1" stop-color="#4a2a12"/></linearGradient>
+          <linearGradient id="bzOro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset="1" stop-color="#b8862f"/></linearGradient>
+        </defs>
+        <!-- poste con bastón -->
+        <rect x="88" y="120" width="24" height="110" fill="url(#bzPalo)"/>
+        <g opacity=".9"><path d="M88 135 l24 -10 v8 l-24 10z M88 165 l24 -10 v8 l-24 10z M88 195 l24 -10 v8 l-24 10z" fill="#f6efe2"/></g>
+        <!-- caja -->
+        <path d="M30 70 Q30 30 100 30 Q170 30 170 70 V125 H30Z" fill="url(#bzRojo)"/>
+        <path d="M30 70 Q30 30 100 30 Q170 30 170 70" fill="none" stroke="#ffd98a" stroke-width="3"/>
+        <rect x="30" y="118" width="140" height="10" rx="2" fill="url(#bzOro)"/>
+        <!-- nieve encima -->
+        <path d="M34 58 Q40 30 100 28 Q160 30 166 58 Q150 48 132 54 Q118 44 100 50 Q82 42 66 52 Q48 46 34 58Z" fill="#f4f8ff"/>
+        <!-- ranura -->
+        <rect x="62" y="72" width="76" height="9" rx="4.5" fill="#2a0810"/>
+        <rect class="brillo-ranura" x="64" y="74" width="72" height="5" rx="2.5" fill="#ffd98a" opacity=".9"/>
+        <text x="100" y="105" text-anchor="middle" font-family="Great Vibes" font-size="22" fill="#ffe7a8">Deseos</text>
+        <!-- acebo -->
+        <g transform="translate(46 66)"><path d="M0 0 q8 -10 18 -4 q-4 8 -18 4z" fill="#2f7a3c"/><path d="M0 0 q-6 -12 -16 -6 q4 8 16 6z" fill="#246330"/><circle cx="2" cy="-2" r="4" fill="#e23a4a"/><circle cx="-4" cy="2" r="3.4" fill="#c42536"/></g>
+        <!-- bandera -->
+        <g class="bandera">
+          <rect x="153" y="40" width="6" height="56" rx="2" fill="#d9d2c4"/>
+          <path d="M159 40 h22 l-6 9 6 9 h-22z" fill="#f2c66d"/>
+        </g>
+        <circle cx="156" cy="92" r="4" fill="#b8862f"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="velo" id="veloCarta">
+  <div class="papel" id="papel">
+    <div class="sello">⭐</div>
+    <h3>Querido Santa…</h3>
+    <textarea id="textoCarta" placeholder="Este año me gustaría…"></textarea>
+    <div class="firma">con amor, tu niña buena</div>
+    <div class="acciones">
+      <button class="boton sec" id="cerrarCarta">Cerrar</button>
+      <button class="boton" id="enviarCarta">Echar al buzón ✉️</button>
+    </div>
+  </div>
+</div>
+
+<!-- 2. ESTRELLAS -->
+<section class="panel" id="estrellas">
+  <p class="nota">Ella escribe un deseo y sube al cielo como una estrella nueva. Si toca una estrella dorada, ve su deseo. Cuando tú lo cumples, se convierte en estrella fugaz.</p>
+  <div class="cielo-caja" id="cieloCaja">
+    <canvas id="cielo"></canvas>
+    <svg class="montes" viewBox="0 0 1000 90" preserveAspectRatio="none">
+      <path d="M0 90 V55 Q120 20 250 48 T520 40 T780 30 T1000 50 V90Z" fill="#0d1a48"/>
+      <path d="M0 90 V70 Q180 46 360 66 T720 60 T1000 68 V90Z" fill="#e9f0ff" opacity=".95"/>
+    </svg>
+    <div class="globo" id="globo"></div>
+    <form class="pedir" id="formDeseo">
+      <input id="inputDeseo" maxlength="80" placeholder="Pide un deseo…" autocomplete="off">
+      <button class="boton" type="submit">⭐ Pedir</button>
+    </form>
+  </div>
+  <div class="simular">
+    <button class="boton sec" id="simCumplir">Simular: tú marcas un deseo como cumplido 💫</button>
+  </div>
+</section>
+
+<!-- 4. REACCIÓN -->
+<section class="panel" id="reaccion">
+  <p class="nota">Esto saldría debajo de cada sorpresa después de abrirla. Ella califica con corazones y te deja un mensajito.</p>
+  <div class="dia-carta" id="diaCarta">
+    <div class="etq">Día 7 · Sorpresa digital</div>
+    <h2>Nuestra canción</h2>
+    <p class="texto">¿Te acuerdas de la primera vez que la escuchamos juntos? Cada vez que suena pienso en ti… 🎶</p>
+    <div class="reaccion">
+      <div id="formReac">
+        <p class="preg">¿Qué te pareció?</p>
+        <div class="corazones" id="corazones"></div>
+        <div class="etiqueta-cal" id="etqCal"></div>
+        <textarea class="mensajito" id="mensajito" placeholder="Déjale un mensajito… (opcional)"></textarea>
+        <button class="boton" id="enviarReac">Enviar 💙</button>
+      </div>
+      <div class="gracias" id="gracias">
+        <div class="gran">💙</div>
+        <p>¡Guardado! Le va a encantar leerlo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVADA -->
+<section class="panel" id="privada">
+  <p class="nota">Tu página secreta (con tu clave). Aquí ves todo lo que ella escribe y marcas los deseos cumplidos.</p>
+  <div class="privada">
+    <h2>Lo que te ha dejado 💌</h2>
+    <p class="sub">Solo tú puedes ver esta página</p>
+    <div id="listaPriv"></div>
+  </div>
+</section>
+
+<div class="aviso" id="aviso"></div>
+
+<script>
+/* ---------- pestañas ---------- */
+document.querySelectorAll('.pestanas button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.pestanas button').forEach(x => x.classList.toggle('activa', x === b));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('activo', p.id === b.dataset.p));
+  if (b.dataset.p === 'estrellas') ajustarCielo();
+  if (b.dataset.p === 'privada') pintarPrivada();
+});
+const aviso = document.getElementById('aviso');
+function avisar(t) { aviso.textContent = t; aviso.classList.add('visible'); clearTimeout(avisar.t); avisar.t = setTimeout(() => aviso.classList.remove('visible'), 2600); }
+
+/* registro compartido para la página privada */
+const registro = [
+  { tipo:'reac', dia:5, cor:5, txt:'¡Me hiciste llorar de bonito! 😭💙', fecha:'5 dic · 7:12 a. m.' },
+  { tipo:'deseo', txt:'Ir a ver las luces de Navidad juntos', fecha:'4 dic · 9:40 p. m.', hecho:true },
+  { tipo:'carta', txt:'Este año me gustaría una cena hecha por ti, con velitas 🕯️', fecha:'3 dic · 10:05 p. m.' },
+];
+
+/* ---------- 1. Buzón ---------- */
+const copos = document.getElementById('copos'), cx = copos.getContext('2d');
+let listaCopos = [];
+function tamCopos() { const r = copos.getBoundingClientRect(); copos.width = r.width || 900; copos.height = r.height || 440;
+  listaCopos = Array.from({length:70}, () => ({ x:Math.random()*copos.width, y:Math.random()*copos.height, r:Math.random()*2.2+.6, v:Math.random()*.6+.3, d:Math.random()*6 })); }
+tamCopos(); addEventListener('resize', tamCopos);
+(function nevar(t) {
+  cx.clearRect(0,0,copos.width,copos.height); cx.fillStyle = 'rgba(255,255,255,.85)';
+  for (const c of listaCopos) { c.y += c.v; c.x += Math.sin(t/1200 + c.d)*.3; if (c.y > copos.height) { c.y = -4; c.x = Math.random()*copos.width; }
+    cx.beginPath(); cx.arc(c.x, c.y, c.r, 0, 7); cx.fill(); }
+  requestAnimationFrame(nevar);
+})(0);
+
+const buzonEl = document.getElementById('buzonEl'), velo = document.getElementById('veloCarta'), papel = document.getElementById('papel'), textoCarta = document.getElementById('textoCarta');
+function abrirCarta() { papel.classList.remove('doblando'); velo.classList.add('visible'); setTimeout(() => textoCarta.focus(), 300); }
+buzonEl.onclick = abrirCarta; buzonEl.onkeydown = e => { if (e.key === 'Enter') abrirCarta(); };
+document.getElementById('cerrarCarta').onclick = () => velo.classList.remove('visible');
+document.getElementById('enviarCarta').onclick = () => {
+  const t = textoCarta.value.trim();
+  if (!t) { textoCarta.placeholder = 'Escribe algo primero 😊'; textoCarta.focus(); return; }
+  const rp = papel.getBoundingClientRect();
+  papel.classList.add('doblando');
+  setTimeout(() => {
+    velo.classList.remove('visible');
+    const s = document.createElement('div'); s.className = 'sobre-vuela';
+    s.style.left = (rp.left + rp.width/2 - 35) + 'px'; s.style.top = (rp.top + rp.height/2 - 23) + 'px';
+    document.body.appendChild(s);
+    const rb = buzonEl.getBoundingClientRect();
+    const dx = rb.left + rb.width/2 - (rp.left + rp.width/2), dy = rb.top + rb.height*.33 - (rp.top + rp.height/2);
+    requestAnimationFrame(() => requestAnimationFrame(() => { s.style.transform = `translate(${dx}px, ${dy}px) scale(.45, .2)`; s.style.opacity = '0'; }));
+    setTimeout(() => { s.remove(); buzonEl.classList.add('recibido'); avisar('Santa lo recibió ✨'); }, 1100);
+    registro.unshift({ tipo:'carta', txt:t, fecha:'Justo ahora' });
+    textoCarta.value = '';
+  }, 550);
+};
+
+/* ---------- 2. Estrellas ---------- */
+const cielo = document.getElementById('cielo'), sx = cielo.getContext('2d'), caja = document.getElementById('cieloCaja'), globo = document.getElementById('globo');
+let W = 900, H = 480, fondo = [], deseos = [], vuelos = [], fugaces = [];
+function ajustarCielo() {
+  const r = caja.getBoundingClientRect(); W = r.width || 900; H = r.height || 480;
+  const dpr = devicePixelRatio || 1; cielo.width = W*dpr; cielo.height = H*dpr; sx.setTransform(dpr,0,0,dpr,0,0);
+  fondo = Array.from({length:Math.round(W*H/2600)}, () => ({ x:Math.random()*W, y:Math.random()*(H-90), r:Math.random()*1.1+.3, f:Math.random()*6 }));
+  if (!deseos.length) {
+    deseos.push({ fx:.22, fy:.22, txt:'Ir a ver las luces de Navidad juntos', hecho:true, nace:0 });
+    deseos.push({ fx:.68, fy:.16, txt:'Un día de pijamas y películas 🍿', hecho:false, nace:0 });
+    deseos.push({ fx:.82, fy:.42, txt:'Aprender a bailar juntos', hecho:false, nace:0 });
+  }
+}
+function estrellaDeseo(x, y, s, t, oro) {
+  const pul = 1 + Math.sin(t/500 + x)*.12, R = 16*s*pul;
+  const g = sx.createRadialGradient(x, y, 0, x, y, R*2.2);
+  g.addColorStop(0, oro ? 'rgba(255,230,160,.95)' : 'rgba(200,225,255,.95)'); g.addColorStop(.25, oro ? 'rgba(242,198,109,.45)' : 'rgba(120,170,255,.4)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  sx.fillStyle = g; sx.beginPath(); sx.arc(x, y, R*2.2, 0, 7); sx.fill();
+  sx.fillStyle = '#fff';
+  sx.beginPath();
+  for (let i = 0; i < 8; i++) { const a = i*Math.PI/4 + t/4000, rr = i%2 ? R*.28 : R*(i%4 ? .7 : 1.15); sx.lineTo(x + Math.cos(a)*rr, y + Math.sin(a)*rr); }
+  sx.closePath(); sx.fill();
+  if (oro) { sx.strokeStyle = 'rgba(242,198,109,.5)'; sx.lineWidth = 1; sx.beginPath(); sx.arc(x, y, R*1.5 + Math.sin(t/300)*2, 0, 7); sx.stroke(); }
+}
+(function animarCielo(t) {
+  sx.clearRect(0,0,W,H);
+  for (const e of fondo) { sx.globalAlpha = .35 + .65*Math.abs(Math.sin(t/900 + e.f)); sx.fillStyle = '#fff'; sx.beginPath(); sx.arc(e.x, e.y, e.r, 0, 7); sx.fill(); }
+  sx.globalAlpha = 1;
+  for (const d of deseos) { if (d.volando) continue; const k = Math.min(1, (t - d.nace)/700); estrellaDeseo(d.fx*W, d.fy*H, .4 + .6*k, t, d.hecho); }
+  for (let i = vuelos.length - 1; i >= 0; i--) {
+    const v = vuelos[i]; if (!v.t0) v.t0 = t; const k = Math.min(1, (t - v.t0)/1300), e = 1 - Math.pow(1-k, 3);
+    const x = v.x0 + (v.d.fx*W - v.x0)*e, y = v.y0 + (v.d.fy*H - v.y0)*e - Math.sin(k*Math.PI)*60;
+    v.rastro.push([x, y]); if (v.rastro.length > 24) v.rastro.shift();
+    v.rastro.forEach((p, j) => { sx.globalAlpha = j/v.rastro.length*.8; sx.fillStyle = '#ffe7a8'; sx.beginPath(); sx.arc(p[0], p[1], 3*j/v.rastro.length + .5, 0, 7); sx.fill(); });
+    sx.globalAlpha = 1;
+    if (k >= 1) { v.d.volando = false; v.d.nace = t; vuelos.splice(i, 1); avisar('Tu deseo ya brilla en el cielo ⭐'); }
+  }
+  for (let i = fugaces.length - 1; i >= 0; i--) {
+    const f = fugaces[i]; if (!f.t0) f.t0 = t; const k = (t - f.t0)/1800;
+    const x = f.x + k*W*.55, y = f.y + k*H*.32;
+    const g = sx.createLinearGradient(x - 160, y - 94, x, y); g.addColorStop(0, 'rgba(255,230,160,0)'); g.addColorStop(1, 'rgba(255,240,200,.95)');
+    sx.strokeStyle = g; sx.lineWidth = 3; sx.lineCap = 'round'; sx.beginPath(); sx.moveTo(x - 160, y - 94); sx.lineTo(x, y); sx.stroke();
+    sx.fillStyle = '#fff'; sx.beginPath(); sx.arc(x, y, 3.5, 0, 7); sx.fill();
+    sx.globalAlpha = Math.max(0, Math.min(1, k < .2 ? k*5 : (1-k)*2)); sx.fillStyle = '#ffe7a8'; sx.font = '700 22px Caveat'; sx.textAlign = 'center';
+    sx.fillText('Deseo concedido 💫', x - 40, y - 30); sx.globalAlpha = 1;
+    if (k >= 1) fugaces.splice(i, 1);
+  }
+  requestAnimationFrame(animarCielo);
+})(0);
+document.getElementById('formDeseo').onsubmit = e => {
+  e.preventDefault(); const inp = document.getElementById('inputDeseo'), txt = inp.value.trim(); if (!txt) return inp.focus();
+  let fx, fy, n = 0;
+  do { fx = .1 + Math.random()*.8; fy = .1 + Math.random()*.45; n++; } while (n < 40 && deseos.some(d => Math.hypot((d.fx-fx)*W, (d.fy-fy)*H) < 90));
+  const d = { fx, fy, txt, hecho:false, volando:true }; deseos.push(d);
+  vuelos.push({ d, x0:W/2, y0:H - 50, rastro:[] }); inp.value = '';
+  registro.unshift({ tipo:'deseo', txt, fecha:'Justo ahora' });
+};
+function deseoEn(ev) {
+  const r = cielo.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+  return deseos.find(d => !d.volando && Math.hypot(d.fx*W - x, d.fy*H - y) < 26);
+}
+cielo.addEventListener('mousemove', ev => { cielo.style.cursor = deseoEn(ev) ? 'pointer' : 'default'; });
+cielo.addEventListener('click', ev => {
+  const d = deseoEn(ev); if (!d) { globo.classList.remove('visible'); return; }
+  globo.innerHTML = '“' + d.txt.replace(/</g,'&lt;') + '”' + (d.hecho ? '<small>✨ Deseo concedido</small>' : '<small>esperando su momento…</small>');
+  globo.style.left = d.fx*W + 'px'; globo.style.top = d.fy*H + 'px'; globo.classList.toggle('abajo', d.fy*H < 130); globo.classList.add('visible');
+  clearTimeout(deseoEn.t); deseoEn.t = setTimeout(() => globo.classList.remove('visible'), 3500);
+});
+document.getElementById('simCumplir').onclick = () => {
+  const d = deseos.find(x => !x.hecho && !x.volando);
+  if (!d) return avisar('Todos los deseos ya están cumplidos 💛');
+  fugaces.push({ x:d.fx*W - 20, y:d.fy*H - 10 });
+  setTimeout(() => { d.hecho = true; avisar('Deseo concedido 💫'); }, 500);
+};
+
+/* ---------- 4. Reacción ---------- */
+const etqs = ['', 'Bonito 🙂', 'Me gustó mucho 😊', 'Me encantó 🥰', '¡Lo amé! 😍', '¡El mejor día! 💙✨'];
+const corBox = document.getElementById('corazones'), etqCal = document.getElementById('etqCal');
+let cal = 0;
+for (let i = 1; i <= 5; i++) {
+  const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', i + ' corazones');
+  b.innerHTML = '<svg viewBox="0 0 24 24"><path class="rell" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/><path class="borde" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+  b.onmouseenter = () => pintarCor(i, true); b.onmouseleave = () => pintarCor(cal, false);
+  b.onclick = () => { cal = i; pintarCor(i, false); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); chispas(b, i); };
+  corBox.appendChild(b);
+}
+function pintarCor(n, prev) {
+  [...corBox.children].forEach((b, j) => { b.classList.toggle('on', !prev && j < n); b.classList.toggle('prev', prev && j < n); });
+  etqCal.textContent = etqs[n];
+}
+function chispas(b, n) {
+  const box = document.querySelector('.reaccion').getBoundingClientRect(), r = b.getBoundingClientRect();
+  for (let k = 0; k < 6 + n*3; k++) {
+    const c = document.createElement('span'); c.className = 'chispa';
+    c.style.left = (r.left - box.left + r.width/2) + 'px'; c.style.top = (r.top - box.top + r.height/2) + 'px';
+    document.querySelector('.reaccion').appendChild(c);
+    const a = Math.random()*Math.PI*2, d = 30 + Math.random()*40;
+    c.animate([{ transform:'translate(-50%,-50%) scale(1)', opacity:1 }, { transform:`translate(${Math.cos(a)*d - 4}px, ${Math.sin(a)*d - 4}px) scale(0)`, opacity:0 }], { duration:700, easing:'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => c.remove();
+  }
+}
+document.getElementById('enviarReac').onclick = () => {
+  if (!cal) { etqCal.textContent = 'Elige los corazones primero 💙'; return; }
+  registro.unshift({ tipo:'reac', dia:7, cor:cal, txt:document.getElementById('mensajito').value.trim(), fecha:'Justo ahora' });
+  document.getElementById('formReac').style.display = 'none'; document.getElementById('gracias').style.display = 'block';
+};
+
+/* ---------- Privada ---------- */
+function pintarPrivada() {
+  const ic = { carta:'✉️', deseo:'⭐', reac:'💙' }, nom = { carta:'Carta en el buzón', deseo:'Deseo en las estrellas', reac:'Reacción' };
+  document.getElementById('listaPriv').innerHTML = registro.map((r, i) => `
+    <div class="entrada">
+      <div class="ic">${ic[r.tipo]}</div>
+      <div class="cuerpo">
+        <div class="meta">${nom[r.tipo]}${r.dia ? ' · Día ' + r.dia : ''} · ${r.fecha}</div>
+        ${r.cor ? `<div class="cor">${'♥'.repeat(r.cor)}<span style="opacity:.25">${'♥'.repeat(5 - r.cor)}</span></div>` : ''}
+        ${r.txt ? `<div class="txt">${r.txt.replace(/</g,'&lt;')}</div>` : ''}
+      </div>
+      ${r.tipo !== 'reac' ? `<button class="${r.hecho ? 'hecho' : ''}" data-i="${i}">${r.hecho ? '✓ Cumplido' : 'Marcar cumplido'}</button>` : ''}
+    </div>`).join('');
+  document.querySelectorAll('#listaPriv button').forEach(b => b.onclick = () => { const r = registro[b.dataset.i]; r.hecho = !r.hecho; pintarPrivada(); });
+}
+</script>
+</body>
+</html>
