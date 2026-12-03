@@ -7,6 +7,7 @@
 //  tipo: "digital"  -> el regalo se ve en la pantalla
 //  tipo: "fisico"   -> le das una pista para encontrar algo real (se desenvuelve)
 //  tipo: "vale"     -> un cupón para canjear contigo (se raspa)
+//  tipo: "sticker"  -> un chat misterioso con un video-sticker (video, whatsapp, remitente)
 //
 //  Opcionales en cualquier día:
 //    foto:   "dia5.jpg"            (guarda la imagen en la carpeta privado/fotos)
@@ -20,7 +21,9 @@ export const ANIO = 2026;
 export const DIAS = [
   { tipo: "digital", titulo: "Empieza la cuenta regresiva", texto: "Hice esto porque quería darte un pequeño regalo, un calendario de adviento. \nEste primer día me gustaría que lo veas un poco y me cuentes que te parece la idea, que lo explores un poco. Te amo un poquito mucho mi niña hermosa, te amo con todo mi corazón." },
   { tipo: "vale",    titulo: "Vale por una noche de película", texto: "Tú eliges la película, yo pongo las palomitas." },
-  { tipo: "digital", titulo: "Sticker", texto: "Cada vez que la escucho pienso en ti.", enlace: "https://open.spotify.com/", boton: "Escuchar" },
+  // Día 3: llega un chat de "Número desconocido" con el sticker escondido
+  { tipo: "sticker", titulo: "Sticker", video: "/regalos/sticker-dia3.mp4", whatsapp: "50684347968", remitente: "Tu amor 💙",
+    mensajeWhatsapp: "¡Quiero mi sticker! 🥺💙", boton: "Reclamar mi sticker en WhatsApp 💬" },
   { tipo: "fisico",  titulo: "Algo dulce", texto: "Busca el paquete número 2. Pista: está donde guardas algo que usas cada mañana." },
   { tipo: "digital", titulo: "Un recuerdo", texto: "¿Te acuerdas de este día? (Pon una foto de los dos y cuenta la historia.)" },
   { tipo: "fisico",  titulo: "Para tus pies fríos", texto: "Busca el paquete número 6. Pista: revisa debajo de tu almohada." },

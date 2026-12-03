@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "calendario", "runtimeExecutable": "node", "runtimeArgs": ["servidor-local.mjs"], "port": 3000 }
+    { "name": "calendario", "runtimeExecutable": "node", "runtimeArgs": ["servidor-local.mjs"], "port": 3000 },
+    { "name": "bocetos", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "3005", "--bind", "127.0.0.1"], "port": 3005 }
   ]
 }

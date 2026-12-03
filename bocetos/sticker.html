@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boceto · Día 3 · Sticker misterioso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    padding: 24px 12px; font-family: "Cormorant Garamond", Georgia, serif; color: #fff6e6; overflow-x: hidden;
+    background: radial-gradient(ellipse at 50% 0%, #1d2f6b 0%, #0b1433 55%, #050916 100%);
+  }
+  h1 { margin: 0; font: 400 clamp(2rem, 7vw, 2.8rem)/1 "Great Vibes", cursive; color: #f2c66d; text-align: center; }
+  .nota { margin: 0; font-style: italic; opacity: .7; text-align: center; font-size: 1rem; }
+  #nieve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+  /* ---------- Celular genérico ---------- */
+  .cel {
+    position: relative; z-index: 1; width: min(340px, 92vw); aspect-ratio: 9 / 18.5; border-radius: 44px; padding: 12px;
+    background: linear-gradient(160deg, #2a3047, #12151f); box-shadow: 0 30px 70px rgba(0,0,0,.6), inset 0 0 0 2px #3c4360;
+  }
+  .cel.vibra { animation: vibra .09s linear 8; }
+  @keyframes vibra { 0%,100% { transform: translateX(0) rotate(0); } 25% { transform: translateX(-3px) rotate(-.6deg); } 75% { transform: translateX(3px) rotate(.6deg); } }
+  .pantalla { position: relative; width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: #0a1230; }
+  .isla { position: absolute; top: 10px; left: 50%; translate: -50% 0; width: 92px; height: 26px; border-radius: 99px; background: #000; z-index: 30; }
+
+  /* ---------- Pantalla bloqueada ---------- */
+  .bloqueo {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding-top: 70px; color: #fff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; transition: opacity .5s, transform .5s;
+    background:
+      radial-gradient(circle at 20% 80%, rgba(120,170,255,.35), transparent 45%),
+      radial-gradient(circle at 80% 30%, rgba(80,120,255,.3), transparent 50%),
+      linear-gradient(180deg, #13245e, #0a1233);
+  }
+  .bloqueo.fuera { opacity: 0; transform: scale(1.08); pointer-events: none; }
+  .fecha { font-size: .95rem; opacity: .85; }
+  .hora { font-size: 4.2rem; font-weight: 600; letter-spacing: -2px; line-height: 1; margin-top: 2px; }
+  .noti {
+    position: absolute; left: 12px; right: 12px; top: 210px; display: flex; gap: 10px; align-items: center; padding: 12px 14px;
+    border-radius: 20px; background: rgba(255,255,255,.18); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    color: #fff; text-align: left; border: 0; font: inherit; cursor: pointer;
+    opacity: 0; transform: translateY(-30px) scale(.96); transition: opacity .45s, transform .45s cubic-bezier(.2,1.4,.4,1);
+  }
+  .noti.ver { opacity: 1; transform: none; }
+  .noti.ver { animation: late 2.4s ease-in-out 1.2s infinite; }
+  @keyframes late { 0%,100% { box-shadow: 0 0 0 0 rgba(140,190,255,0); } 50% { box-shadow: 0 0 0 6px rgba(140,190,255,.25); } }
+  .noti .av { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 1.4rem; background: linear-gradient(160deg, #4f8cff, #2346b8); }
+  .noti b { display: block; font-size: .92rem; }
+  .noti span { font-size: .88rem; opacity: .9; }
+  .noti small { position: absolute; top: 10px; right: 14px; font-size: .72rem; opacity: .7; }
+  .desliza { position: absolute; bottom: 26px; font-size: .8rem; opacity: .6; }
+
+  /* ---------- Chat ---------- */
+  .chat {
+    position: absolute; inset: 0; display: flex; flex-direction: column; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255,255,255,.05) 0 2px, transparent 3px) 0 0 / 38px 38px,
+      linear-gradient(180deg, #0e1a44, #142559);
+    opacity: 0; transform: translateY(20px); transition: opacity .45s, transform .45s; pointer-events: none;
+  }
+  .chat.ver { opacity: 1; transform: none; pointer-events: auto; }
+  .cabeza { display: flex; align-items: center; gap: 10px; padding: 46px 14px 10px; background: rgba(8,14,40,.75); color: #fff; }
+  .cabeza .av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 1.2rem; background: linear-gradient(160deg, #e2483d, #9b1c2e); }
+  .av.anon { background: linear-gradient(160deg, #5a6280, #2c3248) !important; color: #cfd6ee; font-weight: 700; font-family: Georgia, serif; }
+  .cabeza .av, .cabeza b { transition: transform .35s, opacity .35s; }
+  .cabeza.cambia .av, .cabeza.cambia b { transform: scale(.4) rotate(-20deg); opacity: 0; }
+  .cabeza.amor .av { background: linear-gradient(160deg, #5b95ff, #2a5bd8); box-shadow: 0 0 0 3px rgba(160,205,255,.35); }
+  .cabeza b { display: block; font-size: .95rem; }
+  .cabeza span { font-size: .75rem; color: #9fc0ff; }
+  .mensajes { flex: 1; overflow-y: auto; padding: 14px 12px 18px; display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth; }
+  .burbuja {
+    max-width: 80%; padding: 8px 12px; border-radius: 16px 16px 16px 4px; background: #fff; color: #1c2140; font-size: .92rem; line-height: 1.35;
+    align-self: flex-start; animation: entra .35s cubic-bezier(.2,1.3,.4,1) both; box-shadow: 0 2px 6px rgba(0,0,0,.18);
+  }
+  .burbuja.mia { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: #3d7bff; color: #fff; }
+  .burbuja time { display: block; text-align: right; font-size: .65rem; opacity: .55; margin-top: 2px; }
+  @keyframes entra { from { opacity: 0; transform: translateY(10px) scale(.9); } }
+  .escribiendo { align-self: flex-start; display: flex; gap: 4px; padding: 12px 14px; border-radius: 16px; background: #fff; animation: entra .3s both; }
+  .escribiendo i { width: 7px; height: 7px; border-radius: 50%; background: #8a93b8; animation: punto 1s infinite; }
+  .escribiendo i:nth-child(2) { animation-delay: .15s; } .escribiendo i:nth-child(3) { animation-delay: .3s; }
+  @keyframes punto { 0%,60%,100% { transform: none; opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+  /* ---------- El sticker misterioso ---------- */
+  .sticker {
+    position: relative; align-self: flex-start; width: 72%; aspect-ratio: 1; margin: 6px 0 4px 4px; padding: 0; border: 0; cursor: pointer;
+    border-radius: 26px; overflow: hidden; background: #0b1230; rotate: -3deg;
+    box-shadow: 0 0 0 5px #fff, 0 12px 26px rgba(0,0,0,.45);
+    animation: entra .5s cubic-bezier(.2,1.4,.4,1) both; transition: rotate .4s, scale .2s;
+  }
+  .sticker:active { scale: .96; }
+  .sticker video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter 1.4s ease, transform 1.4s ease; }
+  .sticker.misterio video { filter: blur(22px) brightness(.35) saturate(.4); transform: scale(1.25); }
+  .sticker.escuchando video { filter: blur(16px) brightness(.5) saturate(.6); transform: scale(1.18); }
+  .sticker .tapa { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #fff; transition: opacity .6s; }
+  .sticker .signo { font: 700 4.4rem/1 "Cormorant Garamond", serif; text-shadow: 0 0 22px rgba(140,190,255,.9); animation: late-signo 1.8s ease-in-out infinite; }
+  @keyframes late-signo { 50% { transform: scale(1.12); text-shadow: 0 0 34px rgba(160,205,255,1); } }
+  .sticker .pista { font-size: .8rem; padding: 5px 11px; border-radius: 99px; background: rgba(255,255,255,.16); backdrop-filter: blur(6px); }
+  .sticker .ondas { position: absolute; inset: 0; pointer-events: none; display: none; }
+  .sticker.escuchando .ondas { display: block; }
+  .sticker .ondas i { position: absolute; left: 50%; top: 42%; width: 70px; height: 70px; margin: -35px; border-radius: 50%; border: 2px solid rgba(160,205,255,.8); animation: onda 1.6s ease-out infinite; }
+  .sticker .ondas i:nth-child(2) { animation-delay: .53s; } .sticker .ondas i:nth-child(3) { animation-delay: 1.06s; }
+  @keyframes onda { from { transform: scale(.6); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
+  .sticker.revelado { rotate: 2deg; }
+  .sticker.revelado .tapa { opacity: 0; }
+  .sticker.revelado.salta { animation: salta .5s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes salta { 30% { scale: 1.12; } 60% { scale: .95; } }
+
+  .reclamar {
+    align-self: center; margin-top: 8px; padding: 11px 18px; border-radius: 99px; border: 0; cursor: pointer; text-decoration: none;
+    background: linear-gradient(180deg, #5b95ff, #2a5bd8); color: #fff; font: 600 .92rem system-ui, sans-serif;
+    box-shadow: 0 8px 20px rgba(40,90,220,.5); animation: entra .5s both;
+  }
+
+  .controles { position: relative; z-index: 1; display: flex; gap: 10px; }
+  .controles button { padding: 8px 18px; border-radius: 99px; border: 1px solid rgba(242,198,109,.6); background: transparent; color: #f2c66d; font: 700 1rem "Cormorant Garamond", serif; cursor: pointer; }
+
+  .confeti { position: fixed; top: -12px; width: 9px; height: 14px; z-index: 50; pointer-events: none; border-radius: 2px; animation: cae linear forwards; }
+  @keyframes cae { to { transform: translate(var(--dx), 105vh) rotate(var(--r)); } }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+  <canvas id="nieve"></canvas>
+  <h1>Día 3</h1>
+  <p class="nota">Boceto · así lo vería ella al abrir la ventana</p>
+
+  <div class="cel" id="cel">
+    <div class="pantalla">
+      <div class="isla"></div>
+
+      <div class="bloqueo" id="bloqueo">
+        <div class="fecha">jueves, 3 de diciembre</div>
+        <div class="hora" id="hora">12:00</div>
+        <button class="noti" id="noti" aria-label="Abrir mensaje">
+          <div class="av anon">?</div>
+          <div><b>+506 •••• ••••</b><span>👀 Tengo algo para ti…</span></div>
+          <small>ahora</small>
+        </button>
+        <div class="desliza">Toca la notificación</div>
+      </div>
+
+      <div class="chat" id="chat" aria-live="polite">
+        <div class="cabeza">
+          <div class="av anon" id="avatar">?</div>
+          <div><b id="nombre">Número desconocido</b><span id="estado">en línea</span></div>
+        </div>
+        <div class="mensajes" id="mensajes"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controles"><button id="repetir">↺ Ver otra vez</button></div>
+
+<script>
+  const VIDEO = "../public/regalos/sticker-dia3.mp4";
+  const NUMERO = "50600000000"; // tu número con 506, para el botón de reclamar
+  const REMITENTE = "Tu amor 💙";  // cómo aparece al final, cuando se revela quién era
+  const $ = (id) => document.getElementById(id);
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  const horaTxt = () => new Date().toLocaleTimeString("es-CR", { hour: "numeric", minute: "2-digit", hour12: false });
+  let corrida = 0;
+
+  /* Nieve suave de fondo */
+  (function nieve() {
+    const c = $("nieve"), x = c.getContext("2d"); let copos = [];
+    function tam() { c.width = innerWidth; c.height = innerHeight; copos = Array.from({ length: 70 }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height, r: Math.random() * 2 + .6, v: Math.random() * .5 + .2 })); }
+    tam(); addEventListener("resize", tam);
+    (function cuadro() {
+      x.clearRect(0, 0, c.width, c.height); x.fillStyle = "rgba(255,255,255,.7)";
+      for (const p of copos) { p.y += p.v; p.x += Math.sin(p.y / 40) * .3; if (p.y > c.height) p.y = -4; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); }
+      requestAnimationFrame(cuadro);
+    })();
+  })();
+
+  function confeti() {
+    const colores = ["#5b95ff", "#9fc0ff", "#f2c66d", "#ffffff", "#2a5bd8"];
+    for (let i = 0; i < 70; i++) {
+      const p = document.createElement("i"); p.className = "confeti";
+      p.style.left = Math.random() * 100 + "vw"; p.style.background = colores[i % colores.length];
+      p.style.setProperty("--dx", (Math.random() * 160 - 80) + "px"); p.style.setProperty("--r", (Math.random() * 900 - 450) + "deg");
+      p.style.animationDuration = (1.8 + Math.random() * 1.6) + "s"; p.style.animationDelay = Math.random() * .3 + "s";
+      document.body.appendChild(p); setTimeout(() => p.remove(), 4000);
+    }
+  }
+
+  function agregar(el) { const m = $("mensajes"); m.appendChild(el); m.scrollTop = m.scrollHeight; return el; }
+  function burbuja(txt, mia) {
+    const b = document.createElement("div"); b.className = "burbuja" + (mia ? " mia" : "");
+    b.innerHTML = txt + "<time>" + horaTxt() + "</time>"; return agregar(b);
+  }
+  async function escribe(txt, ms, id) {
+    $("estado").textContent = "escribiendo…";
+    const e = agregar(Object.assign(document.createElement("div"), { className: "escribiendo", innerHTML: "<i></i><i></i><i></i>" }));
+    await espera(ms); if (id !== corrida) return false;
+    e.remove(); $("estado").textContent = "en línea"; burbuja(txt); return true;
+  }
+
+  async function abrirChat() {
+    const id = corrida;
+    $("bloqueo").classList.add("fuera"); $("chat").classList.add("ver");
+    await espera(500);
+    if (!await escribe("Hola 👀", 900, id)) return;
+    if (!await escribe("No me conoces… o tal vez sí 🤭", 1300, id)) return;
+    if (!await escribe("Tengo algo que querías <b>mucho</b>", 1300, id)) return;
+    if (!await escribe("Pero no te lo voy a enseñar así de fácil 🤫<br>¿Adivinas qué es?", 1500, id)) return;
+    if (!await escribe("Ah, y bájale un poquito al volumen antes de tocarlo 🔉😅", 1300, id)) return;
+    await espera(400); if (id !== corrida) return;
+    agregar(crearSticker(id));
+  }
+
+  function crearSticker(id) {
+    const s = document.createElement("button");
+    s.className = "sticker misterio"; s.setAttribute("aria-label", "Sticker misterioso: toca para escuchar");
+    s.innerHTML = '<video playsinline preload="auto" src="' + VIDEO + '"></video><div class="ondas"><i></i><i></i><i></i></div>' +
+      '<div class="tapa"><div class="signo">?</div><div class="pista">Toca para escuchar 🔊</div></div>';
+    const v = s.querySelector("video");
+    let fase = "misterio";
+
+    s.onclick = async () => {
+      if (fase === "misterio") {
+        // 1er toque: solo se escucha, la imagen sigue oculta
+        fase = "escuchando"; s.classList.replace("misterio", "escuchando");
+        s.querySelector(".signo").textContent = "♪"; s.querySelector(".pista").textContent = "Escucha bien…";
+        v.currentTime = 0; v.muted = false; v.play().catch(() => {});
+        v.onended = async () => {
+          if (fase !== "escuchando") return;
+          fase = "adivina"; s.querySelector(".signo").textContent = "?"; s.querySelector(".pista").textContent = "Toca para verlo ✨";
+          await escribe("¿Ya sabes cuál es? 👀", 900, id);
+        };
+      } else if (fase === "adivina" || fase === "escuchando") {
+        // 2º toque: se revela
+        fase = "revelado"; v.onended = null;
+        s.classList.remove("escuchando", "misterio"); s.classList.add("revelado");
+        s.setAttribute("aria-label", "Tu sticker: toca para repetirlo");
+        v.currentTime = 0; v.muted = false; v.play().catch(() => {});
+        confeti();
+        await espera(1600); if (id !== corrida) return;
+        // Se revela el remitente
+        const cab = document.querySelector(".cabeza"); cab.classList.add("cambia");
+        await espera(380);
+        $("avatar").classList.remove("anon"); $("avatar").textContent = "💙"; $("nombre").textContent = REMITENTE;
+        cab.classList.remove("cambia"); cab.classList.add("amor");
+        await espera(700); if (id !== corrida) return;
+        const a = document.createElement("a"); a.className = "reclamar"; a.target = "_blank"; a.rel = "noopener";
+        a.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent("¡Quiero mi sticker! 🥺💙");
+        a.textContent = "Reclamar mi sticker en WhatsApp 💬"; agregar(a);
+      } else {
+        // Ya revelado: repetir con un saltito
+        s.classList.remove("salta"); void s.offsetWidth; s.classList.add("salta");
+        v.currentTime = 0; v.play().catch(() => {});
+      }
+    };
+    return s;
+  }
+
+  async function empezar() {
+    corrida++; const id = corrida;
+    document.querySelectorAll(".sticker video").forEach((v) => v.pause());
+    $("mensajes").innerHTML = ""; $("estado").textContent = "en línea";
+    document.querySelector(".cabeza").classList.remove("amor", "cambia");
+    $("avatar").classList.add("anon"); $("avatar").textContent = "?"; $("nombre").textContent = "Número desconocido";
+    $("chat").classList.remove("ver"); $("bloqueo").classList.remove("fuera"); $("noti").classList.remove("ver");
+    $("hora").textContent = horaTxt();
+    await espera(1300); if (id !== corrida) return;
+    $("noti").classList.add("ver");
+    const cel = $("cel"); cel.classList.remove("vibra"); void cel.offsetWidth; cel.classList.add("vibra");
+    if (navigator.vibrate) try { navigator.vibrate([90, 60, 90]); } catch {}
+  }
+
+  $("noti").onclick = abrirChat;
+  $("repetir").onclick = empezar;
+  empezar();
+</script>
+</body>
+</html>

@@ -220,6 +220,79 @@
   .mono:focus-visible { outline:3px solid #fff; outline-offset:6px; border-radius:12px; }
   @keyframes tiron { 50% { transform:translateY(-7px) rotate(-3deg); } }
 
+  /* ---------- Sticker misterioso (chat de número desconocido) ---------- */
+  .sk-velo { position:fixed; inset:0; z-index:56; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:16px 12px;
+    background:radial-gradient(ellipse at 50% 30%, rgba(20,34,90,.97), rgba(3,6,18,.99) 75%); animation:fundido .4s; }
+  .sk-velo[hidden] { display:none; }
+  .sk-x { position:absolute; top:12px; right:14px; z-index:3; width:42px; height:42px; border:0; border-radius:50%; background:rgba(255,255,255,.12); color:#fff; font-size:1.6rem; line-height:1; cursor:pointer; }
+  .sk-x:focus-visible, .sk-otra:focus-visible { outline:3px solid var(--oro2); outline-offset:3px; }
+  .sk-cel { position:relative; width:min(340px, 92vw); height:min(700px, calc(100dvh - 90px)); border-radius:44px; padding:11px;
+    background:linear-gradient(160deg, #2a3047, #12151f); box-shadow:0 30px 70px rgba(0,0,0,.6), inset 0 0 0 2px #3c4360; }
+  .sk-cel.sk-vibra { animation:sk-vibra .09s linear 8; }
+  @keyframes sk-vibra { 0%,100% { transform:none; } 25% { transform:translateX(-3px) rotate(-.6deg); } 75% { transform:translateX(3px) rotate(.6deg); } }
+  .sk-pantalla { position:relative; width:100%; height:100%; border-radius:34px; overflow:hidden; background:#0a1230; font-family:system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .sk-isla { position:absolute; top:10px; left:50%; translate:-50% 0; width:92px; height:26px; border-radius:99px; background:#000; z-index:5; }
+  .sk-bloqueo { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; padding-top:70px; color:#fff; transition:opacity .5s, transform .5s;
+    background:radial-gradient(circle at 20% 80%, rgba(120,170,255,.35), transparent 45%), radial-gradient(circle at 80% 30%, rgba(80,120,255,.3), transparent 50%), linear-gradient(180deg, #13245e, #0a1233); }
+  .sk-bloqueo.sk-fuera { opacity:0; transform:scale(1.08); pointer-events:none; }
+  .sk-fecha { font-size:.95rem; opacity:.85; }
+  .sk-hora { font-size:4.2rem; font-weight:600; letter-spacing:-2px; line-height:1; margin-top:2px; }
+  .sk-noti { position:absolute; left:12px; right:12px; top:210px; display:flex; gap:10px; align-items:center; padding:12px 14px; border-radius:20px; border:0;
+    background:rgba(255,255,255,.18); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); color:#fff; text-align:left; font:inherit; cursor:pointer;
+    opacity:0; transform:translateY(-30px) scale(.96); transition:opacity .45s, transform .45s cubic-bezier(.2,1.4,.4,1); pointer-events:none; }
+  .sk-noti.sk-ver { opacity:1; transform:none; pointer-events:auto; animation:sk-late 2.4s ease-in-out 1.2s infinite; }
+  @keyframes sk-late { 50% { box-shadow:0 0 0 6px rgba(140,190,255,.25); } }
+  .sk-noti b { display:block; font-size:.92rem; }
+  .sk-noti span { font-size:.88rem; opacity:.9; }
+  .sk-noti small { position:absolute; top:10px; right:14px; font-size:.72rem; opacity:.7; }
+  .sk-desliza { position:absolute; bottom:26px; font-size:.8rem; opacity:.6; }
+  .sk-av { flex:none; width:40px; height:40px; border-radius:12px; display:grid; place-items:center; font-size:1.3rem; color:#cfd6ee; font-weight:700; font-family:Georgia, serif;
+    background:linear-gradient(160deg, #5a6280, #2c3248); }
+  .sk-chat { position:absolute; inset:0; display:flex; flex-direction:column; opacity:0; transform:translateY(20px); transition:opacity .45s, transform .45s; pointer-events:none;
+    background:radial-gradient(circle at 15% 20%, rgba(255,255,255,.05) 0 2px, transparent 3px) 0 0 / 38px 38px, linear-gradient(180deg, #0e1a44, #142559); }
+  .sk-chat.sk-ver { opacity:1; transform:none; pointer-events:auto; }
+  .sk-cabeza { display:flex; align-items:center; gap:10px; padding:46px 14px 10px; background:rgba(8,14,40,.75); color:#fff; }
+  .sk-cabeza .sk-av { width:36px; height:36px; border-radius:50%; font-size:1.1rem; }
+  .sk-cabeza .sk-av, .sk-cabeza b { transition:transform .35s, opacity .35s; }
+  .sk-cabeza.sk-cambia .sk-av, .sk-cabeza.sk-cambia b { transform:scale(.4) rotate(-20deg); opacity:0; }
+  .sk-cabeza.sk-amor .sk-av { background:linear-gradient(160deg, #5b95ff, #2a5bd8); box-shadow:0 0 0 3px rgba(160,205,255,.35); }
+  .sk-cabeza b { display:block; font-size:.95rem; }
+  .sk-cabeza span { font-size:.75rem; color:#9fc0ff; }
+  .sk-mensajes { flex:1; overflow-y:auto; padding:14px 12px 18px; display:flex; flex-direction:column; gap:8px; scroll-behavior:smooth; }
+  .sk-burbuja { max-width:80%; padding:8px 12px; border-radius:16px 16px 16px 4px; background:#fff; color:#1c2140; font-size:.92rem; line-height:1.35; text-align:left;
+    align-self:flex-start; animation:sk-entra .35s cubic-bezier(.2,1.3,.4,1) both; box-shadow:0 2px 6px rgba(0,0,0,.18); }
+  .sk-burbuja time { display:block; text-align:right; font-size:.65rem; opacity:.55; margin-top:2px; }
+  @keyframes sk-entra { from { opacity:0; transform:translateY(10px) scale(.9); } }
+  .sk-escribe { align-self:flex-start; display:flex; gap:4px; padding:12px 14px; border-radius:16px; background:#fff; animation:sk-entra .3s both; }
+  .sk-escribe i { width:7px; height:7px; border-radius:50%; background:#8a93b8; animation:sk-punto 1s infinite; }
+  .sk-escribe i:nth-child(2) { animation-delay:.15s; } .sk-escribe i:nth-child(3) { animation-delay:.3s; }
+  @keyframes sk-punto { 0%,60%,100% { transform:none; opacity:.5; } 30% { transform:translateY(-4px); opacity:1; } }
+  .sk-sticker { position:relative; flex:none; align-self:flex-start; width:72%; aspect-ratio:1; margin:6px 0 4px 4px; padding:0; border:0; cursor:pointer;
+    border-radius:26px; overflow:hidden; background:#0b1230; rotate:-3deg; box-shadow:0 0 0 5px #fff, 0 12px 26px rgba(0,0,0,.45);
+    animation:sk-entra .5s cubic-bezier(.2,1.4,.4,1) both; transition:rotate .4s, scale .2s; }
+  .sk-sticker:active { scale:.96; }
+  .sk-sticker:focus-visible { outline:3px solid var(--oro2); outline-offset:8px; }
+  .sk-sticker video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:filter 1.4s ease, transform 1.4s ease; }
+  .sk-sticker.sk-misterio video { filter:blur(22px) brightness(.35) saturate(.4); transform:scale(1.25); }
+  .sk-sticker.sk-escuchando video { filter:blur(16px) brightness(.5) saturate(.6); transform:scale(1.18); }
+  .sk-tapa { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:#fff; transition:opacity .6s; }
+  .sk-signo { font:700 4.4rem/1 "Cormorant Garamond", serif; text-shadow:0 0 22px rgba(140,190,255,.9); animation:sk-signo 1.8s ease-in-out infinite; }
+  @keyframes sk-signo { 50% { transform:scale(1.12); text-shadow:0 0 34px rgba(160,205,255,1); } }
+  .sk-pista { font-size:.8rem; padding:5px 11px; border-radius:99px; background:rgba(255,255,255,.16); backdrop-filter:blur(6px); }
+  .sk-ondas { position:absolute; inset:0; pointer-events:none; display:none; }
+  .sk-sticker.sk-escuchando .sk-ondas { display:block; }
+  .sk-ondas i { position:absolute; left:50%; top:42%; width:70px; height:70px; margin:-35px; border-radius:50%; border:2px solid rgba(160,205,255,.8); animation:sk-onda 1.6s ease-out infinite; }
+  .sk-ondas i:nth-child(2) { animation-delay:.53s; } .sk-ondas i:nth-child(3) { animation-delay:1.06s; }
+  @keyframes sk-onda { from { transform:scale(.6); opacity:1; } to { transform:scale(2.6); opacity:0; } }
+  .sk-sticker.sk-revelado { rotate:2deg; }
+  .sk-sticker.sk-revelado .sk-tapa { opacity:0; }
+  .sk-sticker.sk-salta { animation:sk-salta .5s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes sk-salta { 30% { scale:1.12; } 60% { scale:.95; } }
+  .sk-reclamar { flex:none; align-self:center; margin-top:8px; padding:11px 18px; border-radius:99px; text-decoration:none; text-align:center;
+    background:linear-gradient(180deg, #5b95ff, #2a5bd8); color:#fff; font:600 .92rem system-ui, sans-serif; box-shadow:0 8px 20px rgba(40,90,220,.5); animation:sk-entra .5s both; }
+  .sk-otra { padding:7px 16px; border-radius:99px; border:1px solid rgba(242,198,109,.6); background:transparent; color:var(--oro); font:700 1rem "Cormorant Garamond", serif; cursor:pointer; }
+  .sk-otra[hidden] { display:none; }
+
   /* ---------- Rasca y gana (vales) ---------- */
   .cupon-sombra { filter:drop-shadow(0 22px 34px rgba(0,0,0,.55)); margin:26px auto 22px; animation:cupon-entra .8s cubic-bezier(.2,1.3,.4,1); }
   @keyframes cupon-entra { from { opacity:0; transform:translateY(34px) rotate(-3deg) scale(.88); } }
@@ -842,6 +915,32 @@
     <button class="boton secundario" id="cerrar">Cerrar</button>
   </div>
 </div>
+<div class="sk-velo" id="sk-velo" role="dialog" aria-modal="true" aria-label="Un mensaje nuevo" hidden>
+  <button class="sk-x" id="sk-x" aria-label="Cerrar">×</button>
+  <div class="sk-cel" id="sk-cel">
+    <div class="sk-pantalla">
+      <div class="sk-isla"></div>
+      <div class="sk-bloqueo" id="sk-bloqueo">
+        <div class="sk-fecha" id="sk-fecha"></div>
+        <div class="sk-hora" id="sk-hora"></div>
+        <button class="sk-noti" id="sk-noti" aria-label="Abrir el mensaje">
+          <div class="sk-av">?</div>
+          <div><b>+506 •••• ••••</b><span>👀 Tengo algo para ti…</span></div>
+          <small>ahora</small>
+        </button>
+        <div class="sk-desliza">Toca la notificación</div>
+      </div>
+      <div class="sk-chat" id="sk-chat" aria-live="polite">
+        <div class="sk-cabeza" id="sk-cabeza">
+          <div class="sk-av" id="sk-avatar">?</div>
+          <div><b id="sk-nombre">Número desconocido</b><span id="sk-estado">en línea</span></div>
+        </div>
+        <div class="sk-mensajes" id="sk-mensajes"></div>
+      </div>
+    </div>
+  </div>
+  <button class="sk-otra" id="sk-otra" hidden>↺ Ver la sorpresa otra vez</button>
+</div>
 <div class="regalo-velo" id="regalo" role="dialog" aria-modal="true" aria-labelledby="regalo-titulo" tabindex="-1" hidden>
   <p class="regalo-titulo" id="regalo-titulo"></p>
   <p class="regalo-sub">Un regalo escondido para ti</p>
@@ -965,6 +1064,9 @@
       '<path d="M4 6h16a1 1 0 0 1 1 1v3a2 2 0 0 0 0 4v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a2 2 0 0 0 0-4V7a1 1 0 0 1 1-1z"/>' +
       '<path d="M15 7v10" stroke-dasharray="1.2 2.2"/>' +
       '<path d="m9 9.3.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L6.1 11.4l2-.3z"/>') },
+    sticker: { etiqueta: "Mensaje misterioso", icono: svg(
+      '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>' +
+      '<path d="M10.2 9.2a1.8 1.8 0 1 1 2.6 1.6c-.5.3-.8.7-.8 1.2M12 14.2v.1"/>') },
   };
   document.querySelectorAll("[data-icono]").forEach((el) => { el.innerHTML = TIPOS[el.dataset.icono].icono; });
   // Orden desordenado, como un calendario de adviento de verdad
@@ -1166,7 +1268,8 @@
     // ...y los vales se raspan
     const tipo = DATOS[n].tipo, primera = !yaAbierta && !reducido;
     setTimeout(() => {
-      if (primera && tipo === "fisico") desenvolver(n);
+      if (tipo === "sticker") abrirSticker(n, primera);
+      else if (primera && tipo === "fisico") desenvolver(n);
       else if (primera && tipo === "vale") rascar(n);
       else mostrar(n, !yaAbierta);
     }, yaAbierta || reducido ? 0 : 750);
@@ -1512,6 +1615,154 @@
   $("cerrar-x").onclick = cerrar;
   $("velo").addEventListener("click", (e) => { if (e.target === $("velo")) cerrar(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("velo").hidden) cerrar(); });
+
+  /* ---------- Sticker misterioso: llega de un número desconocido ---------- */
+  const sk = { corrida: 0, dia: 0 };
+  const skEspera = (ms) => new Promise((r) => setTimeout(r, ms));
+  const skHora = () => new Date().toLocaleTimeString("es-CR", { hour: "numeric", minute: "2-digit", hour12: false });
+  const SK_MENSAJES = [
+    "Hola 👀",
+    "No me conoces… o tal vez sí 🤭",
+    "Tengo algo que querías <b>mucho</b>",
+    "Pero no te lo voy a enseñar así de fácil 🤫<br>¿Adivinas qué es?",
+    "Ah, y bájale un poquito al volumen antes de tocarlo 🔉😅",
+  ];
+
+  function skAgregar(el) { const m = $("sk-mensajes"); m.appendChild(el); m.scrollTop = m.scrollHeight; return el; }
+  function skBurbuja(html) {
+    const b = document.createElement("div"); b.className = "sk-burbuja";
+    b.innerHTML = html + "<time>" + skHora() + "</time>"; return skAgregar(b);
+  }
+  async function skEscribe(html, ms, id) {
+    $("sk-estado").textContent = "escribiendo…";
+    const e = skAgregar(Object.assign(document.createElement("div"), { className: "sk-escribe", innerHTML: "<i></i><i></i><i></i>" }));
+    await skEspera(ms);
+    e.remove();
+    if (id !== sk.corrida) return false;
+    $("sk-estado").textContent = "en línea"; skBurbuja(html); return true;
+  }
+  function skRevelarRemitente(nombre) {
+    $("sk-avatar").textContent = "💙"; $("sk-nombre").textContent = nombre;
+    $("sk-cabeza").classList.add("sk-amor");
+  }
+  function skReclamar(dia) {
+    if (!dia.whatsapp) return;
+    const a = document.createElement("a"); a.className = "sk-reclamar"; a.target = "_blank"; a.rel = "noopener";
+    a.href = "https://wa.me/" + dia.whatsapp + "?text=" + encodeURIComponent(dia.mensajeWhatsapp || "¡Quiero mi sticker! 🥺💙");
+    a.textContent = dia.boton || "Reclamar mi sticker en WhatsApp 💬";
+    skAgregar(a);
+  }
+
+  function skCrearSticker(dia, id, yaVisto) {
+    const s = document.createElement("button");
+    s.className = "sk-sticker " + (yaVisto ? "sk-revelado" : "sk-misterio");
+    s.setAttribute("aria-label", yaVisto ? "Tu sticker: toca para escucharlo" : "Sticker misterioso: toca para escuchar");
+    s.innerHTML = '<video playsinline preload="auto"></video><div class="sk-ondas"><i></i><i></i><i></i></div>' +
+      '<div class="sk-tapa"><div class="sk-signo">?</div><div class="sk-pista">Toca para escuchar 🔊</div></div>';
+    const v = s.querySelector("video");
+    v.src = dia.video;
+    let fase = yaVisto ? "revelado" : "misterio";
+    const reproducir = () => { v.currentTime = 0; v.muted = false; v.play().catch(() => {}); };
+
+    s.onclick = async () => {
+      if (fase === "misterio") {
+        // 1er toque: solo se escucha, la imagen sigue escondida
+        fase = "escuchando"; s.classList.replace("sk-misterio", "sk-escuchando");
+        s.querySelector(".sk-signo").textContent = "♪"; s.querySelector(".sk-pista").textContent = "Escucha bien…";
+        reproducir();
+        v.onended = async () => {
+          if (fase !== "escuchando") return;
+          fase = "adivina";
+          s.querySelector(".sk-signo").textContent = "?"; s.querySelector(".sk-pista").textContent = "Toca para verlo ✨";
+          await skEscribe("¿Ya sabes cuál es? 👀", 900, id);
+        };
+      } else if (fase === "escuchando" || fase === "adivina") {
+        // 2º toque: se revela
+        fase = "revelado"; v.onended = null;
+        s.classList.remove("sk-escuchando", "sk-misterio"); s.classList.add("sk-revelado");
+        s.setAttribute("aria-label", "Tu sticker: toca para escucharlo otra vez");
+        reproducir();
+        confeti(); sonido("campanas"); vibrar([30, 40, 60]);
+        await skEspera(1600); if (id !== sk.corrida) return;
+        const cab = $("sk-cabeza"); cab.classList.add("sk-cambia");
+        await skEspera(380); if (id !== sk.corrida) return;
+        skRevelarRemitente(dia.remitente || "Tu amor 💙"); cab.classList.remove("sk-cambia");
+        await skEspera(700); if (id !== sk.corrida) return;
+        skReclamar(dia);
+        $("sk-otra").hidden = false;
+      } else {
+        // Ya revelado: se repite con un saltito
+        s.classList.remove("sk-salta"); void s.offsetWidth; s.classList.add("sk-salta");
+        reproducir();
+      }
+    };
+    return s;
+  }
+
+  function skReiniciar(n) {
+    sk.corrida++;
+    document.querySelectorAll(".sk-sticker video").forEach((v) => v.pause());
+    $("sk-mensajes").innerHTML = ""; $("sk-estado").textContent = "en línea";
+    $("sk-cabeza").classList.remove("sk-amor", "sk-cambia");
+    $("sk-avatar").textContent = "?"; $("sk-nombre").textContent = "Número desconocido";
+    $("sk-otra").hidden = true;
+    const f = new Date(CONFIG.anio, 11, n, 12);
+    $("sk-fecha").textContent = new Intl.DateTimeFormat("es-CR", { weekday: "long", day: "numeric", month: "long" }).format(f);
+    $("sk-hora").textContent = skHora();
+    return sk.corrida;
+  }
+
+  async function skMisterio(n) {
+    const id = skReiniciar(n), dia = DATOS[n];
+    $("sk-chat").classList.remove("sk-ver"); $("sk-bloqueo").classList.remove("sk-fuera"); $("sk-noti").classList.remove("sk-ver");
+    await skEspera(1100); if (id !== sk.corrida) return;
+    $("sk-noti").classList.add("sk-ver");
+    const cel = $("sk-cel"); cel.classList.remove("sk-vibra"); void cel.offsetWidth; cel.classList.add("sk-vibra");
+    vibrar([90, 60, 90]); sonido("pop");
+    $("sk-noti").focus();
+    $("sk-noti").onclick = async () => {
+      $("sk-noti").onclick = null;
+      $("sk-bloqueo").classList.add("sk-fuera"); $("sk-chat").classList.add("sk-ver");
+      await skEspera(500);
+      const mensajes = dia.mensajes || SK_MENSAJES;
+      for (let i = 0; i < mensajes.length; i++) {
+        if (!await skEscribe(mensajes[i], i === 0 ? 900 : 1300, id)) return;
+      }
+      await skEspera(400); if (id !== sk.corrida) return;
+      skAgregar(skCrearSticker(dia, id, false)).focus();
+    };
+  }
+
+  // Cuando ya lo vio: el chat completo, con el sticker descubierto
+  function skCompleto(n) {
+    const id = skReiniciar(n), dia = DATOS[n];
+    $("sk-bloqueo").classList.add("sk-fuera"); $("sk-chat").classList.add("sk-ver");
+    (dia.mensajes || SK_MENSAJES).forEach(skBurbuja);
+    skRevelarRemitente(dia.remitente || "Tu amor 💙");
+    skAgregar(skCrearSticker(dia, id, true));
+    skReclamar(dia);
+    $("sk-otra").hidden = false;
+    $("sk-x").focus();
+  }
+
+  function abrirSticker(n, primera) {
+    sk.dia = n;
+    $("sk-velo").hidden = false;
+    $("principal").inert = true;
+    document.body.style.overflow = "hidden";
+    if (primera) skMisterio(n); else skCompleto(n);
+  }
+  function cerrarSticker() {
+    sk.corrida++;
+    document.querySelectorAll(".sk-sticker video").forEach((v) => v.pause());
+    $("sk-velo").hidden = true;
+    $("principal").inert = false;
+    document.body.style.overflow = "";
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+  $("sk-x").onclick = cerrarSticker;
+  $("sk-otra").onclick = () => skMisterio(sk.dia);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("sk-velo").hidden) cerrarSticker(); });
 
   /* ---------- Rasca y gana (vales) ---------- */
   const vale = { dia: 0, listo: false, ctx: null, W: 0, H: 0, revisar: 0 };
