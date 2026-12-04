@@ -10,8 +10,12 @@ export async function GET(request) {
   const e = estado(prueba);
 
   const dias = {};
+  const pausados = [];
   for (let n = 1; n <= e.desbloqueados; n++) {
+    // Un día pausado no se envía (con tu clave sí, para que lo puedas revisar)
+    if (DIAS[n - 1].pausado && !prueba) { pausados.push(n); continue; }
     const dia = { ...DIAS[n - 1] };
+    delete dia.pausado;
     // Las fotos también pasan por el servidor, para que no se puedan ver antes
     if (dia.foto) dia.foto = "/api/foto?dia=" + n + (prueba ? "&clave=" + encodeURIComponent(clave) : "");
     dias[n] = dia;
@@ -25,7 +29,7 @@ export async function GET(request) {
   }
 
   return Response.json(
-    { ...e, claveIncorrecta: Boolean(clave) && !prueba, dias, abiertas, entradaVista, guardado: conBaseDeDatos ? "servidor" : "memoria" },
+    { ...e, claveIncorrecta: Boolean(clave) && !prueba, dias, pausados, abiertas, entradaVista, guardado: conBaseDeDatos ? "servidor" : "memoria" },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

@@ -13,6 +13,7 @@
 //    foto:   "dia5.jpg"            (guarda la imagen en la carpeta privado/fotos)
 //    enlace: "https://..."         (canción, video, playlist, mapa...)
 //    boton:  "Escuchar canción"    (texto del botón del enlace)
+//    pausado: true                 (lo deja cerrado aunque ya llegó su fecha, mientras lo terminas)
 
 // Cada día se abre a la medianoche de esta zona horaria
 export const ZONA = "America/Costa_Rica";
@@ -24,7 +25,8 @@ export const DIAS = [
   // Día 3: llega un chat de "Número desconocido" con el sticker escondido
   { tipo: "sticker", titulo: "Sticker", video: "/regalos/sticker-dia3.mp4", whatsapp: "50684347968", remitente: "Tu amor 💙",
     mensajeWhatsapp: "¡Quiero mi sticker! 🥺💙", boton: "Reclamar mi sticker en WhatsApp 💬" },
-  { tipo: "fisico",  titulo: "Algo dulce", texto: "Busca el paquete número 2. Pista: está donde guardas algo que usas cada mañana." },
+  // Día 4: pausado: true lo mantiene cerrado aunque ya sea su fecha. Bórralo cuando esté listo.
+  { tipo: "fisico",  titulo: "Algo dulce", texto: "Busca el paquete número 2. Pista: está donde guardas algo que usas cada mañana.", pausado: true },
   { tipo: "digital", titulo: "Un recuerdo", texto: "¿Te acuerdas de este día? (Pon una foto de los dos y cuenta la historia.)" },
   { tipo: "fisico",  titulo: "Para tus pies fríos", texto: "Busca el paquete número 6. Pista: revisa debajo de tu almohada." },
   { tipo: "digital", titulo: "5 cosas que amo de ti", texto: "1. Tu risa.\n2. Cómo me escuchas.\n3. ...\n4. ...\n5. ..." },

@@ -1249,7 +1249,9 @@
     const b = puertas[n];
     if (!disponible(n)) {
       b.classList.remove("temblor"); void b.offsetWidth; b.classList.add("temblor");
-      avisar(servidor ? "Paciencia… esta se abre el " + n + " de diciembre 😉" : "Un momento, estoy cargando…");
+      avisar(!servidor ? "Un momento, estoy cargando…"
+        : (servidor.pausados || []).includes(n) ? "Santa todavía está envolviendo este regalo… vuelve en un ratito 🎁"
+        : "Paciencia… esta se abre el " + n + " de diciembre 😉");
       return;
     }
     const yaAbierta = b.classList.contains("abierta");

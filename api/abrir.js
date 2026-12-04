@@ -1,13 +1,14 @@
 // POST /api/abrir  { "dia": 5 }  -> marca ese día como abierto (solo si ya llegó su fecha)
 import { estado, claveValida } from "./_calendario.js";
 import { marcarAbierta } from "./_guardado.js";
+import { DIAS } from "./_dias.js";
 
 export async function POST(request) {
   let n;
   try { n = Number((await request.json()).dia); } catch { n = NaN; }
   const prueba = claveValida(request.url);
   const e = estado(prueba);
-  if (!Number.isInteger(n) || n < 1 || n > e.desbloqueados) {
+  if (!Number.isInteger(n) || n < 1 || n > e.desbloqueados || (DIAS[n - 1].pausado && !prueba)) {
     return Response.json({ ok: false, error: "Ese día todavía no se puede abrir" }, { status: 400 });
   }
   // Tus pruebas con la clave no cuentan como abiertas
