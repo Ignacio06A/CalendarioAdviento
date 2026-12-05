@@ -31,7 +31,8 @@ export const DIAS = [
     items: [["1 ×", "Pedazo de queque de chocolate"], ["Para:", "mi niña hermosa"], ["Repartidora:", "tu mamá 🛵"], ["Ingrediente secreto:", "mucho amor"]],
     total: "Total: ₡ 1 abrazo y 3 besos", estado: "Estado: 🛵 Con tu repartidora", sello: "ENTREGADO A TU MAMÁ ✓",
     pista: "¿Todavía no te llega?\nPídeselo a tu repartidora 😉" },
-  { tipo: "digital", titulo: "Un recuerdo", texto: "¿Te acuerdas de este día? (Pon una foto de los dos y cuenta la historia.)" },
+  // Día 5: pausado: true lo mantiene cerrado aunque ya sea su fecha. Bórralo cuando esté listo.
+  { tipo: "digital", titulo: "Un recuerdo", texto: "¿Te acuerdas de este día? (Pon una foto de los dos y cuenta la historia.)", pausado: true },
   { tipo: "fisico",  titulo: "Para tus pies fríos", texto: "Busca el paquete número 6. Pista: revisa debajo de tu almohada." },
   { tipo: "digital", titulo: "5 cosas que amo de ti", texto: "1. Tu risa.\n2. Cómo me escuchas.\n3. ...\n4. ...\n5. ..." },
   { tipo: "vale",    titulo: "Vale por una noche de película", texto: "Tú eliges la película, yo pongo las palomitas." },
