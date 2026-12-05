@@ -8,6 +8,7 @@
 //  tipo: "fisico"   -> le das una pista para encontrar algo real (se desenvuelve)
 //  tipo: "vale"     -> un cupón para canjear contigo (se raspa)
 //  tipo: "sticker"  -> un chat misterioso con un video-sticker (video, whatsapp, remitente)
+//  tipo: "tiquete"  -> una impresora imprime un tiquete de pedido (tienda, items, total, estado, sello, pista)
 //
 //  Opcionales en cualquier día:
 //    foto:   "dia5.jpg"            (guarda la imagen en la carpeta privado/fotos)
@@ -25,8 +26,11 @@ export const DIAS = [
   // Día 3: llega un chat de "Número desconocido" con el sticker escondido
   { tipo: "sticker", titulo: "Sticker", video: "/regalos/sticker-dia3.mp4", whatsapp: "50684347968", remitente: "Tu amor 💙",
     mensajeWhatsapp: "¡Quiero mi sticker! 🥺💙", boton: "Reclamar mi sticker en WhatsApp 💬" },
-  // Día 4: pausado: true lo mantiene cerrado aunque ya sea su fecha. Bórralo cuando esté listo.
-  { tipo: "fisico",  titulo: "Algo dulce", texto: "Busca el paquete número 2. Pista: está donde guardas algo que usas cada mañana.", pausado: true },
+  // Día 4: el queque de chocolate que le llevó su mamá, como tiquete de pedido
+  { tipo: "tiquete", titulo: "Algo dulce", tienda: "🧁 Pastelería Te Amo 💙", pedido: "Pedido #004 · 4 de diciembre",
+    items: [["1 ×", "Pedazo de queque de chocolate"], ["Para:", "mi niña hermosa"], ["Repartidora:", "tu mamá 🛵"], ["Ingrediente secreto:", "mucho amor"]],
+    total: "Total: ₡ 1 abrazo y 3 besos", estado: "Estado: 🛵 Con tu repartidora", sello: "ENTREGADO A TU MAMÁ ✓",
+    pista: "¿Todavía no te llega?\nPídeselo a tu repartidora 😉" },
   { tipo: "digital", titulo: "Un recuerdo", texto: "¿Te acuerdas de este día? (Pon una foto de los dos y cuenta la historia.)" },
   { tipo: "fisico",  titulo: "Para tus pies fríos", texto: "Busca el paquete número 6. Pista: revisa debajo de tu almohada." },
   { tipo: "digital", titulo: "5 cosas que amo de ti", texto: "1. Tu risa.\n2. Cómo me escuchas.\n3. ...\n4. ...\n5. ..." },

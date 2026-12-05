@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boceto · Día 4 · Pastelería Te Amo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 12px 40px;
+    font-family: "Cormorant Garamond", Georgia, serif; color: #fff6e6; overflow-x: hidden;
+    background: radial-gradient(ellipse at 50% 0%, #1d2f6b 0%, #0b1433 55%, #050916 100%);
+  }
+  h1 { margin: 0; font: 400 clamp(2rem, 7vw, 2.8rem)/1 "Great Vibes", cursive; color: #f2c66d; }
+  .nota { margin: 0 0 8px; font-style: italic; opacity: .7; text-align: center; }
+  #nieve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+  /* ---------- Impresora ---------- */
+  .impresora { position: relative; z-index: 2; width: min(330px, 90vw); }
+  .cuerpo {
+    position: relative; height: 112px; border-radius: 22px 22px 14px 14px;
+    background: linear-gradient(180deg, #f4f6fb, #c9d1e4); box-shadow: 0 18px 40px rgba(0,0,0,.5), inset 0 -6px 0 #aab4cc, inset 0 2px 0 #fff;
+  }
+  .cuerpo::before { /* tapa */
+    content: ""; position: absolute; left: 16px; right: 16px; top: 12px; height: 34px; border-radius: 12px;
+    background: linear-gradient(180deg, #dfe5f2, #c3cbe0); box-shadow: inset 0 2px 4px rgba(0,0,0,.12);
+  }
+  .marca { position: absolute; left: 26px; top: 20px; font: 700 .78rem "Courier Prime", monospace; letter-spacing: .12em; color: #6b7593; }
+  .led { position: absolute; right: 30px; top: 25px; width: 10px; height: 10px; border-radius: 50%; background: #5b6480; box-shadow: inset 0 1px 2px rgba(0,0,0,.4); }
+  .impresora.imprimiendo .led { background: #4fd18a; box-shadow: 0 0 10px #4fd18a; animation: parpadeo .35s steps(2) infinite; }
+  .impresora.listo .led { background: #5b95ff; box-shadow: 0 0 10px #5b95ff; }
+  @keyframes parpadeo { 50% { opacity: .35; } }
+  .impresora.imprimiendo .cuerpo { animation: zumbido .12s linear infinite; }
+  @keyframes zumbido { 50% { transform: translateY(.6px); } }
+  .ranura { position: absolute; left: 22px; right: 22px; bottom: 16px; height: 12px; border-radius: 6px; background: #1b1f2e; box-shadow: inset 0 3px 5px rgba(0,0,0,.7); }
+  .boton-imprimir {
+    position: absolute; left: 50%; bottom: -66px; translate: -50% 0; z-index: 3; white-space: nowrap;
+    padding: 12px 22px; border-radius: 99px; border: 0; cursor: pointer;
+    background: linear-gradient(180deg, #5b95ff, #2a5bd8); color: #fff; font: 700 1.1rem "Cormorant Garamond", serif;
+    box-shadow: 0 10px 24px rgba(40,90,220,.55); animation: respira 2s ease-in-out infinite;
+  }
+  @keyframes respira { 50% { transform: scale(1.06); } }
+  .boton-imprimir[hidden] { display: none; }
+
+  /* ---------- Tiquete ---------- */
+  .salida { position: relative; z-index: 1; width: min(286px, 80vw); margin-top: -28px; padding-top: 0; }
+  .papel {
+    position: relative; padding: 0 20px; color: #2b2b33; font: 400 .98rem/1.55 "Courier Prime", "Courier New", monospace;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,0,0,.012) 3px 4px),
+      linear-gradient(90deg, #fdfcf7, #fffef9 50%, #f6f4ec);
+    box-shadow: 0 14px 30px rgba(0,0,0,.45);
+    transform-origin: top center;
+  }
+  .papel::after { /* borde cortado en zigzag */
+    content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px;
+    background: linear-gradient(-45deg, transparent 6px, #f9f8f2 0) 0 0 / 12px 10px, linear-gradient(45deg, transparent 6px, #f9f8f2 0) 0 0 / 12px 10px;
+    background-repeat: repeat-x; filter: drop-shadow(0 4px 3px rgba(0,0,0,.25));
+  }
+  .papel.vacio { padding-top: 0; padding-bottom: 0; }
+  .papel .espacio { height: 26px; }
+  .papel .espacio.hueco { position: relative; height: 92px; }
+  .linea { overflow: hidden; white-space: pre-wrap; animation: sale .32s ease-out both; }
+  @keyframes sale { from { max-height: 0; opacity: .2; } to { max-height: 4em; opacity: 1; } }
+  .linea.centro { text-align: center; }
+  .linea.titulo { font: 400 1.62rem/1.15 "Great Vibes", cursive; color: #1d3a8a; text-align: center; padding-top: 4px; }
+  .linea.sub { text-align: center; font-size: .85rem; color: #6a6a78; }
+  .linea.raya { color: #9a9aa8; letter-spacing: -.5px; text-align: center; }
+  .linea.fila { display: flex; gap: 8px; }
+  .linea.fila b { font-weight: 700; flex: none; }
+  .linea.total { font-weight: 700; font-size: 1.08rem; color: #1d3a8a; text-align: center; padding: 2px 0; }
+  .linea.estado { margin-top: 4px; text-align: center; font-weight: 700; }
+  .linea.estado span { display: inline-block; padding: 3px 10px; border-radius: 6px; background: #e9f0ff; color: #2a5bd8; }
+  .linea.pista { text-align: center; font-style: italic; color: #4a4a58; font-size: .95rem; }
+  .linea.gracias { text-align: center; font-size: .82rem; color: #8a8a98; }
+
+  /* Sello */
+  .sello {
+    position: absolute; left: 50%; top: 50%; margin-top: -27px; z-index: 2; pointer-events: none;
+    padding: 8px 14px 7px; border: 4px double #2a5bd8; border-radius: 10px; color: #2a5bd8;
+    font: 700 .92rem/1.15 "Courier Prime", monospace; letter-spacing: .04em; text-align: center; white-space: nowrap;
+    background: rgba(255,255,255,.35); mix-blend-mode: multiply; opacity: 0;
+    transform: translate(-50%, 0) rotate(-12deg) scale(2.4);
+  }
+  .sello small { display: block; font-size: .72rem; letter-spacing: .12em; }
+  .sello.golpe { animation: golpe .45s cubic-bezier(.3,1.6,.5,1) forwards; }
+  @keyframes golpe { 0% { opacity: 0; transform: translate(-50%, 0) rotate(-12deg) scale(2.4); } 60% { opacity: .92; transform: translate(-50%, 0) rotate(-12deg) scale(.94); } 100% { opacity: .85; transform: translate(-50%, 0) rotate(-12deg) scale(1); } }
+  .papel.temblor { animation: temblor .3s; }
+  @keyframes temblor { 25% { transform: translateY(3px) rotate(.4deg); } 60% { transform: translateY(-1px) rotate(-.3deg); } }
+
+  .controles { position: relative; z-index: 2; margin-top: 26px; }
+  .controles button { padding: 8px 18px; border-radius: 99px; border: 1px solid rgba(242,198,109,.6); background: transparent; color: #f2c66d; font: 700 1rem "Cormorant Garamond", serif; cursor: pointer; }
+  .controles[hidden] { display: none; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+  <canvas id="nieve"></canvas>
+  <h1>Día 4</h1>
+  <p class="nota">Boceto · así lo vería ella al abrir la ventana</p>
+
+  <div class="impresora" id="impresora">
+    <div class="cuerpo">
+      <span class="marca">PEDIDOS</span>
+      <span class="led"></span>
+      <div class="ranura"></div>
+    </div>
+    <button class="boton-imprimir" id="imprimir">🖨️ Imprimir mi pedido</button>
+  </div>
+
+  <div class="salida">
+    <div class="papel vacio" id="papel" aria-live="polite"></div>
+  </div>
+
+  <div class="controles" id="controles" hidden><button id="repetir">↺ Ver otra vez</button></div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  // Lo que se imprime, línea por línea
+  const TIQUETE = [
+    { c: "espacio" },
+    { c: "titulo", t: "🧁 Pastelería Te Amo 💙" },
+    { c: "sub", t: "Pedido #004 · 4 de diciembre" },
+    { c: "raya", t: "─────────────────────" },
+    { c: "fila", b: "1 ×", t: "Pedazo de queque de chocolate" },
+    { c: "fila", b: "Para:", t: "mi niña hermosa" },
+    { c: "fila", b: "Repartidora:", t: "tu mamá 🛵" },
+    { c: "fila", b: "Ingrediente secreto:", t: "mucho amor" },
+    { c: "raya", t: "─────────────────────" },
+    { c: "total", t: "Total: ₡ 1 abrazo y 3 besos" },
+    { c: "raya", t: "─────────────────────" },
+    { c: "estado", h: "<span>Estado: 🛵 Con tu repartidora</span>" },
+    { c: "espacio", sello: true },
+    { c: "pista", t: "¿Todavía no te llega?\nPídeselo a tu repartidora 😉" },
+    { c: "espacio" },
+    { c: "gracias", t: "★ Gracias por su preferencia ★" },
+    { c: "espacio" },
+  ];
+
+  /* ---------- Sonidos (Web Audio, sin archivos) ---------- */
+  let audio = null;
+  function sonidoImpresion(dur) {
+    if (!audio) return;
+    const t = audio.currentTime, n = Math.floor(audio.sampleRate * dur);
+    const buf = audio.createBuffer(1, n, audio.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) {
+      const paso = Math.floor(i / (audio.sampleRate / 90)) % 2; // traqueteo del cabezal
+      d[i] = (Math.random() * 2 - 1) * (0.35 + paso * 0.65);
+    }
+    const src = audio.createBufferSource(); src.buffer = buf;
+    const f = audio.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 2400; f.Q.value = 1.2;
+    const g = audio.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f).connect(g).connect(audio.destination); src.start(t);
+  }
+  function sonidoSello() {
+    if (!audio) return;
+    const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.18);
+    g.gain.setValueAtTime(0.55, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.3);
+  }
+  function campanita() {
+    if (!audio) return;
+    [1568, 2093].forEach((fr, i) => {
+      const t = audio.currentTime + i * 0.12, o = audio.createOscillator(), g = audio.createGain();
+      o.type = "triangle"; o.frequency.value = fr;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.09, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.8);
+      o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.9);
+    });
+  }
+  const vibrar = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch {} };
+
+  /* ---------- Imprimir ---------- */
+  let corrida = 0;
+  async function imprimir() {
+    const id = ++corrida;
+    try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch {}
+    $("imprimir").hidden = true; $("controles").hidden = true;
+    const papel = $("papel"), imp = $("impresora");
+    papel.innerHTML = ""; papel.classList.remove("vacio");
+    imp.classList.remove("listo"); imp.classList.add("imprimiendo");
+    let lugarSello = null;
+
+    for (const l of TIQUETE) {
+      if (id !== corrida) return;
+      const el = document.createElement("div");
+      if (l.c === "espacio") { el.className = "espacio" + (l.sello ? " hueco" : ""); if (l.sello) lugarSello = el; }
+      else {
+        el.className = "linea " + l.c;
+        if (l.c === "fila") el.innerHTML = "<b></b><span></span>", el.firstChild.textContent = l.b, el.lastChild.textContent = l.t;
+        else if (l.h) el.innerHTML = l.h;
+        else el.textContent = l.t;
+      }
+      papel.appendChild(el);
+      const dur = l.c === "espacio" ? 0.12 : 0.32;
+      sonidoImpresion(dur); vibrar(8);
+      await espera(l.c === "espacio" ? 140 : 380);
+      if (l.sello) break; // el sello se pone a mitad de la impresión
+    }
+    if (id !== corrida) return;
+
+    // Golpe del sello
+    imp.classList.remove("imprimiendo");
+    await espera(500); if (id !== corrida) return;
+    const sello = document.createElement("div");
+    sello.className = "sello"; sello.innerHTML = "ENTREGADO A TU MAMÁ ✓<small>★ PEDIDO #004 ★</small>";
+    lugarSello.appendChild(sello);
+    requestAnimationFrame(() => sello.classList.add("golpe"));
+    await espera(260); if (id !== corrida) return;
+    sonidoSello(); vibrar([30, 20, 40]);
+    papel.classList.remove("temblor"); void papel.offsetWidth; papel.classList.add("temblor");
+    await espera(700); if (id !== corrida) return;
+
+    // Termina de imprimir el resto
+    imp.classList.add("imprimiendo");
+    const resto = TIQUETE.slice(TIQUETE.findIndex((l) => l.sello) + 1);
+    for (const l of resto) {
+      if (id !== corrida) return;
+      const el = document.createElement("div");
+      if (l.c === "espacio") el.className = "espacio";
+      else { el.className = "linea " + l.c; el.textContent = l.t; }
+      papel.appendChild(el);
+      sonidoImpresion(l.c === "espacio" ? 0.12 : 0.32); vibrar(8);
+      await espera(l.c === "espacio" ? 140 : 380);
+    }
+    imp.classList.remove("imprimiendo"); imp.classList.add("listo");
+    campanita();
+    $("controles").hidden = false;
+  }
+
+  $("imprimir").onclick = imprimir;
+  $("repetir").onclick = () => {
+    corrida++; $("papel").innerHTML = ""; $("papel").classList.add("vacio");
+    $("impresora").classList.remove("listo", "imprimiendo");
+    $("controles").hidden = true; $("imprimir").hidden = false;
+  };
+
+  /* Nieve suave de fondo */
+  (function nieve() {
+    const c = $("nieve"), x = c.getContext("2d"); let copos = [];
+    function tam() { c.width = innerWidth; c.height = innerHeight; copos = Array.from({ length: 70 }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height, r: Math.random() * 2 + .6, v: Math.random() * .5 + .2 })); }
+    tam(); addEventListener("resize", tam);
+    (function cuadro() {
+      x.clearRect(0, 0, c.width, c.height); x.fillStyle = "rgba(255,255,255,.7)";
+      for (const p of copos) { p.y += p.v; p.x += Math.sin(p.y / 40) * .3; if (p.y > c.height) p.y = -4; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); }
+      requestAnimationFrame(cuadro);
+    })();
+  })();
+</script>
+</body>
+</html>

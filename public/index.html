@@ -6,7 +6,7 @@
 <title>Calendario de Adviento</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --oro:#f2c66d; --oro2:#b8862f; --crema:#fff6e6;
@@ -292,6 +292,61 @@
     background:linear-gradient(180deg, #5b95ff, #2a5bd8); color:#fff; font:600 .92rem system-ui, sans-serif; box-shadow:0 8px 20px rgba(40,90,220,.5); animation:sk-entra .5s both; }
   .sk-otra { padding:7px 16px; border-radius:99px; border:1px solid rgba(242,198,109,.6); background:transparent; color:var(--oro); font:700 1rem "Cormorant Garamond", serif; cursor:pointer; }
   .sk-otra[hidden] { display:none; }
+
+  /* ---------- Tiquete de pedido (impresora) ---------- */
+  .tq-velo { position:fixed; inset:0; z-index:56; overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; align-items:center; padding:54px 12px 40px;
+    background:radial-gradient(ellipse at 50% 20%, rgba(20,34,90,.97), rgba(3,6,18,.99) 75%); animation:fundido .4s; }
+  .tq-velo[hidden] { display:none; }
+  .tq-x { position:fixed; top:12px; right:14px; z-index:3; width:42px; height:42px; border:0; border-radius:50%; background:rgba(255,255,255,.12); color:#fff; font-size:1.6rem; line-height:1; cursor:pointer; }
+  .tq-x:focus-visible, .tq-boton:focus-visible, .tq-otra:focus-visible { outline:3px solid var(--oro2); outline-offset:3px; }
+  .tq-impresora { position:relative; z-index:2; flex:none; width:min(330px, 90vw); }
+  .tq-cuerpo { position:relative; height:112px; border-radius:22px 22px 14px 14px; background:linear-gradient(180deg, #f4f6fb, #c9d1e4);
+    box-shadow:0 18px 40px rgba(0,0,0,.5), inset 0 -6px 0 #aab4cc, inset 0 2px 0 #fff; }
+  .tq-cuerpo::before { content:""; position:absolute; left:16px; right:16px; top:12px; height:34px; border-radius:12px; background:linear-gradient(180deg, #dfe5f2, #c3cbe0); box-shadow:inset 0 2px 4px rgba(0,0,0,.12); }
+  .tq-marca { position:absolute; left:26px; top:20px; font:700 .78rem "Courier Prime", monospace; letter-spacing:.12em; color:#6b7593; }
+  .tq-led { position:absolute; right:30px; top:25px; width:10px; height:10px; border-radius:50%; background:#5b6480; box-shadow:inset 0 1px 2px rgba(0,0,0,.4); }
+  .tq-impresora.tq-imprimiendo .tq-led { background:#4fd18a; box-shadow:0 0 10px #4fd18a; animation:tq-parpadeo .35s steps(2) infinite; }
+  .tq-impresora.tq-listo .tq-led { background:#5b95ff; box-shadow:0 0 10px #5b95ff; }
+  @keyframes tq-parpadeo { 50% { opacity:.35; } }
+  .tq-impresora.tq-imprimiendo .tq-cuerpo { animation:tq-zumbido .12s linear infinite; }
+  @keyframes tq-zumbido { 50% { transform:translateY(.6px); } }
+  .tq-ranura { position:absolute; left:22px; right:22px; bottom:16px; height:12px; border-radius:6px; background:#1b1f2e; box-shadow:inset 0 3px 5px rgba(0,0,0,.7); }
+  .tq-boton { position:absolute; left:50%; bottom:-66px; translate:-50% 0; z-index:3; white-space:nowrap; padding:12px 22px; border-radius:99px; border:0; cursor:pointer;
+    background:linear-gradient(180deg, #5b95ff, #2a5bd8); color:#fff; font:700 1.1rem "Cormorant Garamond", serif; box-shadow:0 10px 24px rgba(40,90,220,.55); animation:tq-respira 2s ease-in-out infinite; }
+  @keyframes tq-respira { 50% { transform:scale(1.06); } }
+  .tq-boton[hidden] { display:none; }
+  .tq-salida { position:relative; z-index:1; flex:none; width:min(286px, 80vw); margin-top:-28px; }
+  .tq-papel { position:relative; padding:0 20px; color:#2b2b33; font:400 .98rem/1.55 "Courier Prime", "Courier New", monospace; text-align:left;
+    background:repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,0,0,.012) 3px 4px), linear-gradient(90deg, #fdfcf7, #fffef9 50%, #f6f4ec);
+    box-shadow:0 14px 30px rgba(0,0,0,.45); }
+  .tq-papel::after { content:""; position:absolute; left:0; right:0; bottom:-10px; height:10px;
+    background:linear-gradient(-45deg, transparent 6px, #f9f8f2 0) 0 0 / 12px 10px, linear-gradient(45deg, transparent 6px, #f9f8f2 0) 0 0 / 12px 10px;
+    background-repeat:repeat-x; filter:drop-shadow(0 4px 3px rgba(0,0,0,.25)); }
+  .tq-papel.tq-vacio { display:none; }
+  .tq-espacio { height:26px; }
+  .tq-espacio.tq-hueco { position:relative; height:92px; }
+  .tq-linea { overflow:hidden; white-space:pre-wrap; animation:tq-sale .32s ease-out both; }
+  @keyframes tq-sale { from { max-height:0; opacity:.2; } to { max-height:4em; opacity:1; } }
+  .tq-titulo { font:400 1.62rem/1.15 "Great Vibes", cursive; color:#1d3a8a; text-align:center; padding-top:4px; }
+  .tq-sub { text-align:center; font-size:.85rem; color:#6a6a78; }
+  .tq-raya { color:#9a9aa8; letter-spacing:-.5px; text-align:center; }
+  .tq-fila { display:flex; gap:8px; }
+  .tq-fila b { font-weight:700; flex:none; }
+  .tq-total { font-weight:700; font-size:1.08rem; color:#1d3a8a; text-align:center; padding:2px 0; }
+  .tq-estado { margin-top:4px; text-align:center; font-weight:700; }
+  .tq-estado span { display:inline-block; padding:3px 10px; border-radius:6px; background:#e9f0ff; color:#2a5bd8; }
+  .tq-pista { text-align:center; font-style:italic; color:#4a4a58; font-size:.95rem; }
+  .tq-gracias { text-align:center; font-size:.82rem; color:#8a8a98; }
+  .tq-sello { position:absolute; left:50%; top:50%; margin-top:-27px; z-index:2; pointer-events:none; padding:8px 14px 7px; border:4px double #2a5bd8; border-radius:10px; color:#2a5bd8;
+    font:700 .92rem/1.15 "Courier Prime", monospace; letter-spacing:.04em; text-align:center; white-space:nowrap; background:rgba(255,255,255,.35); mix-blend-mode:multiply;
+    opacity:.85; transform:translate(-50%, 0) rotate(-12deg); }
+  .tq-sello small { display:block; font-size:.72rem; letter-spacing:.12em; }
+  .tq-sello.tq-golpe { animation:tq-golpe .45s cubic-bezier(.3,1.6,.5,1) both; }
+  @keyframes tq-golpe { 0% { opacity:0; transform:translate(-50%, 0) rotate(-12deg) scale(2.4); } 60% { opacity:.92; transform:translate(-50%, 0) rotate(-12deg) scale(.94); } }
+  .tq-papel.tq-temblor { animation:tq-temblor .3s; }
+  @keyframes tq-temblor { 25% { transform:translateY(3px) rotate(.4deg); } 60% { transform:translateY(-1px) rotate(-.3deg); } }
+  .tq-otra { flex:none; margin-top:26px; padding:8px 18px; border-radius:99px; border:1px solid rgba(242,198,109,.6); background:transparent; color:var(--oro); font:700 1rem "Cormorant Garamond", serif; cursor:pointer; }
+  .tq-otra[hidden] { display:none; }
 
   /* ---------- Rasca y gana (vales) ---------- */
   .cupon-sombra { filter:drop-shadow(0 22px 34px rgba(0,0,0,.55)); margin:26px auto 22px; animation:cupon-entra .8s cubic-bezier(.2,1.3,.4,1); }
@@ -915,6 +970,15 @@
     <button class="boton secundario" id="cerrar">Cerrar</button>
   </div>
 </div>
+<div class="tq-velo" id="tq-velo" role="dialog" aria-modal="true" aria-label="Tu pedido" hidden>
+  <button class="tq-x" id="tq-x" aria-label="Cerrar">×</button>
+  <div class="tq-impresora" id="tq-impresora">
+    <div class="tq-cuerpo"><span class="tq-marca">PEDIDOS</span><span class="tq-led"></span><div class="tq-ranura"></div></div>
+    <button class="tq-boton" id="tq-boton">🖨️ Imprimir mi pedido</button>
+  </div>
+  <div class="tq-salida"><div class="tq-papel tq-vacio" id="tq-papel" aria-live="polite"></div></div>
+  <button class="tq-otra" id="tq-otra" hidden>↺ Imprimir otra vez</button>
+</div>
 <div class="sk-velo" id="sk-velo" role="dialog" aria-modal="true" aria-label="Un mensaje nuevo" hidden>
   <button class="sk-x" id="sk-x" aria-label="Cerrar">×</button>
   <div class="sk-cel" id="sk-cel">
@@ -1064,6 +1128,8 @@
       '<path d="M4 6h16a1 1 0 0 1 1 1v3a2 2 0 0 0 0 4v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a2 2 0 0 0 0-4V7a1 1 0 0 1 1-1z"/>' +
       '<path d="M15 7v10" stroke-dasharray="1.2 2.2"/>' +
       '<path d="m9 9.3.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L6.1 11.4l2-.3z"/>') },
+    tiquete: { etiqueta: "Pedido especial", icono: svg(
+      '<path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 11h6M9 14h4"/>') },
     sticker: { etiqueta: "Mensaje misterioso", icono: svg(
       '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>' +
       '<path d="M10.2 9.2a1.8 1.8 0 1 1 2.6 1.6c-.5.3-.8.7-.8 1.2M12 14.2v.1"/>') },
@@ -1271,6 +1337,7 @@
     const tipo = DATOS[n].tipo, primera = !yaAbierta && !reducido;
     setTimeout(() => {
       if (tipo === "sticker") abrirSticker(n, primera);
+      else if (tipo === "tiquete") abrirTiquete(n, primera);
       else if (primera && tipo === "fisico") desenvolver(n);
       else if (primera && tipo === "vale") rascar(n);
       else mostrar(n, !yaAbierta);
@@ -1617,6 +1684,142 @@
   $("cerrar-x").onclick = cerrar;
   $("velo").addEventListener("click", (e) => { if (e.target === $("velo")) cerrar(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("velo").hidden) cerrar(); });
+
+  /* ---------- Tiquete de pedido: una impresora lo imprime línea por línea ---------- */
+  const tq = { corrida: 0, dia: 0, audio: null };
+  const tqEspera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function tqLineas(dia) {
+    const raya = { c: "raya", t: "─────────────────────" };
+    return [
+      { c: "espacio" },
+      { c: "titulo", t: dia.tienda || "🧁 Pastelería Te Amo 💙" },
+      { c: "sub", t: dia.pedido || "Pedido #" + String(tq.dia).padStart(3, "0") },
+      raya,
+      ...(dia.items || []).map(([b, t]) => ({ c: "fila", b, t })),
+      raya,
+      { c: "total", t: dia.total || "" },
+      raya,
+      { c: "estado", t: dia.estado || "" },
+      { c: "sello" },
+      { c: "pista", t: dia.pista || "" },
+      { c: "espacio" },
+      { c: "gracias", t: "★ Gracias por su preferencia ★" },
+      { c: "espacio" },
+    ];
+  }
+
+  function tqCrear(l, dia) {
+    const el = document.createElement("div");
+    if (l.c === "espacio") { el.className = "tq-espacio"; return el; }
+    if (l.c === "sello") { el.className = "tq-espacio tq-hueco"; return el; }
+    el.className = "tq-linea tq-" + l.c;
+    if (l.c === "fila") { el.append(document.createElement("b"), document.createElement("span")); el.firstChild.textContent = l.b; el.lastChild.textContent = l.t; }
+    else if (l.c === "estado") { el.append(document.createElement("span")); el.firstChild.textContent = l.t; }
+    else el.textContent = l.t;
+    return el;
+  }
+  function tqSello(dia) {
+    const s = document.createElement("div"); s.className = "tq-sello";
+    s.textContent = dia.sello || "ENTREGADO ✓";
+    const pie = document.createElement("small"); pie.textContent = "★ PEDIDO #" + String(tq.dia).padStart(3, "0") + " ★"; s.append(pie);
+    return s;
+  }
+
+  // Sonidos propios (traqueteo del cabezal, golpe del sello, campanita)
+  function tqTraqueteo(dur) {
+    const a = tq.audio; if (!a) return;
+    const t = a.currentTime, n = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (0.35 + (Math.floor(i / (a.sampleRate / 90)) % 2) * 0.65);
+    const src = a.createBufferSource(); src.buffer = buf;
+    const f = a.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 2400; f.Q.value = 1.2;
+    const g = a.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f).connect(g).connect(a.destination); src.start(t);
+  }
+  function tqGolpe() {
+    const a = tq.audio; if (!a) return;
+    const t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+    o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.18);
+    g.gain.setValueAtTime(0.55, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + 0.3);
+  }
+
+  function tqReiniciar() {
+    tq.corrida++;
+    const papel = $("tq-papel");
+    papel.innerHTML = ""; papel.classList.add("tq-vacio");
+    $("tq-impresora").classList.remove("tq-listo", "tq-imprimiendo");
+    $("tq-otra").hidden = true;
+    return tq.corrida;
+  }
+
+  async function tqImprimir() {
+    const id = tqReiniciar(), dia = DATOS[tq.dia];
+    try { tq.audio = tq.audio || new (window.AudioContext || window.webkitAudioContext)(); tq.audio.resume(); } catch {}
+    $("tq-boton").hidden = true;
+    const papel = $("tq-papel"), imp = $("tq-impresora");
+    papel.classList.remove("tq-vacio");
+    imp.classList.add("tq-imprimiendo");
+    for (const l of tqLineas(dia)) {
+      if (id !== tq.corrida) return;
+      const el = papel.appendChild(tqCrear(l, dia));
+      if (l.c === "sello") {
+        // Pausa, y cae el sello de golpe
+        imp.classList.remove("tq-imprimiendo");
+        await tqEspera(500); if (id !== tq.corrida) return;
+        const s = el.appendChild(tqSello(dia)); s.classList.add("tq-golpe");
+        await tqEspera(260); if (id !== tq.corrida) return;
+        tqGolpe(); vibrar([30, 20, 40]);
+        papel.classList.remove("tq-temblor"); void papel.offsetWidth; papel.classList.add("tq-temblor");
+        await tqEspera(700); if (id !== tq.corrida) return;
+        imp.classList.add("tq-imprimiendo");
+        continue;
+      }
+      const corto = l.c === "espacio";
+      tqTraqueteo(corto ? 0.12 : 0.32); vibrar(8);
+      el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      await tqEspera(corto ? 140 : 380);
+    }
+    if (id !== tq.corrida) return;
+    imp.classList.remove("tq-imprimiendo"); imp.classList.add("tq-listo");
+    sonido("campanas"); confeti();
+    $("tq-otra").hidden = false;
+  }
+
+  // Cuando ya lo vio: el tiquete completo, sin esperar
+  function tqCompleto() {
+    tqReiniciar();
+    const dia = DATOS[tq.dia], papel = $("tq-papel");
+    papel.classList.remove("tq-vacio");
+    for (const l of tqLineas(dia)) {
+      const el = papel.appendChild(tqCrear(l, dia));
+      el.style.animation = "none";
+      if (l.c === "sello") el.appendChild(tqSello(dia));
+    }
+    $("tq-boton").hidden = true;
+    $("tq-impresora").classList.add("tq-listo");
+    $("tq-otra").hidden = false;
+  }
+
+  function abrirTiquete(n, primera) {
+    tq.dia = n;
+    $("tq-velo").hidden = false; $("tq-velo").scrollTop = 0;
+    $("principal").inert = true;
+    document.body.style.overflow = "hidden";
+    if (primera) { tqReiniciar(); $("tq-boton").hidden = false; $("tq-boton").focus(); }
+    else { tqCompleto(); $("tq-x").focus(); }
+  }
+  function cerrarTiquete() {
+    tq.corrida++;
+    $("tq-velo").hidden = true;
+    $("principal").inert = false;
+    document.body.style.overflow = "";
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+  $("tq-boton").onclick = tqImprimir;
+  $("tq-otra").onclick = () => { $("tq-velo").scrollTo({ top: 0, behavior: "smooth" }); tqImprimir(); };
+  $("tq-x").onclick = cerrarTiquete;
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("tq-velo").hidden) cerrarTiquete(); });
 
   /* ---------- Sticker misterioso: llega de un número desconocido ---------- */
   const sk = { corrida: 0, dia: 0 };
