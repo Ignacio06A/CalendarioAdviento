@@ -47,7 +47,8 @@ export const DIAS = [
       { p: "¿Qué película vamos a ir a ver este mes?", op: ["Hunger Games: Amanecer en la cosecha 🏹", "Spider-Man: Brand New Day 🕷️", "Avengers: Doomsday 🦸"], ok: 2 },
     ],
     vale: { titulo: "Vale por un abrazo de 5 minutos", texto: "sin soltarte, aunque se nos duerman los brazos." } },
-  { tipo: "fisico",  titulo: "Para tus pies fríos", texto: "Busca el paquete número 6. Pista: revisa debajo de tu almohada." },
+  // Día 6: pausado mientras se prepara. Borra pausado: true cuando esté listo.
+  { tipo: "fisico",  titulo: "Para tus pies fríos", texto: "Busca el paquete número 6. Pista: revisa debajo de tu almohada.", pausado: true },
   { tipo: "digital", titulo: "5 cosas que amo de ti", texto: "1. Tu risa.\n2. Cómo me escuchas.\n3. ...\n4. ...\n5. ..." },
   { tipo: "vale",    titulo: "Vale por una noche de película", texto: "Tú eliges la película, yo pongo las palomitas." },
   { tipo: "fisico",  titulo: "Un momento calentito", texto: "Busca el paquete número 9. Pista: cerca de las tazas." },
