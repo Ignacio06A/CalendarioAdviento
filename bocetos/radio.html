@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boceto · Día 5 · Radio Nosotros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 12px 48px;
+    font-family: "Cormorant Garamond", Georgia, serif; color: #fff6e6; overflow-x: hidden;
+    background: radial-gradient(ellipse at 50% 0%, #1d2f6b 0%, #0b1433 55%, #050916 100%);
+  }
+  h1 { margin: 0; font: 400 clamp(2rem, 7vw, 2.8rem)/1 "Great Vibes", cursive; color: #f2c66d; }
+  .nota { margin: 0; font-style: italic; opacity: .7; text-align: center; }
+  #nieve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  main { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(380px, 94vw); }
+
+  .pista-top { margin: 0; text-align: center; font-size: 1.25rem; font-style: italic; color: #fff6e6; }
+  .pista-top small { display: block; font-size: .9rem; opacity: .65; font-style: normal; }
+
+  /* ---------- Radio ---------- */
+  .radio {
+    position: relative; width: 100%; margin-top: 22px; padding: 16px 16px 18px; border-radius: 26px;
+    background:
+      repeating-linear-gradient(92deg, rgba(0,0,0,.06) 0 2px, transparent 2px 7px),
+      linear-gradient(160deg, #8a5634, #5e3520 60%, #4a2915);
+    box-shadow: 0 24px 50px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,220,180,.35), inset 0 -5px 0 rgba(0,0,0,.35);
+  }
+  .radio::before { /* asa */
+    content: ""; position: absolute; left: 30%; right: 30%; top: -22px; height: 26px; border: 6px solid #3a1f10; border-bottom: 0; border-radius: 16px 16px 0 0;
+  }
+  .marca-radio { text-align: center; font: 400 1.5rem/1 "Great Vibes", cursive; color: #f2c66d; text-shadow: 0 1px 0 rgba(0,0,0,.5); margin-bottom: 8px; }
+  .fila-radio { display: flex; gap: 12px; align-items: center; }
+  .parlante {
+    flex: 1; height: 110px; border-radius: 14px; border: 3px solid #3a1f10;
+    background: radial-gradient(circle, #2a1a10 1.6px, transparent 2px) 0 0 / 9px 9px, linear-gradient(#c9a77a, #a88456);
+    box-shadow: inset 0 3px 8px rgba(0,0,0,.45);
+  }
+  .radio.suena .parlante { animation: late-parlante .18s ease-in-out infinite alternate; }
+  @keyframes late-parlante { to { transform: scale(1.015); } }
+  .perilla {
+    flex: none; width: 92px; height: 92px; border-radius: 50%; cursor: grab; touch-action: none; position: relative;
+    background: radial-gradient(circle at 35% 30%, #f0e2c4, #b99b6a 55%, #7d6136);
+    box-shadow: 0 6px 14px rgba(0,0,0,.5), inset 0 -4px 8px rgba(0,0,0,.3);
+  }
+  .perilla:active { cursor: grabbing; }
+  .perilla::before { /* estrías */
+    content: ""; position: absolute; inset: 6px; border-radius: 50%;
+    background: repeating-conic-gradient(rgba(0,0,0,.18) 0 4deg, transparent 4deg 12deg);
+  }
+  .perilla .marca { position: absolute; left: 50%; top: 8px; width: 6px; height: 22px; margin-left: -3px; border-radius: 3px; background: #4a2915; }
+  .perilla:focus-visible { outline: 3px solid #f2c66d; outline-offset: 4px; }
+
+  .dial {
+    position: relative; margin-top: 14px; height: 58px; border-radius: 10px; overflow: hidden; cursor: ew-resize; touch-action: none;
+    background: linear-gradient(180deg, #fff3cf, #f2dca0); box-shadow: inset 0 3px 8px rgba(0,0,0,.35), 0 0 0 3px #3a1f10;
+  }
+  .radio.encendida .dial { box-shadow: inset 0 3px 8px rgba(0,0,0,.25), 0 0 0 3px #3a1f10, 0 0 22px rgba(255,210,120,.55); }
+  .escala { position: absolute; left: 0; right: 0; top: 6px; height: 30px; }
+  .escala i { position: absolute; bottom: 0; width: 1px; background: #5b4224; }
+  .escala b { position: absolute; top: -2px; translate: -50% 0; font: 700 .68rem "Courier Prime", monospace; color: #5b4224; }
+  .aguja { position: absolute; top: 4px; bottom: 4px; width: 3px; margin-left: -1.5px; background: #c8202f; box-shadow: 0 0 6px rgba(200,32,47,.7); border-radius: 2px; }
+  .frecuencia { position: absolute; right: 8px; bottom: 3px; font: 700 .82rem "Courier Prime", monospace; color: #7a1520; }
+  .finos { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
+  .finos button { width: 44px; height: 34px; border-radius: 10px; border: 0; cursor: pointer; background: #3a1f10; color: #f2c66d; font-size: 1rem; box-shadow: inset 0 -3px 0 rgba(0,0,0,.4); }
+
+  /* Pantallita de lo que suena */
+  .pantalla {
+    width: 100%; min-height: 104px; padding: 12px 14px; border-radius: 14px; text-align: left;
+    background: #0a1022; border: 1px solid rgba(140,180,255,.25); box-shadow: inset 0 0 20px rgba(0,0,0,.6);
+    font: 400 1rem/1.45 "Courier Prime", monospace; color: #9fc0ff;
+  }
+  .pantalla .est { display: block; font-weight: 700; color: #f2c66d; margin-bottom: 4px; letter-spacing: .04em; }
+  .pantalla.estatica { color: #5f6c8f; }
+  .cursor::after { content: "▌"; animation: parp 1s steps(2) infinite; }
+  @keyframes parp { 50% { opacity: 0; } }
+
+  /* ---------- Concurso ---------- */
+  .concurso { width: 100%; display: none; flex-direction: column; gap: 10px; }
+  .concurso.ver { display: flex; animation: entra .5s cubic-bezier(.2,1.3,.4,1); }
+  @keyframes entra { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+  .marcador { display: flex; justify-content: center; gap: 8px; }
+  .marcador i { width: 30px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.18); transition: background .4s; }
+  .marcador i.ok { background: #f2c66d; box-shadow: 0 0 10px rgba(242,198,109,.7); }
+  .pregunta { margin: 0; text-align: center; font: 700 1.35rem/1.25 "Cormorant Garamond", serif; color: #fff; }
+  .pregunta small { display: block; font: 500 .9rem "Courier Prime", monospace; color: #f2c66d; letter-spacing: .1em; margin-bottom: 4px; }
+  .opcion {
+    width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(160,195,255,.35); cursor: pointer; text-align: left;
+    background: rgba(30,52,120,.55); color: #fff; font: 600 1.05rem system-ui, sans-serif; transition: transform .15s, background .2s;
+  }
+  .opcion:hover { transform: translateX(3px); }
+  .opcion.mal { background: rgba(160,30,50,.55); border-color: #e2485d; animation: no .4s; }
+  .opcion.bien { background: rgba(40,140,90,.6); border-color: #5ee0a0; }
+  @keyframes no { 25%, 75% { transform: translateX(-6px); } 50% { transform: translateX(6px); } }
+  .opcion:disabled { cursor: default; }
+
+  /* ---------- Vale ganado ---------- */
+  .premio { display: none; width: 100%; text-align: center; }
+  .premio.ver { display: block; animation: entra .6s cubic-bezier(.2,1.4,.4,1); }
+  .vale {
+    position: relative; margin-top: 8px; padding: 22px 20px 20px; border-radius: 16px; color: #3a2a12;
+    background: linear-gradient(160deg, #fff4d6, #f2d488); box-shadow: 0 18px 40px rgba(0,0,0,.5), inset 0 0 0 2px #c9a24e, inset 0 0 0 7px #fff4d6, inset 0 0 0 8px #c9a24e;
+  }
+  .vale .tag { font: 700 .8rem "Courier Prime", monospace; letter-spacing: .2em; color: #8a6420; }
+  .vale h3 { margin: 6px 0 4px; font: 400 2.1rem/1.1 "Great Vibes", cursive; color: #1d3a8a; }
+  .vale p { margin: 0; font-size: 1.1rem; font-style: italic; }
+  .vale .firma { margin-top: 10px; font: 400 1.3rem "Great Vibes", cursive; color: #8a6420; }
+
+  .controles { margin-top: 6px; }
+  .controles button { padding: 8px 18px; border-radius: 99px; border: 1px solid rgba(242,198,109,.6); background: transparent; color: #f2c66d; font: 700 1rem "Cormorant Garamond", serif; cursor: pointer; }
+
+  .empezar {
+    padding: 13px 24px; border-radius: 99px; border: 0; cursor: pointer; background: linear-gradient(180deg, #5b95ff, #2a5bd8); color: #fff;
+    font: 700 1.15rem "Cormorant Garamond", serif; box-shadow: 0 10px 24px rgba(40,90,220,.55); animation: respira 2s ease-in-out infinite;
+  }
+  @keyframes respira { 50% { transform: scale(1.06); } }
+  [hidden] { display: none !important; }
+  .confeti { position: fixed; top: -12px; width: 9px; height: 14px; z-index: 50; pointer-events: none; border-radius: 2px; animation: cae linear forwards; }
+  @keyframes cae { to { transform: translate(var(--dx), 105vh) rotate(var(--r)); } }
+</style>
+</head>
+<body>
+  <canvas id="nieve"></canvas>
+  <h1>Día 5</h1>
+  <p class="nota">Boceto · respuestas y vale inventados, para ver cómo queda</p>
+
+  <main>
+    <p class="pista-top" id="pista">Sintoniza el día que todo empezó 💙<small>Gira la perilla o desliza el dial · el número esconde el día y el mes</small></p>
+
+    <div class="radio" id="radio">
+      <div class="marca-radio">Radio Nosotros</div>
+      <div class="fila-radio">
+        <div class="parlante"></div>
+        <div class="perilla" id="perilla" tabindex="0" role="slider" aria-label="Sintonizar" aria-valuemin="88" aria-valuemax="108"><span class="marca"></span></div>
+      </div>
+      <div class="dial" id="dial">
+        <div class="escala" id="escala"></div>
+        <div class="aguja" id="aguja"></div>
+        <div class="frecuencia" id="frec">88.0 FM</div>
+      </div>
+      <div class="finos"><button id="menos" aria-label="Bajar 0.1">◀</button><button id="mas" aria-label="Subir 0.1">▶</button></div>
+    </div>
+
+    <button class="empezar" id="encender">📻 Encender la radio</button>
+
+    <div class="pantalla estatica" id="pantalla" aria-live="polite" hidden>
+      <span class="cursor">kshhhhh… ksshhh…</span>
+    </div>
+
+    <section class="concurso" id="concurso" aria-live="polite">
+      <div class="marcador" id="marcador"><i></i><i></i><i></i></div>
+      <p class="pregunta" id="pregunta"></p>
+      <div id="opciones" style="display:flex; flex-direction:column; gap:8px"></div>
+    </section>
+
+    <section class="premio" id="premio">
+      <div class="vale">
+        <div class="tag">★ PREMIO DEL CONCURSO ★</div>
+        <h3 id="vale-titulo"></h3>
+        <p id="vale-texto"></p>
+        <div class="firma">— Radio Nosotros 💙</div>
+      </div>
+    </section>
+
+    <div class="controles"><button id="repetir">↺ Ver otra vez</button></div>
+  </main>
+
+<script>
+  /* ================== DATOS (aquí van los reales) ================== */
+  const OBJETIVO = 108.7; // 8 de julio: el día que se hicieron novios
+  const EMISORAS = [
+    { f: 93.7,  nombre: "93.7 · OFERTAS",           txt: "Gran promoción: 2×1 en abrazos. Válido solo para mi niña hermosa." },
+    { f: 101.1, nombre: "101.1 · ECONOMÍA",         txt: "Se dispara el precio de los besos. Se recomienda pedirlos al por mayor." },
+    { f: 105.5, nombre: "105.5 · SE BUSCA",         txt: "Se busca a la mujer más bonita de Costa Rica. Si estás escuchando esto… ya te encontré." },
+    { f: 107.9, nombre: "107.9 · LLAMADA DE OYENTE", txt: "Hola, sí… quería saludar a mi novia y decirle que es la princesa más hermosa, preciosa, linda, bella, inteligente, increíble, maravillosa…" },
+  ];
+  const PREGUNTAS = [
+    { p: "¿Qué es lo que más me da miedo?",          op: ["Las cucarachas voladoras 🪳", "Las alturas 🏔️", "Quedarme sin internet 📵"], ok: 1 },
+    { p: "¿Cuándo fue nuestro primer beso?",          op: ["El 11 de septiembre", "El 12 de septiembre", "El 12 de octubre"], ok: 1 },
+    { p: "¿Qué película vamos a ir a ver este mes?", op: ["Hunger Games: Amanecer en la cosecha 🏹", "Spider-Man: Brand New Day 🕷️", "Avengers: Doomsday 🦸"], ok: 2 },
+  ];
+  const VALE = { titulo: "Vale por un abrazo de 5 minutos", texto: "sin soltarte, aunque se nos duerman los brazos." };
+  /* ================================================================== */
+
+  const $ = (id) => document.getElementById(id);
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  const MIN = 88, MAX = 110;
+  let frec = 88.0, pos = 88.0, encendida = false, sintonizada = false, estActual = null, corrida = 0;
+
+  // Escala del dial
+  (function escala() {
+    const e = $("escala");
+    for (let f = MIN; f <= MAX; f += 0.5) {
+      const i = document.createElement("i"), x = ((f - MIN) / (MAX - MIN)) * 92 + 4;
+      i.style.left = x + "%"; i.style.height = (f % 2 === 0 ? 14 : 7) + "px"; e.appendChild(i);
+      if (f % 4 === 0) { const b = document.createElement("b"); b.style.left = x + "%"; b.textContent = f; e.appendChild(b); }
+    }
+  })();
+
+  /* ---------- Sonido: estática, tonos, aplausos y voz ---------- */
+  let audio = null, ruidoGain = null, tonoGain = null;
+  function iniciarAudio() {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    audio.resume();
+    if (ruidoGain) return;
+    const n = audio.sampleRate * 2, buf = audio.createBuffer(1, n, audio.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const src = audio.createBufferSource(); src.buffer = buf; src.loop = true;
+    const f = audio.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1800; f.Q.value = .6;
+    ruidoGain = audio.createGain(); ruidoGain.gain.value = 0;
+    src.connect(f).connect(ruidoGain).connect(audio.destination); src.start();
+    // Tono de "señal" que aparece cerca de una emisora
+    const o = audio.createOscillator(); o.type = "sine"; o.frequency.value = 520;
+    tonoGain = audio.createGain(); tonoGain.gain.value = 0;
+    o.connect(tonoGain).connect(audio.destination); o.start();
+  }
+  function nota(fr, t0, dur, vol = .12, tipo = "triangle") {
+    if (!audio) return;
+    const t = audio.currentTime + t0, o = audio.createOscillator(), g = audio.createGain();
+    o.type = tipo; o.frequency.value = fr;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dur + .05);
+  }
+  const jingle = () => [523, 659, 784, 1047].forEach((f, i) => nota(f, i * .12, .35));
+  const ding = () => { nota(1319, 0, .5, .14); nota(1760, .1, .7, .12); };
+  const buzz = () => { nota(140, 0, .35, .18, "square"); nota(110, .15, .35, .15, "square"); };
+  function aplausos(dur = 1.8) {
+    if (!audio) return;
+    const n = Math.floor(audio.sampleRate * dur), buf = audio.createBuffer(1, n, audio.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) { const env = Math.min(1, i / (audio.sampleRate * .1)) * (1 - i / n); d[i] = (Math.random() * 2 - 1) * env * (Math.random() < .3 ? 1 : .35); }
+    const s = audio.createBufferSource(); s.buffer = buf;
+    const f = audio.createBiquadFilter(); f.type = "highpass"; f.frequency.value = 900;
+    const g = audio.createGain(); g.gain.value = .35;
+    s.connect(f).connect(g).connect(audio.destination); s.start();
+  }
+  // El locutor lee en voz alta (voz del celular)
+  const CON_VOZ = false; // true = el celular lee en voz alta lo que dice la radio
+  function hablar(texto) {
+    if (!CON_VOZ || !("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(texto.replace(/[^\p{L}\p{N}\s.,¿?¡!…:]/gu, ""));
+    const voces = speechSynthesis.getVoices().filter((v) => v.lang.startsWith("es"));
+    u.voice = voces.find((v) => /MX|US|419|CR/.test(v.lang)) || voces[0] || null; u.lang = u.voice ? u.voice.lang : "es-MX";
+    u.rate = 1.04; u.pitch = 1.05; speechSynthesis.speak(u);
+  }
+
+  /* ---------- Pantallita ---------- */
+  let escribiendo = 0;
+  async function escribir(nombre, texto, voz = true) {
+    const id = ++escribiendo, p = $("pantalla");
+    p.classList.remove("estatica"); p.innerHTML = "";
+    const est = document.createElement("span"); est.className = "est"; est.textContent = nombre;
+    const t = document.createElement("span"); t.className = "cursor";
+    p.append(est, t);
+    if (voz) hablar(texto);
+    for (let i = 1; i <= texto.length; i++) { if (id !== escribiendo) return false; t.textContent = texto.slice(0, i); await espera(26); }
+    return true;
+  }
+  function estatica() {
+    escribiendo++; if ("speechSynthesis" in window) speechSynthesis.cancel();
+    const p = $("pantalla"); p.classList.add("estatica"); p.innerHTML = '<span class="cursor">kshhhhh… ksshhh…</span>';
+  }
+
+  /* ---------- Sintonizar ---------- */
+  function dibujar() {
+    const x = ((frec - MIN) / (MAX - MIN)) * 92 + 4;
+    $("aguja").style.left = x + "%";
+    $("frec").textContent = frec.toFixed(1) + " FM";
+    $("perilla").style.transform = "rotate(" + (frec - MIN) * 60 + "deg)";
+    $("perilla").setAttribute("aria-valuenow", frec.toFixed(1));
+  }
+  function poner(f) {
+    if (sintonizada) return;
+    pos = Math.min(MAX, Math.max(MIN, f)); // dónde está realmente la perilla
+    frec = Math.round(pos * 10) / 10;
+    dibujar();
+    if (!encendida) return;
+
+    const todas = [...EMISORAS, { f: OBJETIVO, objetivo: true }];
+    let cerca = null, dist = 99;
+    for (const e of todas) { const d = Math.abs(e.f - pos); if (d < dist) { dist = d; cerca = e; } }
+    // Más cerca de una emisora = menos estática
+    // Cerca de una emisora, la aguja "se engancha" sola (no hay que atinarle exacto)
+    const ENGANCHE = 0.4;
+    if (dist < ENGANCHE) { frec = cerca.f; dibujar(); dist = 0; }
+    const claridad = Math.max(0, 1 - dist / 1.0);
+    if (ruidoGain) { ruidoGain.gain.setTargetAtTime(0.025 * (1 - claridad) + 0.0015, audio.currentTime, .05); tonoGain.gain.setTargetAtTime(dist > 0 && dist < 1 ? .005 * claridad : 0, audio.currentTime, .05); }
+    $("radio").classList.toggle("suena", dist === 0);
+
+    if (dist === 0) {
+      if (estActual === cerca) return;
+      estActual = cerca;
+      if (cerca.objetivo) sintonizar();
+      else escribir("📻 " + cerca.nombre, cerca.txt);
+    } else if (estActual) { estActual = null; estatica(); }
+  }
+
+  // Perilla: girar con el dedo
+  (function perilla() {
+    const k = $("perilla"); let ang = null;
+    const angulo = (e) => { const r = k.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)); };
+    k.addEventListener("pointerdown", (e) => { k.setPointerCapture(e.pointerId); ang = angulo(e); });
+    k.addEventListener("pointermove", (e) => {
+      if (ang === null) return;
+      const a = angulo(e); let d = a - ang; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
+      ang = a; poner(pos + (d / (2 * Math.PI)) * 6); // una vuelta = 6 MHz
+    });
+    k.addEventListener("pointerup", () => { ang = null; });
+    k.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); poner(pos + .1); } if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); poner(pos - .1); } });
+  })();
+  // Dial: deslizar con el dedo
+  (function dial() {
+    const d = $("dial"); let x0 = null;
+    d.addEventListener("pointerdown", (e) => { d.setPointerCapture(e.pointerId); x0 = e.clientX; });
+    d.addEventListener("pointermove", (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = e.clientX; poner(pos + dx / d.clientWidth * (MAX - MIN) * .5); });
+    d.addEventListener("pointerup", () => { x0 = null; });
+  })();
+  $("menos").onclick = () => poner(pos - .1);
+  $("mas").onclick = () => poner(pos + .1);
+
+  $("encender").onclick = () => {
+    try { iniciarAudio(); } catch {}
+    encendida = true; $("encender").hidden = true; $("pantalla").hidden = false;
+    $("radio").classList.add("encendida");
+    nota(220, 0, .15, .1, "square");
+    poner(pos);
+  };
+
+  /* ---------- Radio Nosotros: el concurso ---------- */
+  async function sintonizar() {
+    sintonizada = true; const id = ++corrida;
+    ruidoGain && ruidoGain.gain.setTargetAtTime(0, audio.currentTime, .1);
+    tonoGain && tonoGain.gain.setTargetAtTime(0, audio.currentTime, .05);
+    $("pista").textContent = "¡Lo encontraste! 📻💙";
+    jingle();
+    await escribir("📻 " + OBJETIVO.toFixed(1) + " · RADIO NOSOTROS", "¡Buenas noches, Costa Rica! Están escuchando Radio Nosotros… y tenemos a una oyente muy especial en línea. ¿Lista para el concurso de hoy? ¡Tres preguntas y un premio increíble!");
+    if (id !== corrida) return;
+    await espera(900);
+    $("concurso").classList.add("ver");
+    $("concurso").scrollIntoView({ behavior: "smooth", block: "center" });
+    preguntar(0, id);
+  }
+
+  function preguntar(i, id) {
+    const q = PREGUNTAS[i];
+    $("pregunta").innerHTML = "<small>PREGUNTA " + (i + 1) + " DE " + PREGUNTAS.length + "</small>";
+    $("pregunta").append(q.p);
+    hablar("Pregunta " + (i + 1) + ". " + q.p);
+    const cont = $("opciones"); cont.innerHTML = "";
+    q.op.forEach((txt, j) => {
+      const b = document.createElement("button"); b.className = "opcion"; b.textContent = String.fromCharCode(97 + j) + ") " + txt;
+      b.onclick = async () => {
+        if (id !== corrida) return;
+        if (j === q.ok) {
+          b.classList.add("bien"); cont.querySelectorAll("button").forEach((x) => x.disabled = true);
+          ding(); nota(1568, .25, .5, .1); nota(2093, .38, .7, .09);
+          $("marcador").children[i].classList.add("ok");
+          escribir("📻 RADIO NOSOTROS", ["¡Correcto! El público enloquece 👏", "¡Exacto! Se nota que lo conoces 😏", "¡Respuesta correcta!"][i % 3]);
+          await espera(1500); if (id !== corrida) return;
+          if (i + 1 < PREGUNTAS.length) preguntar(i + 1, id); else ganar(id);
+        } else {
+          b.classList.remove("mal"); void b.offsetWidth; b.classList.add("mal"); b.disabled = true;
+          buzz();
+          escribir("📻 RADIO NOSOTROS", "¡Uy! Casi… pero no. ¡Inténtalo otra vez! 😅");
+        }
+      };
+      cont.appendChild(b);
+    });
+  }
+
+  async function ganar(id) {
+    $("concurso").classList.remove("ver");
+    jingle(); [784, 988, 1175, 1568].forEach((f, i) => nota(f, .55 + i * .1, .6, .1)); confeti();
+    $("vale-titulo").textContent = VALE.titulo; $("vale-texto").textContent = VALE.texto;
+    $("premio").classList.add("ver");
+    $("premio").scrollIntoView({ behavior: "smooth", block: "center" });
+    await escribir("📻 RADIO NOSOTROS", "¡Felicidades! ¡Usted es la gran ganadora de hoy! Su premio: " + VALE.titulo.toLowerCase() + ", " + VALE.texto);
+  }
+
+  function confeti() {
+    const colores = ["#5b95ff", "#9fc0ff", "#f2c66d", "#ffffff", "#2a5bd8"];
+    for (let i = 0; i < 80; i++) {
+      const p = document.createElement("i"); p.className = "confeti";
+      p.style.left = Math.random() * 100 + "vw"; p.style.background = colores[i % colores.length];
+      p.style.setProperty("--dx", (Math.random() * 160 - 80) + "px"); p.style.setProperty("--r", (Math.random() * 900 - 450) + "deg");
+      p.style.animationDuration = (1.8 + Math.random() * 1.6) + "s"; p.style.animationDelay = Math.random() * .3 + "s";
+      document.body.appendChild(p); setTimeout(() => p.remove(), 4000);
+    }
+  }
+
+  $("repetir").onclick = () => {
+    corrida++; sintonizada = false; estActual = null; encendida = false;
+    if (ruidoGain) { ruidoGain.gain.value = 0; tonoGain.gain.value = 0; }
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    $("concurso").classList.remove("ver"); $("premio").classList.remove("ver");
+    $("pantalla").hidden = true; $("encender").hidden = false; $("radio").classList.remove("encendida", "suena");
+    $("pista").innerHTML = "Sintoniza el día que todo empezó 💙<small>Gira la perilla o desliza el dial · el número esconde el día y el mes</small>";
+    [...$("marcador").children].forEach((x) => x.classList.remove("ok"));
+    pos = 88; poner(88.0); window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  poner(88.0);
+
+  /* Nieve suave de fondo */
+  (function nieve() {
+    const c = $("nieve"), x = c.getContext("2d"); let copos = [];
+    function tam() { c.width = innerWidth; c.height = innerHeight; copos = Array.from({ length: 70 }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height, r: Math.random() * 2 + .6, v: Math.random() * .5 + .2 })); }
+    tam(); addEventListener("resize", tam);
+    (function cuadro() {
+      x.clearRect(0, 0, c.width, c.height); x.fillStyle = "rgba(255,255,255,.7)";
+      for (const p of copos) { p.y += p.v; p.x += Math.sin(p.y / 40) * .3; if (p.y > c.height) p.y = -4; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); }
+      requestAnimationFrame(cuadro);
+    })();
+  })();
+</script>
+</body>
+</html>

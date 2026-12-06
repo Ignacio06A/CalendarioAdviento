@@ -9,6 +9,7 @@
 //  tipo: "vale"     -> un cupón para canjear contigo (se raspa)
 //  tipo: "sticker"  -> un chat misterioso con un video-sticker (video, whatsapp, remitente)
 //  tipo: "tiquete"  -> una impresora imprime un tiquete de pedido (tienda, items, total, estado, sello, pista)
+//  tipo: "radio"    -> sintoniza una frecuencia, pasa por emisoras y gana un concurso (frecuencia, emisoras, preguntas, vale)
 //
 //  Opcionales en cualquier día:
 //    foto:   "dia5.jpg"            (guarda la imagen en la carpeta privado/fotos)
@@ -31,8 +32,21 @@ export const DIAS = [
     items: [["1 ×", "Pedazo de queque de chocolate"], ["Para:", "mi niña hermosa"], ["Repartidora:", "tu mamá 🛵"], ["Ingrediente secreto:", "mucho amor"]],
     total: "Total: ₡ 1 abrazo y 3 besos", estado: "Estado: 🛵 Con tu repartidora", sello: "ENTREGADO A TU MAMÁ ✓",
     pista: "¿Todavía no te llega?\nPídeselo a tu repartidora 😉" },
-  // Día 5: pausado: true lo mantiene cerrado aunque ya sea su fecha. Bórralo cuando esté listo.
-  { tipo: "digital", titulo: "Un recuerdo", texto: "¿Te acuerdas de este día? (Pon una foto de los dos y cuenta la historia.)", pausado: true },
+  // Día 5: Radio Nosotros. Sintoniza el 8 de julio (108.7), pasa por las emisoras y gana el concurso
+  { tipo: "radio", titulo: "Radio Nosotros", frecuencia: 108.7,
+    emisoras: [
+      { f: 93.7,  nombre: "93.7 · OFERTAS",            txt: "Gran promoción: 2×1 en abrazos. Válido solo para mi niña hermosa." },
+      { f: 101.1, nombre: "101.1 · ECONOMÍA",          txt: "Se dispara el precio de los besos. Se recomienda pedirlos al por mayor." },
+      { f: 105.5, nombre: "105.5 · SE BUSCA",          txt: "Se busca a la mujer más bonita de Costa Rica. Si estás escuchando esto… ya te encontré." },
+      { f: 107.9, nombre: "107.9 · LLAMADA DE OYENTE", txt: "Hola, sí… quería saludar a mi novia y decirle que es la princesa más hermosa, preciosa, linda, bella, inteligente, increíble, maravillosa…" },
+    ],
+    // ok = número de la respuesta correcta (0 = la primera)
+    preguntas: [
+      { p: "¿Qué es lo que más me da miedo?",          op: ["Las cucarachas voladoras 🪳", "Las alturas 🏔️", "Quedarme sin internet 📵"], ok: 1 },
+      { p: "¿Cuándo fue nuestro primer beso?",          op: ["El 11 de septiembre", "El 12 de septiembre", "El 12 de octubre"], ok: 1 },
+      { p: "¿Qué película vamos a ir a ver este mes?", op: ["Hunger Games: Amanecer en la cosecha 🏹", "Spider-Man: Brand New Day 🕷️", "Avengers: Doomsday 🦸"], ok: 2 },
+    ],
+    vale: { titulo: "Vale por un abrazo de 5 minutos", texto: "sin soltarte, aunque se nos duerman los brazos." } },
   { tipo: "fisico",  titulo: "Para tus pies fríos", texto: "Busca el paquete número 6. Pista: revisa debajo de tu almohada." },
   { tipo: "digital", titulo: "5 cosas que amo de ti", texto: "1. Tu risa.\n2. Cómo me escuchas.\n3. ...\n4. ...\n5. ..." },
   { tipo: "vale",    titulo: "Vale por una noche de película", texto: "Tú eliges la película, yo pongo las palomitas." },
