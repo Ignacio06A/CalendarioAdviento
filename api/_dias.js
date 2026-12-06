@@ -48,7 +48,7 @@ export const DIAS = [
     ],
     vale: { titulo: "Vale por un abrazo de 5 minutos", texto: "sin soltarte, aunque se nos duerman los brazos." } },
   // Día 6: la sorpresa la tengo yo. En la chaqueta hay una notita que lleva al juego de frío o caliente en su casa
-  { tipo: "fisico",  titulo: "Te toca buscar", texto: "Tu sorpresa de hoy no está aquí… la tengo yo 🎁\nCuando llegue a tu casa, vas a tener que registrar mi chaqueta para encontrarla.\nTe doy permiso 😏" },
+  { tipo: "fisico",  titulo: "Te toca buscar", texto: "Hoy tu sorpresa no está en esta página…\nEstá más cerca de lo que crees 👀\nPista: alguien que está contigo trae puesta una chaqueta." },
   { tipo: "digital", titulo: "5 cosas que amo de ti", texto: "1. Tu risa.\n2. Cómo me escuchas.\n3. ...\n4. ...\n5. ..." },
   { tipo: "vale",    titulo: "Vale por una noche de película", texto: "Tú eliges la película, yo pongo las palomitas." },
   { tipo: "fisico",  titulo: "Un momento calentito", texto: "Busca el paquete número 9. Pista: cerca de las tazas." },
