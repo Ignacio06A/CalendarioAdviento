@@ -3878,6 +3878,19 @@
       };
     }
   })();
+
+  /* ---------- "Sigo aquí": para que en el Taller de Santa veas si está viendo el calendario ---------- */
+  (function presencia() {
+    let id;
+    try { id = sessionStorage.getItem("adviento-visita"); } catch {}
+    if (!id) { id = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 10)); try { sessionStorage.setItem("adviento-visita", id); } catch {} }
+    const ruta = conClave("/api/presencia");
+    const latido = () => { if (document.visibilityState === "visible") fetch(ruta, { method: "POST", body: JSON.stringify({ id }), keepalive: true }).catch(() => {}); };
+    const adios = () => { try { navigator.sendBeacon(ruta, JSON.stringify({ id, fuera: true })); } catch {} };
+    latido(); setInterval(latido, 25000);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") latido(); else adios(); });
+    addEventListener("pagehide", adios);
+  })();
 </script>
 </body>
 </html>

@@ -49,3 +49,19 @@ export async function enviarPush(sub, datos, contacto) {
   });
   return r.status;
 }
+
+// Manda una notificación a todos los celulares de una lista ("ella" o "tu") y limpia los que ya no existen
+import { leerSuscripciones, borrarSuscripcion } from "./_guardado.js";
+export async function enviarATodos(lista, datos, origen) {
+  const subs = await leerSuscripciones(lista);
+  const contacto = origen.startsWith("https:") ? origen : "mailto:avisos@example.com";
+  let enviados = 0, fallidos = 0;
+  await Promise.all(subs.map(async (s) => {
+    try {
+      const codigo = await enviarPush(s, datos, contacto);
+      if (codigo >= 200 && codigo < 300) enviados++;
+      else { fallidos++; if (codigo === 404 || codigo === 410) await borrarSuscripcion(s.endpoint, lista); else console.error("Push respondió", codigo); }
+    } catch (e) { fallidos++; console.error(e); }
+  }));
+  return { enviados, fallidos, dispositivos: subs.length };
+}

@@ -72,24 +72,65 @@ export async function cumplirDeseo(id, hecho) {
   return true;
 }
 
-// Celulares que activaron las notificaciones (una por dispositivo, guardadas por su "endpoint")
-const LLAVE_AVISOS = "adviento:" + ANIO + ":suscripciones";
-const suscripcionesEnMemoria = new Map();
+// Celulares que activaron las notificaciones (una por dispositivo, guardadas por su "endpoint").
+// lista "ella" = los avisos que tú le mandas · lista "tu" = tus avisos de "ella entró al calendario"
+const LLAVES_AVISOS = { ella: "adviento:" + ANIO + ":suscripciones", tu: "adviento:" + ANIO + ":suscripciones-tu" };
+const suscripcionesEnMemoria = { ella: new Map(), tu: new Map() };
+const llaveAvisos = (lista) => LLAVES_AVISOS[lista] || LLAVES_AVISOS.ella;
+const memoriaAvisos = (lista) => suscripcionesEnMemoria[lista] || suscripcionesEnMemoria.ella;
 
-export async function guardarSuscripcion(sub) {
-  if (conBaseDeDatos) await redis("HSET", LLAVE_AVISOS, sub.endpoint, JSON.stringify(sub));
-  else suscripcionesEnMemoria.set(sub.endpoint, sub);
+export async function guardarSuscripcion(sub, lista = "ella") {
+  if (conBaseDeDatos) await redis("HSET", llaveAvisos(lista), sub.endpoint, JSON.stringify(sub));
+  else memoriaAvisos(lista).set(sub.endpoint, sub);
 }
 
-export async function leerSuscripciones() {
-  if (!conBaseDeDatos) return [...suscripcionesEnMemoria.values()];
-  const plano = (await redis("HGETALL", LLAVE_AVISOS)) || [];
-  const lista = [];
-  for (let i = 1; i < plano.length; i += 2) { try { lista.push(JSON.parse(plano[i])); } catch {} }
-  return lista;
+export async function leerSuscripciones(lista = "ella") {
+  if (!conBaseDeDatos) return [...memoriaAvisos(lista).values()];
+  const plano = (await redis("HGETALL", llaveAvisos(lista))) || [];
+  const res = [];
+  for (let i = 1; i < plano.length; i += 2) { try { res.push(JSON.parse(plano[i])); } catch {} }
+  return res;
 }
 
-export async function borrarSuscripcion(endpoint) {
-  if (conBaseDeDatos) await redis("HDEL", LLAVE_AVISOS, endpoint);
-  else suscripcionesEnMemoria.delete(endpoint);
+export async function borrarSuscripcion(endpoint, lista = "ella") {
+  if (conBaseDeDatos) await redis("HDEL", llaveAvisos(lista), endpoint);
+  else memoriaAvisos(lista).delete(endpoint);
+}
+
+// Cuándo fue tu último aviso de "entró", para no llenarte de notificaciones
+const LLAVE_ULTIMO_AVISO = "adviento:" + ANIO + ":ultimo-aviso-entrada";
+let ultimoAvisoEnMemoria = 0;
+export async function leerUltimoAvisoEntrada() {
+  return conBaseDeDatos ? Number(await redis("GET", LLAVE_ULTIMO_AVISO)) || 0 : ultimoAvisoEnMemoria;
+}
+export async function guardarUltimoAvisoEntrada(ms) {
+  if (conBaseDeDatos) await redis("SET", LLAVE_ULTIMO_AVISO, String(ms));
+  else ultimoAvisoEnMemoria = ms;
+}
+
+// Quién está viendo el calendario ahora mismo: cada pestaña abierta avisa cada ~25 s
+const LLAVE_PRESENCIA = "adviento:" + ANIO + ":presencia";
+const presenciaEnMemoria = new Map();
+export const VENTANA_PRESENCIA = 70 * 1000; // si no avisa en 70 s, ya se fue
+
+export async function marcarPresencia(miembro, ahora = Date.now()) {
+  if (conBaseDeDatos) {
+    await redis("ZADD", LLAVE_PRESENCIA, String(ahora), miembro);
+    await redis("PEXPIRE", LLAVE_PRESENCIA, String(VENTANA_PRESENCIA * 2));
+  } else presenciaEnMemoria.set(miembro, ahora);
+}
+
+export async function quitarPresencia(miembro) {
+  if (conBaseDeDatos) await redis("ZREM", LLAVE_PRESENCIA, miembro);
+  else presenciaEnMemoria.delete(miembro);
+}
+
+export async function leerPresencia(ahora = Date.now()) {
+  const desde = ahora - VENTANA_PRESENCIA;
+  if (conBaseDeDatos) {
+    await redis("ZREMRANGEBYSCORE", LLAVE_PRESENCIA, "0", String(desde));
+    return (await redis("ZRANGE", LLAVE_PRESENCIA, "0", "-1")) || [];
+  }
+  for (const [m, t] of presenciaEnMemoria) if (t < desde) presenciaEnMemoria.delete(m);
+  return [...presenciaEnMemoria.keys()];
 }

@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Taller de Santa</title>
+<link rel="manifest" href="/santa.webmanifest">
+<meta name="theme-color" content="#060b1f">
+<link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Taller 🎅">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
@@ -45,6 +50,17 @@
   .avisos .enviar:disabled { opacity:.5; cursor:wait; }
   .avisos .estado { font-size:1.05rem; color:#2d6a2d; }
   .avisos .estado.mal { color:#9b1c2e; }
+  .en-vivo { display:flex; align-items:center; justify-content:center; gap:10px; max-width:680px; margin:0 auto 14px; padding:10px 18px; border-radius:99px;
+    background:rgba(255,255,255,.08); border:1px solid rgba(242,198,109,.35); color:#fff6e6; font-size:1.15rem; }
+  .en-vivo .punto { width:12px; height:12px; border-radius:50%; background:#6b7593; flex:none; }
+  .en-vivo.activa .punto { background:#5ee0a0; box-shadow:0 0 0 0 rgba(94,224,160,.7); animation:pulso 1.6s infinite; }
+  .en-vivo small { opacity:.6; font-size:.9rem; }
+  .en-vivo { flex-wrap:wrap; border-radius:22px; }
+  .avisame { padding:6px 14px; border-radius:99px; border:1px solid rgba(242,198,109,.6); background:transparent; color:#f2c66d; font:700 .95rem "Cormorant Garamond", serif; cursor:pointer; }
+  .avisame.activo { background:rgba(94,224,160,.15); border-color:#5ee0a0; color:#9ff0c8; }
+  .avisame:disabled { opacity:.5; cursor:wait; }
+  .avisame-ayuda { flex-basis:100%; margin:4px 0 0; font-size:.95rem; opacity:.85; text-align:center; }
+  @keyframes pulso { 70% { box-shadow:0 0 0 10px rgba(94,224,160,0); } 100% { box-shadow:0 0 0 0 rgba(94,224,160,0); } }
   .pie { text-align:center; margin-top:18px; }
   .pie a { color:#f2c66d; }
 </style>
@@ -52,6 +68,9 @@
 <body>
   <h1>Taller de Santa</h1>
   <p class="sub">Mándale avisos y mira los deseos que ha echado al buzón. Solo tú entras aquí.</p>
+  <div class="en-vivo" id="en-vivo" hidden><span class="punto"></span><span id="en-vivo-txt" aria-live="polite"></span>
+    <button class="avisame" id="avisame" hidden>🔔 Avisarme cuando entre o escriba</button>
+    <p class="avisame-ayuda" id="avisame-ayuda" hidden></p></div>
   <section class="avisos" id="avisos" hidden>
     <h2>🔔 Mandarle un aviso</h2>
     <p class="meta" id="avisos-meta">Cargando…</p>
@@ -65,7 +84,8 @@
 
 <script>
   const hoja = document.getElementById("hoja");
-  const clave = new URLSearchParams(location.search).get("clave");
+  let clave = new URLSearchParams(location.search).get("clave");
+  if (!clave) { try { clave = localStorage.getItem("taller-clave"); } catch {} }
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const fecha = (ms) => new Intl.DateTimeFormat("es-CR", { timeZone: "America/Costa_Rica", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(ms);
 
@@ -86,8 +106,9 @@
       fetch("/api/deseos", { cache: "no-store" }).then((r) => r.json()),
     ]).catch(() => [null, null]);
     if (!dias) { hoja.innerHTML = '<p class="error">No pude conectarme con el servidor.</p>'; return; }
-    if (!dias.prueba) return pedirClave("Esa clave no es correcta");
-    cargarAvisos();
+    if (!dias.prueba) { try { localStorage.removeItem("taller-clave"); } catch {} return pedirClave("Esa clave no es correcta"); }
+    try { localStorage.setItem("taller-clave", clave); } catch {}
+    cargarAvisos(); iniciarEnVivo();
     const abiertos = await fetch("/api/dias", { cache: "no-store" }).then((r) => r.json()).then((d) => d.abiertas || []).catch(() => []);
     const deseos = (lista.deseos || []).slice().sort((a, b) => b.fecha - a.fecha);
     const cumplidos = deseos.filter((d) => d.hecho).length;
@@ -140,6 +161,71 @@
     if (r.enviados) document.getElementById("aviso-texto").value = "";
     cargarAvisos();
   };
+
+  /* ---------- Quién está viendo el calendario ahora mismo ---------- */
+  let vivoIniciado = false;
+  async function enVivo() {
+    const caja = document.getElementById("en-vivo"), txt = document.getElementById("en-vivo-txt");
+    const r = await fetch("/api/presencia?clave=" + encodeURIComponent(clave), { cache: "no-store" }).then((x) => x.json()).catch(() => null);
+    if (!r || !r.ok) return;
+    caja.hidden = false;
+    caja.classList.toggle("activa", r.ella > 0);
+    txt.innerHTML = (r.ella === 0 ? "Nadie está viendo el calendario ahora"
+      : r.ella === 1 ? "👀 <b>1 persona</b> está viendo el calendario ahora mismo"
+      : "👀 <b>" + r.ella + " personas</b> están viendo el calendario ahora mismo") +
+      (r.tu ? " <small>(+ tú en " + r.tu + (r.tu === 1 ? " pestaña" : " pestañas") + " con la clave)</small>" : "");
+  }
+  function iniciarEnVivo() { if (vivoIniciado) return; vivoIniciado = true; enVivo(); setInterval(enVivo, 10000); prepararAvisame(); }
+
+  /* ---------- Avisarme a MÍ cuando ella entre (notificación en tu celular) ---------- */
+  const aBytes = (b64) => { const t = atob((b64 + "=".repeat((4 - b64.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(t, (c) => c.charCodeAt(0)); };
+  async function registroTaller() {
+    // Registro propio (alcance /santa) para que tu suscripción no se mezcle con la del calendario
+    const reg = await navigator.serviceWorker.register("/sw.js", { scope: "/santa" });
+    const sw = reg.installing || reg.waiting;
+    if (!reg.active && sw) await new Promise((r) => sw.addEventListener("statechange", () => sw.state === "activated" && r()));
+    return reg;
+  }
+  async function prepararAvisame() {
+    const b = document.getElementById("avisame"), ayuda = document.getElementById("avisame-ayuda");
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const instalada = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+    const soporta = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+    if (!soporta) {
+      if (ios && !instalada) { ayuda.hidden = false; ayuda.textContent = "📲 Para que te avise cuando entre o escriba: toca Compartir → “Agregar a inicio” y abre el Taller desde ese ícono."; }
+      return;
+    }
+    const pintar = (activo) => { b.hidden = false; b.disabled = false; b.classList.toggle("activo", activo); b.textContent = activo ? "✓ Te aviso cuando entre o escriba" : "🔔 Avisarme cuando entre o escriba"; b.dataset.activo = activo ? 1 : 0; };
+    let reg;
+    try { reg = await registroTaller(); } catch { return; }
+    const actual = await reg.pushManager.getSubscription();
+    if (actual && Notification.permission === "granted") {
+      // refrescarla en el servidor por si acaso
+      fetch("/api/avisos?clave=" + encodeURIComponent(clave), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ suscripcion: actual.toJSON(), para: "tu" }) }).catch(() => {});
+    }
+    pintar(Boolean(actual) && Notification.permission === "granted");
+    if (Notification.permission === "denied") { b.hidden = true; ayuda.hidden = false; ayuda.textContent = "Bloqueaste las notificaciones en este navegador; actívalas en sus ajustes para que te avise."; return; }
+    b.onclick = async () => {
+      b.disabled = true;
+      try {
+        if (b.dataset.activo === "1") {
+          const sub = await reg.pushManager.getSubscription();
+          if (sub) {
+            await fetch("/api/avisos?clave=" + encodeURIComponent(clave), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ quitar: sub.endpoint, para: "tu" }) });
+            await sub.unsubscribe();
+          }
+          return pintar(false);
+        }
+        if (await Notification.requestPermission() !== "granted") { b.disabled = false; ayuda.hidden = false; ayuda.textContent = "Sin permiso no te puedo avisar 🙈"; return; }
+        const { publica } = await fetch("/api/avisos", { cache: "no-store" }).then((r) => r.json());
+        if (!publica) throw new Error("Faltan las llaves VAPID en el servidor");
+        const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: aBytes(publica) });
+        const r = await fetch("/api/avisos?clave=" + encodeURIComponent(clave), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ suscripcion: sub.toJSON(), para: "tu" }) });
+        if (!r.ok) throw new Error("No se guardó");
+        pintar(true); ayuda.hidden = true;
+      } catch (e) { b.disabled = false; ayuda.hidden = false; ayuda.textContent = "No se pudo activar: " + (e.message || e); }
+    };
+  }
 
   cargar();
 </script>
