@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boceto · Día 7 · La máquina de los te amo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 12px 48px;
+    font-family: "Cormorant Garamond", Georgia, serif; color: #fff6e6; overflow-x: hidden;
+    background: radial-gradient(ellipse at 50% 0%, #1d2f6b 0%, #0b1433 55%, #050916 100%);
+  }
+  h1 { margin: 0; font: 400 clamp(2rem, 7vw, 2.8rem)/1 "Great Vibes", cursive; color: #f2c66d; }
+  .nota { margin: 0; font-style: italic; opacity: .7; text-align: center; }
+  #nieve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  main { position: relative; z-index: 1; width: min(380px, 94vw); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  [hidden] { display: none !important; }
+  .titulo-etapa { margin: 0; text-align: center; font-size: 1.25rem; font-style: italic; }
+  .titulo-etapa small { display: block; font-size: .9rem; opacity: .65; font-style: normal; }
+  @keyframes entra { from { opacity: 0; transform: translateY(18px) scale(.96); } }
+  .boton { padding: 12px 22px; border-radius: 99px; border: 0; cursor: pointer; background: linear-gradient(180deg, #5b95ff, #2a5bd8); color: #fff;
+    font: 700 1.1rem "Cormorant Garamond", serif; box-shadow: 0 10px 24px rgba(40,90,220,.5); }
+  .boton:active { transform: scale(.96); }
+  .boton.oro { background: linear-gradient(180deg, #f6d27a, #c8962f); color: #3a2405; box-shadow: 0 10px 24px rgba(200,150,47,.45); }
+
+  /* Bombillos de feria alrededor de la máquina */
+  .luces { position: absolute; inset: -7px; border-radius: 26px; pointer-events: none;
+    background: radial-gradient(circle, #ffe08a 2.5px, transparent 3.5px) 0 0 / 18px 18px; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; -webkit-mask-composite: xor; padding: 7px;
+    animation: titila 1s steps(2) infinite; }
+  @keyframes titila { 50% { filter: brightness(.55); } }
+
+  /* ================= MÁQUINA DE PELUCHES ================= */
+  .garra-maq { position: relative; width: 100%; padding: 12px; border-radius: 22px; background: linear-gradient(160deg, #3b6fe0, #1b3f9c); box-shadow: 0 24px 50px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.3); }
+  .garra-cartel { text-align: center; font: 400 1.6rem/1 "Great Vibes", cursive; color: #fff3cf; margin: 2px 0 8px; text-shadow: 0 0 10px rgba(255,220,140,.8); }
+  .vidrio { position: relative; height: 330px; border-radius: 14px; overflow: hidden;
+    background: linear-gradient(180deg, rgba(160,200,255,.18), rgba(30,50,110,.55)), linear-gradient(180deg, #16244f, #0c1530);
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.25), inset 0 10px 30px rgba(0,0,0,.4); }
+  .vidrio::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.12) 0 18%, transparent 18% 100%); pointer-events: none; z-index: 4; }
+  .riel { position: absolute; left: 0; right: 0; top: 0; height: 10px; background: linear-gradient(#c9ccd6, #8b90a0); }
+  .garra { position: absolute; top: 6px; left: 50%; width: 0; z-index: 3; }
+  .cable { position: absolute; left: -1.5px; top: 0; width: 3px; height: 24px; background: #c9ccd6; transition: height .9s ease-in-out; }
+  .cabeza { position: absolute; left: -22px; width: 44px; height: 36px; transition: top .9s ease-in-out; top: 24px; }
+  .cabeza::before { content: ""; position: absolute; left: 8px; right: 8px; top: 0; height: 14px; border-radius: 6px 6px 3px 3px; background: linear-gradient(#e6e8ee, #9aa0b2); }
+  .dedo { position: absolute; top: 10px; width: 6px; height: 26px; border-radius: 3px; background: #b9bdca; transform-origin: top center; transition: transform .35s; }
+  .dedo.i { left: 6px; transform: rotate(22deg); } .dedo.d { right: 6px; transform: rotate(-22deg); }
+  .garra.abierta .dedo.i { transform: rotate(38deg); } .garra.abierta .dedo.d { transform: rotate(-38deg); }
+  .garra.cerrada .dedo.i { transform: rotate(8deg); } .garra.cerrada .dedo.d { transform: rotate(-8deg); }
+  .agarre { position: absolute; left: -25px; top: 30px; width: 50px; height: 50px; }
+  .capsula { position: absolute; width: 50px; height: 50px; margin-left: -25px; bottom: 14px; border-radius: 50%; display: grid; place-items: center; font-size: 1.5rem;
+    background: linear-gradient(180deg, var(--c, #5b95ff) 0 50%, #f4f6fb 50%); box-shadow: inset 0 -4px 8px rgba(0,0,0,.2), inset 0 3px 6px rgba(255,255,255,.5), 0 4px 8px rgba(0,0,0,.35); }
+  .capsula.oro { --c: #f2c66d; animation: brilla 1.4s ease-in-out infinite; }
+  @keyframes brilla { 50% { box-shadow: inset 0 -4px 8px rgba(0,0,0,.2), 0 0 22px 6px rgba(242,198,109,.85); } }
+  .agarre .capsula { position: relative; left: 0; bottom: auto; margin: 0; }
+  /* Montoncito de peluches de decoración al fondo */
+  .salida-maq { position: absolute; left: 0; bottom: 0; width: 66px; height: 82px; border-top-right-radius: 10px; background: rgba(0,0,0,.35); border: 2px solid rgba(255,255,255,.25); border-left: 0; border-bottom: 0; }
+  .salida-maq::after { content: "PREMIO"; position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font: 700 .6rem "Courier Prime", monospace; letter-spacing: .1em; color: #ffe08a; }
+  .panel-garra { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+  .led { flex: 1; height: 46px; border-radius: 8px; background: #071a10; color: #5ee0a0; font: 700 .8rem/1.2 "Courier Prime", monospace; display: grid; place-items: center; text-align: center;
+    box-shadow: inset 0 0 8px rgba(0,0,0,.8); text-shadow: 0 0 6px rgba(94,224,160,.7); padding: 0 6px; }
+  .boton-soltar { flex: none; width: 86px; height: 86px; border-radius: 50%; border: 0; cursor: pointer; font: 700 1rem "Cormorant Garamond", serif; color: #fff;
+    background: radial-gradient(circle at 40% 35%, #ff7a6b, #c41f2c 70%); box-shadow: 0 8px 0 #7c1018, 0 14px 24px rgba(0,0,0,.45); }
+  .boton-soltar:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 3px 0 #7c1018, 0 6px 12px rgba(0,0,0,.4); }
+  .boton-soltar:disabled { filter: grayscale(.6); cursor: default; }
+  .aviso { min-height: 1.6em; margin: 0; text-align: center; font-size: 1.15rem; font-style: italic; }
+
+  /* Tarjeta que sale de la cápsula */
+  .revela { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 20px; background: rgba(4,8,22,.72); backdrop-filter: blur(4px); animation: entra .3s; }
+  .revela-carta { width: min(320px, 90vw); padding: 24px 20px 20px; border-radius: 18px; text-align: center; color: #2b2440; background: #fff8ea;
+    box-shadow: 0 24px 50px rgba(0,0,0,.5); animation: abre .55s cubic-bezier(.2,1.5,.4,1); }
+  @keyframes abre { from { transform: scale(.3) rotate(-10deg); opacity: 0; } }
+  .revela-emoji { font-size: 3rem; line-height: 1; }
+  .revela-tag { margin-top: 6px; font: 700 .78rem "Courier Prime", monospace; letter-spacing: .16em; color: #8a6420; }
+  .revela-txt { margin: 8px 0 16px; font: 700 1.7rem/1.2 "Caveat", cursive; color: #1d3a8a; }
+
+  /* ================= EL VALE FINAL ================= */
+  .final { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; animation: entra .6s cubic-bezier(.2,1.3,.4,1); }
+  .vale { position: relative; width: 100%; padding: 22px 26px 20px; border-radius: 14px; text-align: center; color: #1d3a8a;
+    background: radial-gradient(circle at 0 50%, transparent 14px, #fff8ea 15px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 14px, #fff8ea 15px) right / 51% 100% no-repeat;
+    filter: drop-shadow(0 18px 30px rgba(0,0,0,.5)); animation: abre .7s cubic-bezier(.2,1.5,.4,1); }
+  .vale::before { content: ""; position: absolute; inset: 9px 22px; border: 2px dashed rgba(29,58,138,.35); border-radius: 8px; pointer-events: none; }
+  .vale-sup { font: 700 .78rem "Courier Prime", monospace; letter-spacing: .2em; color: #8a6420; }
+  .vale-em { font-size: 3rem; line-height: 1.1; margin-top: 6px; }
+  .vale-titulo { margin: 4px 0 6px; font: 700 2rem/1.1 "Caveat", cursive; }
+  .vale-txt { margin: 0 0 12px; font: 500 1.15rem/1.3 "Cormorant Garamond", serif; color: #2b2440; font-style: italic; }
+  .vale-pie { display: flex; justify-content: space-between; font: 700 .7rem "Courier Prime", monospace; color: #6b6480; letter-spacing: .06em; }
+  .vale-firma { font: 400 1.6rem/1 "Great Vibes", cursive; color: #1d3a8a; margin-top: 6px; }
+  .sello { position: absolute; right: 30px; top: 50px; padding: 4px 8px; border: 3px solid #c41f2c; border-radius: 6px; color: #c41f2c;
+    font: 700 .78rem "Courier Prime", monospace; letter-spacing: .08em; transform: rotate(12deg); opacity: 0; }
+  .sello.pum { animation: sello .45s cubic-bezier(.3,1.6,.5,1) forwards; }
+  @keyframes sello { from { opacity: 0; transform: rotate(12deg) scale(2.6); } to { opacity: .85; transform: rotate(12deg) scale(1); } }
+
+  .controles { margin-top: 4px; }
+  .controles button { padding: 8px 18px; border-radius: 99px; border: 1px solid rgba(242,198,109,.6); background: transparent; color: #f2c66d; font: 700 1rem "Cormorant Garamond", serif; cursor: pointer; }
+  .confeti { position: fixed; top: -12px; width: 9px; height: 14px; z-index: 50; pointer-events: none; border-radius: 2px; animation: cae linear forwards; }
+  @keyframes cae { to { transform: translate(var(--dx), 105vh) rotate(var(--r)); } }
+</style>
+</head>
+<body>
+  <canvas id="nieve"></canvas>
+  <h1>Día 7</h1>
+  <p class="nota">Boceto · textos de ejemplo, para ver cómo queda</p>
+
+  <main>
+    <section class="final" id="juego" style="animation:none">
+      <p class="titulo-etapa" id="titulo">La máquina de los te amo 🧸<small>Toca el botón rojo cuando la garra esté encima de una cápsula</small></p>
+      <div class="garra-maq">
+        <div class="luces"></div>
+        <div class="garra-cartel">Atrapa un “te amo”</div>
+        <div class="vidrio" id="vidrio">
+          <div class="riel"></div>
+          <div class="salida-maq"></div>
+          <div class="garra abierta" id="garra">
+            <div class="cable" id="cable"></div>
+            <div class="cabeza" id="cabeza"><div class="dedo i"></div><div class="dedo d"></div><div class="agarre" id="agarre"></div></div>
+          </div>
+        </div>
+        <div class="panel-garra">
+          <div class="led" id="led">FICHAS: ∞<br>PREMIOS: 0/4</div>
+          <button class="boton-soltar" id="soltar">¡SOLTAR!</button>
+        </div>
+      </div>
+      <p class="aviso" id="aviso" aria-live="polite"></p>
+    </section>
+
+    <section class="final" id="final" hidden>
+      <p class="titulo-etapa">¡Ganaste el premio mayor! 🏆<small>Guárdalo bien, se canjea conmigo</small></p>
+      <div class="vale">
+        <div class="sello" id="sello">GANADO ✓</div>
+        <div class="vale-sup">★ PREMIO MAYOR · VALE POR ★</div>
+        <div class="vale-em" id="vale-em"></div>
+        <div class="vale-titulo" id="vale-titulo"></div>
+        <p class="vale-txt" id="vale-txt"></p>
+        <div class="vale-pie"><span id="vale-valido"></span><span>N.º 007</span></div>
+        <div class="vale-firma" id="vale-firma"></div>
+      </div>
+    </section>
+
+    <div class="controles"><button id="repetir">↺ Ver desde el inicio</button></div>
+  </main>
+
+  <div class="revela" id="revela" hidden>
+    <div class="revela-carta">
+      <div id="revela-arte"></div>
+      <div class="revela-tag" id="revela-tag"></div>
+      <div class="revela-txt" id="revela-txt"></div>
+      <button class="boton" id="revela-ok">Seguir jugando</button>
+    </div>
+  </div>
+
+<script>
+  /* ================== DATOS DE EJEMPLO (aquí van los reales) ================== */
+  // Cada cápsula: emoji, color, etiqueta que aparece arriba y el texto
+  const CAPSULAS = [
+    { em: "😊", c: "#5b95ff", tag: "UNA COSA QUE AMO DE TI", txt: "Tu risa, que me arregla cualquier día" },
+    { em: "🍀", c: "#5ee0a0", tag: "UNA COSA QUE AMO DE TI", txt: "Que me cuidas, me apoyas y contigo me siento siempre muy afortunado" },
+    { em: "🌙", c: "#b48bff", tag: "UNA COSA QUE AMO DE TI", txt: "Que eres lo último en lo que pienso antes de dormir" },
+    { em: "📅", c: "#ff8fa3", tag: "UN RECUERDO",            txt: "8 de julio: el día que dijiste que sí 💙" },
+    { em: "🪙", c: "#ffb35b", tag: "FICHA EXTRA",            txt: "Esta no sirve para nada, solo quería decirte que te amo" },
+    { em: "🧸", c: "#c98b5e", tag: "GARANTÍA",               txt: "Si la garra no te da un peluche, el peluche soy yo" },
+  ];
+  // El premio mayor (sale en la cápsula dorada al final)
+  const VALE = {
+    em: "🏀",
+    titulo: "Revancha en tiros de basket",
+    texto: "Quiero mi revancha de basket. Esta vez no me vas a ganar 😤🏀 (y si me ganas otra vez, me debes un beso).",
+    valido: "VÁLIDO: CUANDO TÚ QUIERAS",
+    firma: "Con amor, tu novio",
+  };
+  // La primera vez la garra "se resbala" como en las máquinas de verdad (pon false para quitarlo)
+  const PRIMERA_SE_RESBALA = true;
+  /* ============================================================================ */
+
+  const $ = (id) => document.getElementById(id);
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  let corrida = 0;
+
+  /* ---------- Sonidos ---------- */
+  let audio = null;
+  function iniciarAudio() { try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch {} }
+  function nota(fr, t0, dur, vol = .1, tipo = "triangle") {
+    if (!audio) return;
+    const t = audio.currentTime + t0, o = audio.createOscillator(), g = audio.createGain();
+    o.type = tipo; o.frequency.value = fr;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dur + .05);
+  }
+  // Mientras la garra se mueve: campanitas suaves en vez de ruido de motor
+  function motor(dur) {
+    if (!audio) return;
+    const esc = [1047, 1175, 1319, 1568, 1760], n = Math.max(3, Math.round(dur / .18));
+    for (let k = 0; k < n; k++) nota(esc[k % esc.length], k * dur / n, .35, .025, "sine");
+  }
+  const clic = () => nota(1319, 0, .12, .05, "sine");
+  const golpe = () => { nota(120, 0, .2, .2, "sine"); nota(80, .05, .25, .15, "sine"); };
+  const premio = () => [784, 988, 1175, 1568].forEach((f, i) => nota(f, i * .09, .5, .09));
+  const fallo = () => { nota(392, 0, .25, .08); nota(311, .22, .4, .08); };
+  const fanfarria = () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => nota(f, i * .12, .6, .08));
+  const vibrar = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch {} };
+
+  function confeti() {
+    const colores = ["#5b95ff", "#9fc0ff", "#f2c66d", "#ffffff", "#ff8fa3"];
+    for (let i = 0; i < 80; i++) {
+      const p = document.createElement("i"); p.className = "confeti";
+      p.style.left = Math.random() * 100 + "vw"; p.style.background = colores[i % colores.length];
+      p.style.setProperty("--dx", (Math.random() * 160 - 80) + "px"); p.style.setProperty("--r", (Math.random() * 900 - 450) + "deg");
+      p.style.animationDuration = (1.8 + Math.random() * 1.6) + "s"; p.style.animationDelay = Math.random() * .3 + "s";
+      document.body.appendChild(p); setTimeout(() => p.remove(), 4000);
+    }
+  }
+  function revelar(arteHTML, tag, txt, boton) {
+    return new Promise((res) => {
+      $("revela-arte").innerHTML = arteHTML; $("revela-tag").textContent = tag; $("revela-txt").textContent = txt;
+      $("revela-ok").textContent = boton; $("revela").hidden = false; $("revela-ok").focus();
+      $("revela-ok").onclick = () => { $("revela").hidden = true; res(); };
+    });
+  }
+  function led() { $("led").innerHTML = "FICHAS: ∞<br>PREMIOS: " + garra.abiertas + "/" + CAPSULAS.length; }
+
+  /* ================= GARRA ================= */
+  const garra = { x: 50, dir: 1, ocupada: false, capsulas: [], abiertas: 0, intentos: 0 };
+  const X_MIN = 24, X_MAX = 90;
+  // Huecos de la máquina: fila 0 = abajo, fila 1 = encima (en el hueco entre dos de abajo)
+  const ABAJO = [30, 47, 64, 81], ARRIBA = [38.5, 72.5, 55.5], ALTO_FILA = 41;
+  function huecos(n) {
+    if (n <= 4) return [[56], [40, 70], [32, 54, 76], ABAJO][n - 1].map((x) => ({ x, fila: 0 }));
+    const arriba = ARRIBA.slice(0, n - 4).map((x) => ({ x, fila: 1 }));
+    return [...arriba, ...ABAJO.map((x) => ({ x, fila: 0 }))];
+  }
+  function crearCapsulas() {
+    $("vidrio").querySelectorAll(".capsula").forEach((c) => c.remove());
+    const hs = huecos(Math.min(CAPSULAS.length, 7));
+    garra.capsulas = CAPSULAS.slice(0, 7).map((c, i) => ({ ...c, ...hs[i] }));
+    // primero las de abajo para que las de arriba queden encima
+    [...garra.capsulas].sort((p, q) => p.fila - q.fila).forEach(ponerCapsula);
+  }
+  const fondo = (c) => 14 + (c.fila || 0) * ALTO_FILA;
+  // Una cápsula de abajo no se puede sacar mientras tenga otra encima
+  const libre = (c) => !garra.capsulas.some((o) => (o.fila || 0) > (c.fila || 0) && Math.abs(o.x - c.x) < 12);
+  function ponerCapsula(c) {
+    const el = document.createElement("div"); el.className = "capsula" + (c.oro ? " oro" : ""); el.style.setProperty("--c", c.c);
+    el.style.left = c.x + "%"; el.style.bottom = fondo(c) + "px"; el.textContent = c.em; c.el = el; $("vidrio").appendChild(el);
+  }
+  function moverGarra() {
+    if (!garra.ocupada) {
+      garra.x += garra.dir * 0.42;
+      if (garra.x > X_MAX) { garra.x = X_MAX; garra.dir = -1; }
+      if (garra.x < X_MIN) { garra.x = X_MIN; garra.dir = 1; }
+      $("garra").style.left = garra.x + "%";
+    }
+    requestAnimationFrame(moverGarra);
+  }
+  function liberar() { $("garra").classList.replace("cerrada", "abierta"); $("garra").style.transition = ""; $("soltar").disabled = false; garra.ocupada = false; }
+
+  async function soltar() {
+    if (garra.ocupada) return;
+    iniciarAudio();
+    const id = corrida;
+    garra.ocupada = true; $("soltar").disabled = true; $("aviso").textContent = "";
+    const g = $("garra");
+    // ¿Hay una cápsula debajo? (margen generoso para que sea fácil)
+    let blanco = null, mejor = 99;
+    for (const c of garra.capsulas.filter(libre)) { const d = Math.abs(c.x - garra.x); if (d < mejor) { mejor = d; blanco = c; } }
+    if (mejor > 10) blanco = null;
+    if (blanco) { garra.x = blanco.x; g.style.transition = "left .25s"; g.style.left = garra.x + "%"; await espera(260); g.style.transition = ""; }
+    // Bajar
+    const hondo = 238 - (blanco ? (blanco.fila || 0) * ALTO_FILA : 0) + "px";
+    motor(.9); $("cable").style.height = hondo; $("cabeza").style.top = hondo;
+    await espera(950); if (id !== corrida) return;
+    g.classList.replace("abierta", "cerrada"); clic(); vibrar(15);
+    await espera(350);
+    if (blanco) { $("agarre").appendChild(blanco.el); blanco.el.style.left = ""; blanco.el.style.bottom = ""; }
+    // Subir
+    motor(.9); $("cable").style.height = "24px"; $("cabeza").style.top = "24px";
+    await espera(950); if (id !== corrida) return;
+    if (!blanco) { fallo(); $("aviso").textContent = "Casi… ¡otra vez! 🙈"; liberar(); return; }
+
+    garra.intentos++;
+    // La broma: la primera vez se le resbala, como en las máquinas de verdad
+    if (PRIMERA_SE_RESBALA && garra.intentos === 1 && !blanco.oro) {
+      await espera(250);
+      g.classList.replace("cerrada", "abierta");
+      blanco.el.style.left = blanco.x + "%"; blanco.el.style.bottom = fondo(blanco) + "px"; $("vidrio").appendChild(blanco.el);
+      blanco.el.animate([{ bottom: "220px" }, { bottom: fondo(blanco) + "px" }], { duration: 480, easing: "cubic-bezier(.5,0,1,1)" });
+      await espera(490); golpe(); vibrar(20); fallo();
+      $("aviso").textContent = "¡Uy! Se le resbaló… estas máquinas siempre están arregladas 😏 Intenta otra vez";
+      liberar(); return;
+    }
+    garra.capsulas = garra.capsulas.filter((c) => c !== blanco);
+
+    // Llevarla a la salida
+    motor(.8); g.style.transition = "left .8s ease-in-out"; g.style.left = "9%";
+    await espera(850); if (id !== corrida) return;
+    g.classList.replace("cerrada", "abierta");
+    blanco.el.remove();
+    const caida = document.createElement("div"); caida.className = "capsula" + (blanco.oro ? " oro" : ""); caida.style.setProperty("--c", blanco.c);
+    caida.style.left = "9%"; caida.style.bottom = "auto"; caida.style.top = "80px"; caida.textContent = blanco.em;
+    $("vidrio").appendChild(caida);
+    caida.animate([{ top: "80px" }, { top: "282px" }], { duration: 420, easing: "cubic-bezier(.5,0,1,1)", fill: "forwards" });
+    await espera(430); golpe(); vibrar(25);
+    await espera(350); caida.remove();
+    g.style.transition = ""; garra.x = 9;
+
+    if (blanco.oro) { await ganarVale(id); return; }
+
+    premio();
+    garra.abiertas++; led();
+    const ultima = garra.abiertas === CAPSULAS.length;
+    await revelar('<div class="revela-emoji">' + blanco.em + "</div>", blanco.tag + " · " + garra.abiertas + "/" + CAPSULAS.length, blanco.txt, ultima ? "¿Y eso que brilla? ✨" : "Seguir jugando");
+    if (id !== corrida) return;
+    // Cuando ya abrió todas, cae la cápsula dorada con el premio mayor
+    if (ultima) {
+      const oro = { em: "🏆", c: "#f2c66d", oro: true, x: 60 };
+      ponerCapsula(oro); garra.capsulas.push(oro);
+      oro.el.animate([{ transform: "translateY(-260px)" }, { transform: "none" }], { duration: 700, easing: "cubic-bezier(.3,1.4,.5,1)" });
+      nota(1568, .3, .6, .08);
+      $("titulo").innerHTML = "¡Apareció el premio mayor! ✨<small>Atrapa la cápsula dorada</small>";
+      $("led").innerHTML = "★ PREMIO MAYOR ★<br>¡ATRÁPALO!";
+    }
+    liberar();
+  }
+  $("soltar").onclick = soltar;
+
+  async function ganarVale(id) {
+    fanfarria(); confeti(); vibrar([40, 30, 60]);
+    await revelar('<div class="revela-emoji">🏆</div>', "★ ¡PREMIO MAYOR! ★", "Dentro de la cápsula dorada hay algo para ti…", "Abrir mi premio 🎁");
+    if (id !== corrida) return;
+    $("juego").hidden = true; $("final").hidden = false; window.scrollTo({ top: 0, behavior: "smooth" });
+    $("vale-em").textContent = VALE.em; $("vale-titulo").textContent = VALE.titulo; $("vale-txt").textContent = VALE.texto;
+    $("vale-valido").textContent = VALE.valido; $("vale-firma").textContent = VALE.firma;
+    const s = $("sello"); s.classList.remove("pum");
+    await espera(900); if (id !== corrida) return;
+    s.classList.add("pum"); golpe(); vibrar(30); confeti();
+  }
+
+  /* ---------- Reiniciar ---------- */
+  function empezar() {
+    corrida++; $("revela").hidden = true; $("juego").hidden = false; $("final").hidden = true; $("sello").classList.remove("pum");
+    garra.ocupada = false; garra.abiertas = 0; garra.intentos = 0; garra.x = 50;
+    const g = $("garra"); g.className = "garra abierta"; g.style.transition = ""; $("cable").style.height = "24px"; $("cabeza").style.top = "24px";
+    $("agarre").innerHTML = ""; $("soltar").disabled = false; $("aviso").textContent = "";
+    $("titulo").innerHTML = "La máquina de los te amo 🧸<small>Toca el botón rojo cuando la garra esté encima de una cápsula</small>";
+    crearCapsulas(); led();
+  }
+  $("repetir").onclick = empezar;
+  empezar(); moverGarra();
+
+  /* Nieve suave de fondo */
+  (function nieve() {
+    const c = $("nieve"), x = c.getContext("2d"); let copos = [];
+    function tam() { c.width = innerWidth; c.height = innerHeight; copos = Array.from({ length: 70 }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height, r: Math.random() * 2 + .6, v: Math.random() * .5 + .2 })); }
+    tam(); addEventListener("resize", tam);
+    (function cuadro() {
+      x.clearRect(0, 0, c.width, c.height); x.fillStyle = "rgba(255,255,255,.7)";
+      for (const p of copos) { p.y += p.v; p.x += Math.sin(p.y / 40) * .3; if (p.y > c.height) p.y = -4; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); }
+      requestAnimationFrame(cuadro);
+    })();
+  })();
+</script>
+</body>
+</html>

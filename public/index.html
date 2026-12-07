@@ -422,6 +422,75 @@
   .rd-otra { margin-top:6px; padding:8px 18px; border-radius:99px; border:1px solid rgba(242,198,109,.6); background:transparent; color:var(--oro); font:700 1rem "Cormorant Garamond", serif; cursor:pointer; }
   .rd-velo [hidden] { display:none !important; }
 
+  /* ---------- Uno contra uno (basket) ---------- */
+  .bk-velo { position:fixed; inset:0; z-index:56; overflow-y:auto; overscroll-behavior:contain; padding:56px 12px 48px;
+    background:radial-gradient(ellipse at 50% 0%, rgba(29,47,107,.97), rgba(5,9,22,.99) 75%); animation:fundido .4s; }
+  .bk-velo[hidden], .bk-velo [hidden] { display:none !important; }
+  .bk-main { display:flex; flex-direction:column; align-items:center; gap:12px; width:min(380px, 94vw); margin:0 auto; }
+  .bk-x { position:fixed; top:12px; right:14px; z-index:3; width:42px; height:42px; border:0; border-radius:50%; background:rgba(255,255,255,.12); color:#fff; font-size:1.6rem; line-height:1; cursor:pointer; }
+  .bk-x:focus-visible, .bk-velo button:focus-visible { outline:3px solid var(--oro2); outline-offset:3px; }
+  .bk-titulo { margin:0; text-align:center; font-size:1.25rem; font-style:italic; color:#fff6e6; }
+  .bk-titulo small { display:block; font-size:.9rem; opacity:.7; font-style:normal; }
+  .bk-marcador { width:100%; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; padding:10px 12px; border-radius:14px;
+    background:#0a0f1f; box-shadow:inset 0 0 0 2px #26324f, 0 12px 26px rgba(0,0,0,.5); font-family:"Courier Prime", monospace; }
+  .bk-equipo { text-align:center; }
+  .bk-equipo small { display:block; font-size:.68rem; letter-spacing:.14em; color:#9fb4e6; }
+  .bk-equipo b { display:block; font-size:2.1rem; line-height:1; color:#ff9f43; text-shadow:0 0 10px rgba(255,159,67,.7); }
+  .bk-equipo.bk-yo b { color:#5b95ff; text-shadow:0 0 10px rgba(91,149,255,.7); }
+  .bk-reloj { min-width:70px; text-align:center; padding:6px 8px; border-radius:8px; background:#000; color:#ff5b5b; font-weight:700; font-size:1.4rem; text-shadow:0 0 8px rgba(255,91,91,.8); }
+  .bk-reloj.bk-poco { animation:bk-late .5s steps(2) infinite; }
+  @keyframes bk-late { 50% { opacity:.35; } }
+  .bk-frase { min-height:1.6em; margin:0; text-align:center; font:700 1.5rem/1.1 "Caveat", cursive; color:#ffe08a; }
+  .bk-frase.bk-salta { animation:bk-salta .5s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes bk-salta { from { transform:scale(.4); opacity:0; } }
+  .bk-cancha { position:relative; width:100%; height:440px; border-radius:18px; overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none;
+    background:radial-gradient(ellipse at 50% -10%, rgba(160,200,255,.35), transparent 55%), linear-gradient(180deg, #13214a 0%, #0d1838 58%, transparent 58%),
+      repeating-linear-gradient(90deg, #c98a4b 0 34px, #b97a3e 34px 36px), #c98a4b;
+    box-shadow:0 24px 50px rgba(0,0,0,.55), inset 0 0 0 3px rgba(255,255,255,.15); }
+  .bk-cancha::before { content:""; position:absolute; left:50%; bottom:40px; width:70%; height:120px; transform:translateX(-50%);
+    border:3px solid rgba(255,255,255,.55); border-bottom:0; border-radius:50% 50% 0 0 / 100% 100% 0 0; pointer-events:none; }
+  .bk-cancha::after { content:""; position:absolute; left:0; right:0; top:58%; height:4px; background:rgba(0,0,0,.2); }
+  .bk-tablero { position:absolute; top:34px; left:50%; width:120px; height:82px; margin-left:-60px; z-index:1; }
+  .bk-tablero .bk-vidrio { position:absolute; inset:0; border-radius:6px; background:rgba(255,255,255,.88); box-shadow:0 6px 14px rgba(0,0,0,.4), inset 0 0 0 3px #fff; }
+  .bk-tablero .bk-vidrio::after { content:""; position:absolute; left:34px; right:34px; top:30px; bottom:12px; border:3px solid #2a5bd8; }
+  .bk-tablero .bk-poste { position:absolute; left:50%; top:-40px; width:8px; height:40px; margin-left:-4px; background:#6b7593; }
+  .bk-aro { position:absolute; left:50%; top:70px; width:64px; height:14px; margin-left:-32px; border-radius:50%; border:4px solid #ff6a2b; z-index:5; box-shadow:0 2px 4px rgba(0,0,0,.35); }
+  .bk-red { position:absolute; left:50%; top:77px; width:56px; height:40px; margin-left:-28px; z-index:3;
+    background:repeating-linear-gradient(60deg, rgba(255,255,255,.85) 0 2px, transparent 2px 9px), repeating-linear-gradient(-60deg, rgba(255,255,255,.85) 0 2px, transparent 2px 9px);
+    clip-path:polygon(0 0, 100% 0, 80% 100%, 20% 100%); transform-origin:top center; }
+  .bk-red.bk-swish { animation:bk-swish .45s ease-out; }
+  @keyframes bk-swish { 30% { transform:scaleY(1.35) scaleX(.85); } }
+  .bk-pelota { position:absolute; left:0; top:0; width:58px; height:58px; margin:-29px 0 0 -29px; font-size:54px; line-height:58px; text-align:center; z-index:4; cursor:grab;
+    filter:drop-shadow(0 6px 6px rgba(0,0,0,.4)); will-change:transform; }
+  .bk-sombra { position:absolute; left:50%; bottom:46px; width:54px; height:12px; margin-left:-27px; border-radius:50%; background:rgba(0,0,0,.35); }
+  .bk-pista { position:absolute; left:0; right:0; bottom:8px; text-align:center; font:400 1.25rem "Caveat", cursive; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.7); pointer-events:none; }
+  .bk-mas { position:absolute; z-index:6; font:700 1.6rem "Caveat", cursive; color:#ffe08a; pointer-events:none; animation:bk-sube 1s ease-out forwards; text-shadow:0 2px 6px rgba(0,0,0,.5); }
+  @keyframes bk-sube { to { transform:translateY(-50px); opacity:0; } }
+  .bk-aviso { position:fixed; inset:0; z-index:4; display:grid; place-items:center; padding:20px; background:rgba(4,8,22,.72); backdrop-filter:blur(4px); animation:fundido .3s; }
+  .bk-aviso-carta { width:min(320px, 90vw); padding:24px 20px 20px; border-radius:18px; text-align:center; background:#fff8ea; box-shadow:0 24px 50px rgba(0,0,0,.5); animation:bk-abre .55s cubic-bezier(.2,1.5,.4,1); }
+  @keyframes bk-abre { from { transform:scale(.3) rotate(-10deg); opacity:0; } }
+  .bk-aviso-carta div { font-size:3rem; line-height:1; }
+  .bk-aviso-carta p { margin:8px 0 16px; font:700 1.6rem/1.2 "Caveat", cursive; color:#1d3a8a; }
+  .bk-boton { padding:12px 22px; border-radius:99px; border:0; cursor:pointer; background:linear-gradient(180deg, #5b95ff, #2a5bd8); color:#fff; font:700 1.1rem "Cormorant Garamond", serif; box-shadow:0 10px 24px rgba(40,90,220,.5); }
+  .bk-final { width:100%; display:flex; flex-direction:column; align-items:center; gap:14px; animation:bk-entra .6s cubic-bezier(.2,1.3,.4,1); }
+  @keyframes bk-entra { from { opacity:0; transform:translateY(18px) scale(.96); } }
+  .bk-vale { position:relative; width:100%; padding:22px 26px 20px; text-align:center; color:#1d3a8a;
+    background:radial-gradient(circle at 0 50%, transparent 14px, #fff8ea 15px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 14px, #fff8ea 15px) right / 51% 100% no-repeat;
+    filter:drop-shadow(0 18px 30px rgba(0,0,0,.5)); animation:bk-abre .7s cubic-bezier(.2,1.5,.4,1); }
+  .bk-vale::before { content:""; position:absolute; inset:9px 22px; border:2px dashed rgba(29,58,138,.35); border-radius:8px; pointer-events:none; }
+  .bk-vale-sup { font:700 .78rem "Courier Prime", monospace; letter-spacing:.2em; color:#8a6420; }
+  .bk-vale-em { font-size:3rem; line-height:1.1; margin-top:6px; }
+  .bk-vale-titulo { margin:4px 0 6px; font:700 2rem/1.1 "Caveat", cursive; }
+  .bk-vale-txt { margin:0 0 12px; font:500 1.15rem/1.3 "Cormorant Garamond", serif; color:#2b2440; font-style:italic; }
+  .bk-vale-pie { display:flex; justify-content:space-between; font:700 .7rem "Courier Prime", monospace; color:#6b6480; letter-spacing:.06em; }
+  .bk-vale-firma { font:400 1.6rem/1 "Great Vibes", cursive; color:#1d3a8a; margin-top:6px; }
+  .bk-sello { position:absolute; right:30px; top:50px; padding:4px 8px; border:3px solid #c41f2c; border-radius:6px; color:#c41f2c;
+    font:700 .78rem "Courier Prime", monospace; letter-spacing:.08em; transform:rotate(12deg); opacity:0; }
+  .bk-sello.bk-pum { animation:bk-sello .45s cubic-bezier(.3,1.6,.5,1) forwards; }
+  .bk-sello.bk-fijo { opacity:.85; }
+  @keyframes bk-sello { from { opacity:0; transform:rotate(12deg) scale(2.6); } to { opacity:.85; transform:rotate(12deg) scale(1); } }
+  .bk-otra { margin-top:4px; padding:8px 18px; border-radius:99px; border:1px solid rgba(242,198,109,.6); background:transparent; color:var(--oro); font:700 1rem "Cormorant Garamond", serif; cursor:pointer; }
+
   /* ---------- Rasca y gana (vales) ---------- */
   .cupon-sombra { filter:drop-shadow(0 22px 34px rgba(0,0,0,.55)); margin:26px auto 22px; animation:cupon-entra .8s cubic-bezier(.2,1.3,.4,1); }
   @keyframes cupon-entra { from { opacity:0; transform:translateY(34px) rotate(-3deg) scale(.88); } }
@@ -1044,6 +1113,49 @@
     <button class="boton secundario" id="cerrar">Cerrar</button>
   </div>
 </div>
+<div class="bk-velo" id="bk-velo" role="dialog" aria-modal="true" aria-label="Uno contra uno" hidden>
+  <button class="bk-x" id="bk-x" aria-label="Cerrar">×</button>
+  <div class="bk-main">
+    <section class="bk-final" id="bk-juego" style="animation:none">
+      <p class="bk-titulo">Hoy juegas contra mí 🏀<small id="bk-sub"></small></p>
+      <div class="bk-marcador">
+        <div class="bk-equipo"><small>TÚ</small><b id="bk-tus">0</b></div>
+        <div class="bk-reloj" id="bk-reloj">0:40</div>
+        <div class="bk-equipo bk-yo"><small>YO</small><b id="bk-record">8</b></div>
+      </div>
+      <p class="bk-frase" id="bk-frase" aria-live="polite"></p>
+      <div class="bk-cancha" id="bk-cancha">
+        <div class="bk-tablero" id="bk-tablero"><div class="bk-poste"></div><div class="bk-vidrio"></div></div>
+        <div class="bk-red" id="bk-red"></div>
+        <div class="bk-aro" id="bk-aro"></div>
+        <div class="bk-sombra"></div>
+        <div class="bk-pelota" id="bk-pelota" aria-label="Pelota">🏀</div>
+        <div class="bk-pista" id="bk-pista">desliza la pelota hacia el aro ↑</div>
+      </div>
+    </section>
+    <section class="bk-final" id="bk-fin" hidden>
+      <p class="bk-titulo">¡Me ganaste! 🏆<small>…pero esto no se queda así</small></p>
+      <div class="bk-marcador">
+        <div class="bk-equipo"><small>TÚ</small><b id="bk-fin-tu">9</b></div>
+        <div class="bk-reloj">FINAL</div>
+        <div class="bk-equipo bk-yo"><small>YO</small><b id="bk-fin-yo">8</b></div>
+      </div>
+      <div class="bk-vale">
+        <div class="bk-sello" id="bk-sello">GANADO ✓</div>
+        <div class="bk-vale-sup">★ PREMIO MAYOR · VALE POR ★</div>
+        <div class="bk-vale-em" id="bk-vale-em"></div>
+        <div class="bk-vale-titulo" id="bk-vale-titulo"></div>
+        <p class="bk-vale-txt" id="bk-vale-txt"></p>
+        <div class="bk-vale-pie"><span id="bk-vale-valido"></span><span id="bk-vale-num"></span></div>
+        <div class="bk-vale-firma" id="bk-vale-firma"></div>
+      </div>
+      <button class="bk-otra" id="bk-otra">↺ Jugar otra vez</button>
+    </section>
+  </div>
+  <div class="bk-aviso" id="bk-aviso" hidden>
+    <div class="bk-aviso-carta"><div>⏱️</div><p id="bk-aviso-txt"></p><button class="bk-boton" id="bk-aviso-ok">Otra vez 🏀</button></div>
+  </div>
+</div>
 <div class="rd-velo" id="rd-velo" role="dialog" aria-modal="true" aria-label="Radio Nosotros" hidden>
   <button class="rd-x" id="rd-x" aria-label="Cerrar">×</button>
   <div class="rd-main">
@@ -1239,6 +1351,8 @@
       '<path d="m9 9.3.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L6.1 11.4l2-.3z"/>') },
     radio: { etiqueta: "Concurso en la radio", icono: svg(
       '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8 17 3"/><circle cx="8.5" cy="14" r="2.5"/><path d="M14 12h4M14 15h4"/>') },
+    basket: { etiqueta: "Uno contra uno", icono: svg(
+      '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.7 5.7c3 3 3 9.6 0 12.6M18.3 5.7c-3 3-3 9.6 0 12.6"/>') },
     tiquete: { etiqueta: "Pedido especial", icono: svg(
       '<path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 11h6M9 14h4"/>') },
     sticker: { etiqueta: "Mensaje misterioso", icono: svg(
@@ -1450,6 +1564,7 @@
       if (tipo === "sticker") abrirSticker(n, primera);
       else if (tipo === "tiquete") abrirTiquete(n, primera);
       else if (tipo === "radio") abrirRadio(n, primera);
+      else if (tipo === "basket") abrirBasket(n, primera);
       else if (primera && tipo === "fisico") desenvolver(n);
       else if (primera && tipo === "vale") rascar(n);
       else mostrar(n, !yaAbierta);
@@ -2008,6 +2123,187 @@
   $("rd-x").onclick = cerrarRadio;
   $("rd-otra").onclick = rdReiniciar;
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("rd-velo").hidden) cerrarRadio(); });
+
+  /* ---------- Uno contra uno: encestar más canastas que mi récord ---------- */
+  const bk = { dia: 0, corrida: 0, puntos: 0, tiempo: 40, empezado: false, terminado: false, volando: false, aroX: 50, dir: 1, reloj: 0, raf: 0, ultimo: 0, audio: null };
+  const BK_ARO_Y = 77, BK_PELOTA_Y = 372;
+  const bkEspera = (ms) => new Promise((r) => setTimeout(r, ms));
+  const bkDia = () => DATOS[bk.dia] || {};
+  const bkRecord = () => bkDia().record || 8;
+  const bkSegundos = () => bkDia().segundos || 40;
+  const bkAncho = () => $("bk-cancha").clientWidth || 300;
+
+  function bkNota(fr, t0, dur, vol = .1, tipo = "triangle") {
+    try {
+      bk.audio = bk.audio || new (window.AudioContext || window.webkitAudioContext)(); bk.audio.resume();
+      const a = bk.audio, t = a.currentTime + t0, o = a.createOscillator(), g = a.createGain();
+      o.type = tipo; o.frequency.value = fr;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .05);
+    } catch {}
+  }
+  const bkBote = () => bkNota(110, 0, .18, .12, "sine");
+  const bkSwish = () => { bkNota(1568, 0, .25, .04, "sine"); bkNota(2093, .06, .3, .03, "sine"); };
+  const bkAroGolpe = () => { bkNota(520, 0, .25, .05); bkNota(780, .01, .2, .03); };
+  const bkFanfarria = () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => bkNota(f, i * .12, .6, .08));
+  const bkBocina = () => { bkNota(220, 0, .6, .05, "square"); bkNota(233, 0, .6, .04, "square"); };
+
+  function bkPonerPelota(xPct, y, escala = 1) { $("bk-pelota").style.transform = "translate(" + (xPct / 100 * bkAncho()) + "px," + y + "px) scale(" + escala + ")"; }
+  function bkMoverAro(xPct) {
+    bk.aroX = xPct;
+    const dx = (xPct - 50) / 100 * bkAncho();
+    for (const id of ["bk-tablero", "bk-aro", "bk-red"]) $(id).style.translate = dx + "px 0";
+  }
+  // El aro empieza quieto y desde la 3.ª canasta se mueve, cada vez un poco más rápido (con tope)
+  function bkAnimar(t) {
+    const dt = Math.min(50, t - (bk.ultimo || t)); bk.ultimo = t;
+    if (!bk.terminado && bk.puntos >= 3) {
+      let x = bk.aroX + bk.dir * Math.min(0.011, 0.005 + (bk.puntos - 3) * 0.0012) * dt;
+      if (x > 74) { x = 74; bk.dir = -1; } if (x < 26) { x = 26; bk.dir = 1; }
+      bkMoverAro(x);
+    }
+    bk.raf = requestAnimationFrame(bkAnimar);
+  }
+  function bkMarcador() {
+    $("bk-tus").textContent = bk.puntos;
+    const s = Math.max(0, bk.tiempo);
+    $("bk-reloj").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    $("bk-reloj").classList.toggle("bk-poco", bk.empezado && s <= 10);
+  }
+  function bkDecir(txt) { const f = $("bk-frase"); f.textContent = txt; f.classList.remove("bk-salta"); void f.offsetWidth; f.classList.add("bk-salta"); }
+  function bkArrancarReloj() {
+    bk.empezado = true; const id = bk.corrida;
+    bk.reloj = setInterval(() => {
+      if (id !== bk.corrida || bk.terminado) return clearInterval(bk.reloj);
+      bk.tiempo--; bkMarcador();
+      if (bk.tiempo <= 0) { clearInterval(bk.reloj); if (!bk.volando) bkSeAcabo(); }
+    }, 1000);
+  }
+
+  // Lanza la pelota hacia una posición horizontal (en % del ancho de la cancha)
+  async function bkTirar(destPct) {
+    if (bk.volando || bk.terminado || bk.tiempo <= 0) return;
+    if (!bk.empezado) bkArrancarReloj();
+    const id = bk.corrida;
+    bk.volando = true; $("bk-pista").hidden = true;
+    destPct = Math.max(6, Math.min(94, destPct));
+    const W = bkAncho(), x0 = .5 * W, x1 = destPct / 100 * W, y0 = BK_PELOTA_Y, y1 = BK_ARO_Y - 22, alto = 110, dur = 620;
+    const cuadros = [];
+    for (let i = 0; i <= 16; i++) {
+      const t = i / 16, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t - alto * 4 * t * (1 - t), s = 1 - .42 * t;
+      cuadros.push({ transform: "translate(" + x + "px," + y + "px) scale(" + s + ") rotate(" + (t * 360) + "deg)" });
+    }
+    const p = $("bk-pelota"); p.style.zIndex = 6;
+    p.animate(cuadros, { duration: dur, easing: "linear", fill: "forwards" });
+    await bkEspera(dur); if (id !== bk.corrida) return;
+
+    const acierto = Math.abs(destPct - bk.aroX) < 9;
+    p.style.zIndex = 2;   // pasa por detrás del aro
+    if (acierto) {
+      const xa = bk.aroX / 100 * W;
+      p.animate([{ transform: "translate(" + x1 + "px," + y1 + "px) scale(.58)" }, { transform: "translate(" + xa + "px," + (BK_ARO_Y + 52) + "px) scale(.58)", opacity: 0 }],
+        { duration: 320, easing: "ease-in", fill: "forwards" });
+      const red = $("bk-red"); red.classList.remove("bk-swish"); void red.offsetWidth; red.classList.add("bk-swish");
+      bkSwish(); vibrar(20);
+      bk.puntos++; bkMarcador();
+      const mas = document.createElement("div"); mas.className = "bk-mas"; mas.textContent = "+1 💙";
+      mas.style.left = (xa + 30) + "px"; mas.style.top = (BK_ARO_Y - 10) + "px"; $("bk-cancha").appendChild(mas); setTimeout(() => mas.remove(), 1000);
+      const frases = bkDia().frases || {};
+      if (frases[bk.puntos]) bkDecir(frases[bk.puntos]);
+      if (bk.puntos > bkRecord()) { await bkEspera(450); if (id === bk.corrida) bkGanar(); return; }
+    } else {
+      bkAroGolpe();
+      const lado = destPct < bk.aroX ? -1 : 1;
+      p.animate([{ transform: "translate(" + x1 + "px," + y1 + "px) scale(.58)" }, { transform: "translate(" + (x1 + lado * 70) + "px," + (y1 - 30) + "px) scale(.62) rotate(200deg)" },
+        { transform: "translate(" + (x1 + lado * 120) + "px," + (BK_PELOTA_Y + 20) + "px) scale(.85) rotate(400deg)", opacity: 0 }],
+        { duration: 600, easing: "ease-in", fill: "forwards" });
+      if (Math.random() < .5) bkDecir(["¡Uy! Casi 🙈", "Uff, por poquito", "Ajusta la puntería 😏"][Math.floor(Math.random() * 3)]);
+    }
+    await bkEspera(acierto ? 340 : 620); if (id !== bk.corrida) return;
+    // Pelota nueva
+    p.getAnimations().forEach((a) => a.cancel());
+    p.style.zIndex = 4;
+    p.animate([{ transform: "translate(" + x0 + "px," + (BK_PELOTA_Y + 60) + "px) scale(.8)", opacity: 0 }, { transform: "translate(" + x0 + "px," + BK_PELOTA_Y + "px) scale(1)", opacity: 1 }], { duration: 220, easing: "ease-out" });
+    bkPonerPelota(50, BK_PELOTA_Y); bkBote();
+    bk.volando = false;
+    if (bk.tiempo <= 0) bkSeAcabo();
+  }
+
+  (function bkControles() {
+    const c = $("bk-cancha"); let inicio = null;
+    c.addEventListener("pointerdown", (e) => { inicio = { x: e.clientX, y: e.clientY }; });
+    c.addEventListener("pointerup", (e) => {
+      if (!inicio) return;
+      const dx = e.clientX - inicio.x, dy = inicio.y - e.clientY; inicio = null;
+      const r = $("bk-pelota").getBoundingClientRect();
+      const sobrePelota = Math.abs(e.clientX - (r.left + r.width / 2)) < 50 && Math.abs(e.clientY - (r.top + r.height / 2)) < 50;
+      if (dy > 25) bkTirar((.5 * bkAncho() + (dx / dy) * (BK_PELOTA_Y - BK_ARO_Y)) / bkAncho() * 100);
+      else if (sobrePelota && Math.abs(dx) < 15 && Math.abs(dy) < 15) bkTirar(50);
+    });
+    c.addEventListener("pointercancel", () => { inicio = null; });
+  })();
+
+  function bkSeAcabo() {
+    if (bk.terminado) return;
+    bk.terminado = true; bkBocina(); vibrar([60, 40, 60]);
+    const faltan = bkRecord() + 1 - bk.puntos;
+    $("bk-aviso-txt").textContent = "¡Se acabó el tiempo! Te " + (faltan === 1 ? "faltó 1 canasta" : "faltaron " + faltan + " canastas") + " para ganarme 😏 ¿Otra?";
+    $("bk-aviso").hidden = false; $("bk-aviso-ok").focus();
+  }
+  $("bk-aviso-ok").onclick = () => { $("bk-aviso").hidden = true; bkReiniciar(); };
+
+  function bkVale(final) {
+    const v = bkDia().vale || {};
+    $("bk-juego").hidden = true; $("bk-fin").hidden = false;
+    $("bk-fin-tu").textContent = final || bkRecord() + 1; $("bk-fin-yo").textContent = bkRecord();
+    $("bk-vale-em").textContent = v.emoji || "🏀"; $("bk-vale-titulo").textContent = v.titulo || ""; $("bk-vale-txt").textContent = v.texto || "";
+    $("bk-vale-valido").textContent = v.valido || "VÁLIDO: CUANDO TÚ QUIERAS"; $("bk-vale-firma").textContent = v.firma || "";
+    $("bk-vale-num").textContent = "N.º " + String(bk.dia).padStart(3, "0");
+  }
+  async function bkGanar() {
+    const id = bk.corrida;
+    bk.terminado = true; clearInterval(bk.reloj);
+    bkFanfarria(); confeti(); vibrar([40, 30, 60]);
+    bkDecir("¡ME GANASTE! 😱");
+    await bkEspera(1400); if (id !== bk.corrida) return;
+    bkVale(bk.puntos);
+    const s = $("bk-sello"); s.className = "bk-sello";
+    $("bk-velo").scrollTo({ top: 0, behavior: "smooth" });
+    await bkEspera(900); if (id !== bk.corrida) return;
+    s.classList.add("bk-pum"); bkBote(); vibrar(30); confeti(); sonido("campanas");
+  }
+
+  function bkReiniciar() {
+    bk.corrida++; clearInterval(bk.reloj);
+    Object.assign(bk, { puntos: 0, tiempo: bkSegundos(), empezado: false, terminado: false, volando: false, dir: 1 });
+    $("bk-aviso").hidden = true; $("bk-juego").hidden = false; $("bk-fin").hidden = true; $("bk-sello").className = "bk-sello";
+    $("bk-record").textContent = bkRecord(); $("bk-frase").textContent = ""; $("bk-pista").hidden = false;
+    $("bk-sub").textContent = "Mi récord es de " + bkRecord() + " canastas en " + bkSegundos() + " segundos. ¿Me ganas?";
+    const p = $("bk-pelota"); p.getAnimations().forEach((a) => a.cancel()); p.style.zIndex = 4;
+    bkMoverAro(50); bkPonerPelota(50, BK_PELOTA_Y); bkMarcador();
+    $("bk-velo").scrollTop = 0;
+  }
+
+  function abrirBasket(n, primera) {
+    bk.dia = n;
+    $("bk-velo").hidden = false;
+    $("principal").inert = true;
+    document.body.style.overflow = "hidden";
+    cancelAnimationFrame(bk.raf); bk.ultimo = 0; bk.raf = requestAnimationFrame(bkAnimar);
+    if (primera) { bkReiniciar(); $("bk-x").focus(); }
+    else { bkReiniciar(); bk.terminado = true; bkVale(); $("bk-sello").className = "bk-sello bk-fijo"; $("bk-otra").focus(); }
+  }
+  function cerrarBasket() {
+    bk.corrida++; clearInterval(bk.reloj); cancelAnimationFrame(bk.raf);
+    $("bk-velo").hidden = true;
+    $("principal").inert = false;
+    document.body.style.overflow = "";
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+  $("bk-x").onclick = cerrarBasket;
+  $("bk-otra").onclick = bkReiniciar;
+  addEventListener("resize", () => { if (!$("bk-velo").hidden && !bk.volando) { bkMoverAro(bk.aroX); bkPonerPelota(50, BK_PELOTA_Y); } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("bk-velo").hidden) cerrarBasket(); });
 
   /* ---------- Tiquete de pedido: una impresora lo imprime línea por línea ---------- */
   const tq = { corrida: 0, dia: 0, audio: null };

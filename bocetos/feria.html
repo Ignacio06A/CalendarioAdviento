@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boceto · Día 7 · La feria de nosotros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 12px 48px;
+    font-family: "Cormorant Garamond", Georgia, serif; color: #fff6e6; overflow-x: hidden;
+    background: radial-gradient(ellipse at 50% 0%, #1d2f6b 0%, #0b1433 55%, #050916 100%);
+  }
+  h1 { margin: 0; font: 400 clamp(2rem, 7vw, 2.8rem)/1 "Great Vibes", cursive; color: #f2c66d; }
+  .nota { margin: 0; font-style: italic; opacity: .7; text-align: center; }
+  #nieve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  main { position: relative; z-index: 1; width: min(380px, 94vw); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  [hidden] { display: none !important; }
+
+  /* Progreso: 🧸 → 🥤 → 💿 */
+  .pasos { display: flex; align-items: center; gap: 6px; font-size: 1.3rem; }
+  .pasos span { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.08); opacity: .45; transition: .4s; }
+  .pasos span.activo { opacity: 1; background: rgba(91,149,255,.3); box-shadow: 0 0 0 2px #5b95ff; transform: scale(1.1); }
+  .pasos span.hecho { opacity: 1; background: rgba(242,198,109,.25); }
+  .pasos i { width: 18px; height: 2px; background: rgba(255,255,255,.25); }
+  .titulo-etapa { margin: 0; text-align: center; font-size: 1.25rem; font-style: italic; }
+  .titulo-etapa small { display: block; font-size: .9rem; opacity: .65; font-style: normal; }
+  .etapa { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; animation: entra .5s cubic-bezier(.2,1.3,.4,1); }
+  @keyframes entra { from { opacity: 0; transform: translateY(18px) scale(.96); } }
+  .boton { padding: 12px 22px; border-radius: 99px; border: 0; cursor: pointer; background: linear-gradient(180deg, #5b95ff, #2a5bd8); color: #fff;
+    font: 700 1.1rem "Cormorant Garamond", serif; box-shadow: 0 10px 24px rgba(40,90,220,.5); }
+  .boton:active { transform: scale(.96); }
+  .boton:disabled { opacity: .5; cursor: default; }
+  .boton.oro { background: linear-gradient(180deg, #f6d27a, #c8962f); color: #3a2405; box-shadow: 0 10px 24px rgba(200,150,47,.45); }
+
+  /* Bombillos de feria alrededor de las máquinas */
+  .luces { position: absolute; inset: -7px; border-radius: 26px; pointer-events: none;
+    background: radial-gradient(circle, #ffe08a 2.5px, transparent 3.5px) 0 0 / 18px 18px; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; -webkit-mask-composite: xor; padding: 7px;
+    animation: titila 1s steps(2) infinite; }
+  @keyframes titila { 50% { filter: brightness(.55); } }
+
+  /* ================= 1 · MÁQUINA DE PELUCHES ================= */
+  .garra-maq { position: relative; width: 100%; padding: 12px; border-radius: 22px; background: linear-gradient(160deg, #e2483d, #9b1c2e); box-shadow: 0 24px 50px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.3); }
+  .garra-cartel { text-align: center; font: 400 1.6rem/1 "Great Vibes", cursive; color: #fff3cf; margin: 2px 0 8px; text-shadow: 0 0 10px rgba(255,220,140,.8); }
+  .vidrio { position: relative; height: 330px; border-radius: 14px; overflow: hidden;
+    background: linear-gradient(180deg, rgba(160,200,255,.18), rgba(30,50,110,.55)), linear-gradient(180deg, #16244f, #0c1530);
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.25), inset 0 10px 30px rgba(0,0,0,.4); }
+  .vidrio::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.12) 0 18%, transparent 18% 100%); pointer-events: none; }
+  .riel { position: absolute; left: 0; right: 0; top: 0; height: 10px; background: linear-gradient(#c9ccd6, #8b90a0); }
+  .garra { position: absolute; top: 6px; left: 50%; width: 0; z-index: 3; }
+  .cable { position: absolute; left: -1.5px; top: 0; width: 3px; height: 24px; background: #c9ccd6; transition: height .9s ease-in-out; }
+  .cabeza { position: absolute; left: -22px; width: 44px; height: 36px; transition: top .9s ease-in-out; top: 24px; }
+  .cabeza::before { content: ""; position: absolute; left: 8px; right: 8px; top: 0; height: 14px; border-radius: 6px 6px 3px 3px; background: linear-gradient(#e6e8ee, #9aa0b2); }
+  .dedo { position: absolute; top: 10px; width: 6px; height: 26px; border-radius: 3px; background: #b9bdca; transform-origin: top center; transition: transform .35s; }
+  .dedo.i { left: 6px; transform: rotate(22deg); } .dedo.d { right: 6px; transform: rotate(-22deg); }
+  .garra.abierta .dedo.i { transform: rotate(38deg); } .garra.abierta .dedo.d { transform: rotate(-38deg); }
+  .garra.cerrada .dedo.i { transform: rotate(8deg); } .garra.cerrada .dedo.d { transform: rotate(-8deg); }
+  .agarre { position: absolute; left: -25px; top: 30px; width: 50px; height: 50px; }
+  .capsula { position: absolute; width: 50px; height: 50px; margin-left: -25px; bottom: 14px; border-radius: 50%; display: grid; place-items: center; font-size: 1.5rem;
+    background: linear-gradient(180deg, var(--c, #5b95ff) 0 50%, #f4f6fb 50%); box-shadow: inset 0 -4px 8px rgba(0,0,0,.2), inset 0 3px 6px rgba(255,255,255,.5), 0 4px 8px rgba(0,0,0,.35); }
+  .capsula.oro { --c: #f2c66d; animation: brilla 1.4s ease-in-out infinite; }
+  @keyframes brilla { 50% { box-shadow: inset 0 -4px 8px rgba(0,0,0,.2), 0 0 22px 6px rgba(242,198,109,.85); } }
+  .agarre .capsula { position: relative; left: 0; bottom: auto; margin: 0; }
+  .salida-maq { position: absolute; left: 0; bottom: 0; width: 66px; height: 82px; border-top-right-radius: 10px; background: rgba(0,0,0,.35); border: 2px solid rgba(255,255,255,.25); border-left: 0; border-bottom: 0; }
+  .salida-maq::after { content: "PREMIO"; position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font: 700 .6rem "Courier Prime", monospace; letter-spacing: .1em; color: #ffe08a; }
+  .controles-garra { display: flex; justify-content: center; margin-top: 12px; }
+  .boton-soltar { width: 86px; height: 86px; border-radius: 50%; border: 0; cursor: pointer; font: 700 1rem "Cormorant Garamond", serif; color: #fff;
+    background: radial-gradient(circle at 40% 35%, #ff7a6b, #c41f2c 70%); box-shadow: 0 8px 0 #7c1018, 0 14px 24px rgba(0,0,0,.45); }
+  .boton-soltar:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 3px 0 #7c1018, 0 6px 12px rgba(0,0,0,.4); }
+  .boton-soltar:disabled { filter: grayscale(.6); cursor: default; }
+
+  /* Tarjeta que sale de la cápsula */
+  .revela { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 20px; background: rgba(4,8,22,.72); backdrop-filter: blur(4px); animation: entra .3s; }
+  .revela-carta { width: min(320px, 90vw); padding: 24px 20px 20px; border-radius: 18px; text-align: center; color: #2b2440; background: #fff8ea;
+    box-shadow: 0 24px 50px rgba(0,0,0,.5); animation: abre .55s cubic-bezier(.2,1.5,.4,1); }
+  @keyframes abre { from { transform: scale(.3) rotate(-10deg); opacity: 0; } }
+  .revela-emoji { font-size: 3rem; line-height: 1; }
+  .revela-tag { margin-top: 6px; font: 700 .78rem "Courier Prime", monospace; letter-spacing: .16em; color: #8a6420; }
+  .revela-txt { margin: 8px 0 16px; font: 700 1.7rem/1.2 "Caveat", cursive; color: #1d3a8a; }
+  .moneda { width: 92px; height: 92px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; font-size: 2.4rem;
+    background: radial-gradient(circle at 35% 30%, #fff1b8, #f2c66d 45%, #b8862f); box-shadow: inset 0 0 0 5px rgba(140,95,20,.35), 0 8px 18px rgba(0,0,0,.35); animation: gira 2.4s ease-in-out infinite; }
+  @keyframes gira { 50% { transform: rotateY(180deg); } }
+
+  /* ================= 2 · MÁQUINA EXPENDEDORA ================= */
+  .expende { position: relative; width: 100%; display: grid; grid-template-columns: 1fr 96px; gap: 10px; padding: 12px; border-radius: 20px;
+    background: linear-gradient(160deg, #3b6fe0, #1b3f9c); box-shadow: 0 24px 50px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.3); }
+  .exp-cartel { grid-column: 1 / -1; text-align: center; font: 400 1.45rem/1 "Great Vibes", cursive; color: #fff3cf; text-shadow: 0 0 10px rgba(160,200,255,.9); }
+  .exp-vidrio { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 4px; padding: 8px 6px 70px; border-radius: 10px;
+    background: linear-gradient(180deg, #0d1836, #142554); box-shadow: inset 0 0 0 3px rgba(255,255,255,.2); }
+  .exp-vidrio::after { content: ""; position: absolute; inset: 0; border-radius: 10px; background: linear-gradient(115deg, rgba(255,255,255,.1) 0 22%, transparent 22%); pointer-events: none; }
+  .producto { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding-bottom: 4px; border-bottom: 3px solid #5b6480; }
+  .producto .em { font-size: 1.7rem; height: 36px; display: grid; place-items: center; }
+  .producto .cod { font: 700 .62rem "Courier Prime", monospace; color: #9fc0ff; background: rgba(0,0,0,.4); padding: 0 5px; border-radius: 3px; }
+  .producto.especial .em { filter: blur(3px) brightness(.7); }
+  .producto.especial::before { content: "?"; position: absolute; top: 2px; z-index: 1; font: 700 1.6rem "Cormorant Garamond", serif; color: #f2c66d; text-shadow: 0 0 10px rgba(242,198,109,.9); }
+  .producto.vacio .em { visibility: hidden; }
+  .bandeja { position: absolute; left: 8px; right: 8px; bottom: 8px; height: 52px; border-radius: 8px; background: #050a1a; box-shadow: inset 0 4px 10px rgba(0,0,0,.8); overflow: hidden;
+    display: flex; align-items: center; justify-content: center; font-size: 1.6rem; }
+  .bandeja-tapa { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(160,200,255,.22), rgba(160,200,255,.06)); }
+  .exp-panel { display: flex; flex-direction: column; gap: 8px; }
+  .exp-display { height: 40px; border-radius: 6px; background: #071a10; color: #5ee0a0; font: 700 .78rem/1.15 "Courier Prime", monospace; padding: 4px 6px; display: flex; align-items: center; justify-content: center; text-align: center;
+    box-shadow: inset 0 0 8px rgba(0,0,0,.8); text-shadow: 0 0 6px rgba(94,224,160,.7); }
+  .teclado { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .teclado button { height: 30px; border-radius: 6px; border: 0; cursor: pointer; background: linear-gradient(#eef1f8, #b8bfd2); color: #1b2650; font: 700 .9rem "Courier Prime", monospace; box-shadow: 0 2px 0 #6b7593; }
+  .teclado button:active { transform: translateY(2px); box-shadow: none; }
+  .teclado button.borrar { grid-column: 1 / -1; background: linear-gradient(#ffd0cc, #e2918a); color: #6a1018; }
+  .ranura-moneda { position: relative; height: 54px; border-radius: 8px; background: #0b1430; display: grid; place-items: center; box-shadow: inset 0 0 0 2px rgba(255,255,255,.2); }
+  .ranura-moneda::before { content: ""; width: 6px; height: 30px; border-radius: 3px; background: #000; box-shadow: 0 0 0 2px #8b90a0; }
+  .ranura-moneda small { position: absolute; bottom: 2px; font: 700 .52rem "Courier Prime", monospace; color: #9fc0ff; letter-spacing: .08em; }
+  .bolsillo { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 99px; background: rgba(255,255,255,.08); font-style: italic; }
+  .bolsillo .moneda-chica { width: 46px; height: 46px; border: 0; cursor: pointer; border-radius: 50%; font-size: 1.3rem; background: radial-gradient(circle at 35% 30%, #fff1b8, #f2c66d 45%, #b8862f);
+    box-shadow: inset 0 0 0 3px rgba(140,95,20,.35), 0 4px 10px rgba(0,0,0,.35); animation: late 1.3s ease-in-out infinite; }
+  @keyframes late { 50% { transform: scale(1.12); } }
+  .aviso-exp { min-height: 1.6em; margin: 0; text-align: center; font-size: 1.1rem; }
+
+  /* ================= 3 · TOCADISCOS ================= */
+  .toca { position: relative; width: 100%; aspect-ratio: 1 / .82; border-radius: 20px; padding: 16px;
+    background: repeating-linear-gradient(92deg, rgba(0,0,0,.06) 0 2px, transparent 2px 7px), linear-gradient(160deg, #8a5634, #5e3520 60%, #4a2915);
+    box-shadow: 0 24px 50px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,220,180,.35), inset 0 -5px 0 rgba(0,0,0,.35); }
+  .plato { position: absolute; left: 16px; top: 16px; width: 72%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #3a3f4d 0 4%, #1a1d26 5% 100%); box-shadow: 0 6px 16px rgba(0,0,0,.6), inset 0 0 0 4px #2a2e3a; }
+  .vinilo { position: absolute; inset: 4%; border-radius: 50%;
+    background: radial-gradient(circle, transparent 0 31%, #111 31.5%), repeating-radial-gradient(circle, #151515 0 2px, #222 2px 3px);
+    box-shadow: inset 0 0 0 2px #000; }
+  .vinilo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 30deg, transparent 0 20%, rgba(255,255,255,.08) 25%, transparent 30% 70%, rgba(255,255,255,.06) 75%, transparent 80%); }
+  .etiqueta-disco { position: absolute; inset: 31%; border-radius: 50%; display: grid; place-items: center; text-align: center; padding: 6px; z-index: 1;
+    background: radial-gradient(circle, #111 0 6%, transparent 7%), radial-gradient(circle at 40% 35%, #8fb6ff, #2a5bd8); font: 400 .95rem/1 "Great Vibes", cursive; color: #fff; }
+  .vinilo.girando { animation: rota 1.8s linear infinite; }
+  @keyframes rota { to { transform: rotate(360deg); } }
+  .vinilo.cae { animation: cae-disco .7s cubic-bezier(.3,1.4,.5,1); }
+  @keyframes cae-disco { from { transform: translateY(-120%) scale(1.2); opacity: 0; } }
+  .brazo { position: absolute; right: 9%; top: 9%; width: 16%; height: 70%; transform-origin: 50% 10%; transform: rotate(-4deg); transition: transform 1.1s cubic-bezier(.4,1.2,.5,1); cursor: pointer; z-index: 2; border: 0; background: none; padding: 0; }
+  .brazo::before { content: ""; position: absolute; left: 50%; top: 2%; width: 34px; height: 34px; margin-left: -17px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #f0e2c4, #8a7650); box-shadow: 0 4px 8px rgba(0,0,0,.5); }
+  .brazo::after { content: ""; position: absolute; left: 50%; top: 10%; width: 6px; height: 86%; margin-left: -3px; border-radius: 3px; background: linear-gradient(90deg, #c9ccd6, #8b90a0); }
+  .brazo span { position: absolute; left: 50%; bottom: 0; width: 18px; height: 26px; margin-left: -11px; border-radius: 4px; background: #2b2b33; z-index: 1; }
+  .brazo.abajo { transform: rotate(24deg); }
+  .brazo.llama { animation: llama 1.6s ease-in-out infinite; }
+  @keyframes llama { 50% { filter: drop-shadow(0 0 10px rgba(242,198,109,.9)); } }
+  .pista-toca { position: absolute; right: 12px; bottom: 12px; font: 400 1.25rem "Caveat", cursive; color: #ffe8bd; }
+  .dedicatoria { width: 100%; min-height: 150px; padding: 18px 18px 14px; border-radius: 16px; background: #fff8ea; color: #1d3a8a; text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+  .dedicatoria .cancion { font: 700 .8rem "Courier Prime", monospace; letter-spacing: .14em; color: #8a6420; margin-bottom: 6px; }
+  .dedicatoria p { margin: 4px 0; font: 700 1.55rem/1.2 "Caveat", cursive; opacity: 0; transform: translateY(8px); transition: opacity .9s, transform .9s; }
+  .dedicatoria p.ver { opacity: 1; transform: none; }
+  .ondas-musica { position: absolute; left: 30%; top: 4%; font-size: 1.3rem; pointer-events: none; }
+  .ondas-musica b { position: absolute; animation: nota-sube 2.4s ease-out infinite; opacity: 0; }
+  .ondas-musica b:nth-child(2) { animation-delay: .8s; left: 26px; } .ondas-musica b:nth-child(3) { animation-delay: 1.6s; left: -18px; }
+  @keyframes nota-sube { 0% { opacity: 0; transform: translateY(20px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-50px) rotate(20deg); } }
+
+  .controles { margin-top: 4px; }
+  .controles button { padding: 8px 18px; border-radius: 99px; border: 1px solid rgba(242,198,109,.6); background: transparent; color: #f2c66d; font: 700 1rem "Cormorant Garamond", serif; cursor: pointer; }
+  .confeti { position: fixed; top: -12px; width: 9px; height: 14px; z-index: 50; pointer-events: none; border-radius: 2px; animation: cae linear forwards; }
+  @keyframes cae { to { transform: translate(var(--dx), 105vh) rotate(var(--r)); } }
+</style>
+</head>
+<body>
+  <canvas id="nieve"></canvas>
+  <h1>Día 7</h1>
+  <p class="nota">Boceto · textos de ejemplo, para ver cómo queda</p>
+
+  <main>
+    <div class="pasos" aria-hidden="true"><span id="p1" class="activo">🧸</span><i></i><span id="p2">🥤</span><i></i><span id="p3">💿</span></div>
+
+    <!-- 1 · Máquina de peluches -->
+    <section class="etapa" id="etapa1">
+      <p class="titulo-etapa">Bienvenida a la feria de nosotros 🎡<small>Toca el botón rojo cuando la garra esté encima de una cápsula</small></p>
+      <div class="garra-maq">
+        <div class="luces"></div>
+        <div class="garra-cartel">Atrapa un “te amo”</div>
+        <div class="vidrio" id="vidrio">
+          <div class="riel"></div>
+          <div class="salida-maq"></div>
+          <div class="garra abierta" id="garra">
+            <div class="cable" id="cable"></div>
+            <div class="cabeza" id="cabeza"><div class="dedo i"></div><div class="dedo d"></div><div class="agarre" id="agarre"></div></div>
+          </div>
+        </div>
+        <div class="controles-garra"><button class="boton-soltar" id="soltar">¡SOLTAR!</button></div>
+      </div>
+    </section>
+
+    <!-- 2 · Máquina expendedora -->
+    <section class="etapa" id="etapa2" hidden>
+      <p class="titulo-etapa">La máquina del cariño 🥤<small>Los snacks son gratis. El especial necesita tu moneda dorada</small></p>
+      <div class="expende">
+        <div class="luces"></div>
+        <div class="exp-cartel">Snacks de cariño</div>
+        <div class="exp-vidrio" id="exp-vidrio">
+          <div class="bandeja" id="bandeja"><div class="bandeja-tapa"></div></div>
+        </div>
+        <div class="exp-panel">
+          <div class="exp-display" id="display">ELIGE UN CÓDIGO</div>
+          <div class="teclado" id="teclado"></div>
+          <div class="ranura-moneda" id="ranura"><small>MONEDAS</small></div>
+        </div>
+      </div>
+      <p class="aviso-exp" id="aviso-exp" aria-live="polite"></p>
+      <div class="bolsillo" id="bolsillo"><button class="moneda-chica" id="moneda-chica" aria-label="Meter la moneda dorada">💙</button> Tu moneda dorada · tócala para meterla</div>
+    </section>
+
+    <!-- 3 · Tocadiscos -->
+    <section class="etapa" id="etapa3" hidden>
+      <p class="titulo-etapa" id="titulo3">Un disco solo para ti 💿<small>Toca el brazo del tocadiscos para bajar la aguja</small></p>
+      <div class="toca">
+        <div class="plato"><div class="vinilo" id="vinilo"><div class="etiqueta-disco" id="etiqueta-disco"></div></div></div>
+        <div class="ondas-musica" id="ondas" hidden><b>♪</b><b>♫</b><b>♪</b></div>
+        <button class="brazo llama" id="brazo" aria-label="Bajar la aguja"><span></span></button>
+        <div class="pista-toca" id="pista-toca">toca el brazo ↑</div>
+      </div>
+      <div class="dedicatoria" id="dedicatoria" hidden></div>
+      <a class="boton oro" id="escuchar" target="_blank" rel="noopener" hidden>🎧 Escuchar nuestra canción</a>
+    </section>
+
+    <div class="controles"><button id="repetir">↺ Ver desde el inicio</button></div>
+  </main>
+
+  <div class="revela" id="revela" hidden>
+    <div class="revela-carta">
+      <div id="revela-arte"></div>
+      <div class="revela-tag" id="revela-tag"></div>
+      <div class="revela-txt" id="revela-txt"></div>
+      <button class="boton" id="revela-ok">Seguir jugando</button>
+    </div>
+  </div>
+
+<script>
+  /* ================== DATOS DE EJEMPLO (aquí van los reales) ================== */
+  const COSAS = [   // lo que traen las cápsulas
+    { em: "😊", c: "#5b95ff", txt: "Tu risa, que me arregla cualquier día" },
+    { em: "👀", c: "#ff8fa3", txt: "Cómo me miras cuando crees que no me doy cuenta" },
+    { em: "🏡", c: "#5ee0a0", txt: "Que contigo cualquier lugar se siente como casa" },
+  ];
+  const SNACKS = {
+    A1: { em: "🍫", txt: "Abrazo sabor chocolate" },
+    A2: { em: "💋", txt: "Beso tamaño familiar" },
+    A3: { em: "🍪", txt: "Galleta de “te extraño”" },
+    B1: { em: "🧃", txt: "Jugo de cosquillas" },
+    B2: { em: "🍬", txt: "Chicle de “eres la más linda”" },
+    B3: { em: "☕", txt: "Café de buenos días conmigo" },
+    C1: { em: "🐻", txt: "Gomitas de paciencia (para aguantarme)" },
+    C2: { em: "🍿", txt: "Palomitas para Avengers 😏" },
+  };
+  const CODIGO_ESPECIAL = "C3";
+  const DISCO = { etiqueta: "Para mi niña hermosa", cancion: "♫ NUESTRA CANCIÓN ♫", enlace: "https://open.spotify.com/" };
+  const DEDICATORIA = [
+    "Cada vez que suena esta canción,",
+    "vuelvo al momento en que te conocí.",
+    "Gracias por hacer mis días más bonitos.",
+    "Te amo, mi niña 💙",
+  ];
+  /* ============================================================================ */
+
+  const $ = (id) => document.getElementById(id);
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  let corrida = 0;
+
+  /* ---------- Sonidos ---------- */
+  let audio = null;
+  function iniciarAudio() { try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch {} }
+  function nota(fr, t0, dur, vol = .1, tipo = "triangle") {
+    if (!audio) return;
+    const t = audio.currentTime + t0, o = audio.createOscillator(), g = audio.createGain();
+    o.type = tipo; o.frequency.value = fr;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dur + .05);
+  }
+  function motor(dur) { if (!audio) return; const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain(); o.type = "sawtooth"; o.frequency.value = 70;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.03, t + .08); g.gain.setValueAtTime(.03, t + dur - .1); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dur); }
+  const clic = () => nota(1800, 0, .06, .08, "square");
+  const golpe = () => { nota(120, 0, .2, .2, "sine"); nota(80, .05, .25, .15, "sine"); };
+  const premio = () => [784, 988, 1175, 1568].forEach((f, i) => nota(f, i * .09, .5, .09));
+  const moneda = () => { nota(2400, 0, .15, .08); nota(3000, .08, .25, .07); nota(2200, .3, .2, .05); };
+  const vibrar = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch {} };
+  // Cajita musical (melodía original, suave) mientras gira el disco
+  let cajita = null;
+  function sonarCajita() {
+    if (!audio || cajita) return;
+    const mel = [659, 784, 988, 784, 880, 1047, 880, 784, 659, 784, 659, 587, 523, 587, 659, 784];
+    let i = 0;
+    const paso = () => { nota(mel[i % mel.length], 0, .9, .045, "sine"); nota(mel[i % mel.length] * 2, 0, .4, .012, "sine"); i++; };
+    paso(); cajita = setInterval(paso, 420);
+  }
+  function pararCajita() { clearInterval(cajita); cajita = null; }
+
+  function confeti() {
+    const colores = ["#5b95ff", "#9fc0ff", "#f2c66d", "#ffffff", "#ff8fa3"];
+    for (let i = 0; i < 80; i++) {
+      const p = document.createElement("i"); p.className = "confeti";
+      p.style.left = Math.random() * 100 + "vw"; p.style.background = colores[i % colores.length];
+      p.style.setProperty("--dx", (Math.random() * 160 - 80) + "px"); p.style.setProperty("--r", (Math.random() * 900 - 450) + "deg");
+      p.style.animationDuration = (1.8 + Math.random() * 1.6) + "s"; p.style.animationDelay = Math.random() * .3 + "s";
+      document.body.appendChild(p); setTimeout(() => p.remove(), 4000);
+    }
+  }
+
+  function revelar(arteHTML, tag, txt, boton) {
+    return new Promise((res) => {
+      $("revela-arte").innerHTML = arteHTML; $("revela-tag").textContent = tag; $("revela-txt").textContent = txt;
+      $("revela-ok").textContent = boton; $("revela").hidden = false; $("revela-ok").focus();
+      $("revela-ok").onclick = () => { $("revela").hidden = true; res(); };
+    });
+  }
+  function irA(n) {
+    [1, 2, 3].forEach((k) => {
+      $("etapa" + k).hidden = k !== n;
+      $("p" + k).className = k < n ? "hecho" : k === n ? "activo" : "";
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ================= 1 · GARRA ================= */
+  const garra = { x: 50, dir: 1, ocupada: false, raf: 0, capsulas: [], abiertas: 0 };
+  const X_MIN = 24, X_MAX = 90;
+  function crearCapsulas() {
+    $("vidrio").querySelectorAll(".capsula").forEach((c) => c.remove());
+    const xs = [32, 52, 72, 88];
+    garra.capsulas = COSAS.map((c, i) => ({ ...c, x: xs[i] }));
+    garra.capsulas.forEach((c) => {
+      const el = document.createElement("div"); el.className = "capsula"; el.style.setProperty("--c", c.c);
+      el.style.left = c.x + "%"; el.textContent = c.em; c.el = el; $("vidrio").appendChild(el);
+    });
+  }
+  function moverGarra() {
+    if (!garra.ocupada) {
+      garra.x += garra.dir * 0.42;
+      if (garra.x > X_MAX) { garra.x = X_MAX; garra.dir = -1; }
+      if (garra.x < X_MIN) { garra.x = X_MIN; garra.dir = 1; }
+      $("garra").style.left = garra.x + "%";
+    }
+    garra.raf = requestAnimationFrame(moverGarra);
+  }
+  async function soltar() {
+    if (garra.ocupada) return;
+    iniciarAudio();
+    const id = corrida;
+    garra.ocupada = true; $("soltar").disabled = true;
+    const g = $("garra");
+    // ¿Hay una cápsula debajo? (con margen generoso para que sea fácil)
+    let blanco = null, mejor = 99;
+    for (const c of garra.capsulas) { const d = Math.abs(c.x - garra.x); if (d < mejor) { mejor = d; blanco = c; } }
+    if (mejor > 10) blanco = null;
+    if (blanco) { garra.x = blanco.x; g.style.transition = "left .25s"; g.style.left = garra.x + "%"; await espera(260); g.style.transition = ""; }
+    // Bajar
+    motor(.9); $("cable").style.height = "238px"; $("cabeza").style.top = "238px";
+    await espera(950); if (id !== corrida) return;
+    g.classList.replace("abierta", "cerrada"); clic(); vibrar(15);
+    await espera(350);
+    if (blanco) { $("agarre").appendChild(blanco.el); garra.capsulas = garra.capsulas.filter((c) => c !== blanco); }
+    // Subir
+    motor(.9); $("cable").style.height = "24px"; $("cabeza").style.top = "24px";
+    await espera(950); if (id !== corrida) return;
+    if (!blanco) {
+      g.classList.replace("cerrada", "abierta");
+      $("soltar").disabled = false; garra.ocupada = false;
+      return;
+    }
+    // Llevarla a la salida
+    motor(.8); g.style.transition = "left .8s ease-in-out"; g.style.left = "9%";
+    await espera(850); if (id !== corrida) return;
+    g.classList.replace("cerrada", "abierta");
+    const cap = blanco.el; cap.remove();
+    const caida = document.createElement("div"); caida.className = "capsula" + (blanco.oro ? " oro" : ""); caida.style.setProperty("--c", blanco.c);
+    caida.style.left = "9%"; caida.style.bottom = "auto"; caida.style.top = "80px"; caida.textContent = blanco.em;
+    $("vidrio").appendChild(caida);
+    caida.animate([{ top: "80px" }, { top: "282px" }], { duration: 420, easing: "cubic-bezier(.5,0,1,1)", fill: "forwards" });
+    await espera(430); golpe(); vibrar(25);
+    await espera(350); caida.remove();
+    g.style.transition = ""; garra.x = 9;
+
+    if (blanco.oro) {
+      premio(); confeti(); vibrar([40, 30, 60]);
+      await revelar('<div class="moneda">💙</div>', "★ ¡GANASTE LA MONEDA DORADA! ★", "Úsala en la máquina del cariño… en la " + CODIGO_ESPECIAL + " 😉", "Ir a la máquina 🥤");
+      if (id !== corrida) return;
+      irA(2); prepararExpendedora();
+      return;
+    }
+    premio();
+    garra.abiertas++;
+    await revelar('<div class="revela-emoji">' + blanco.em + "</div>", "UNA COSA QUE AMO DE TI · " + garra.abiertas + "/" + COSAS.length, blanco.txt, garra.abiertas < COSAS.length ? "Seguir jugando" : "¿Y eso que brilla? ✨");
+    if (id !== corrida) return;
+    // Cuando ya abrió todas, aparece la cápsula dorada
+    if (garra.abiertas === COSAS.length) {
+      const oro = { em: "🪙", c: "#f2c66d", oro: true, x: 62 };
+      const el = document.createElement("div"); el.className = "capsula oro"; el.style.left = oro.x + "%"; el.textContent = oro.em; oro.el = el;
+      $("vidrio").appendChild(el); garra.capsulas.push(oro);
+      el.animate([{ transform: "translateY(-260px)" }, { transform: "none" }], { duration: 700, easing: "cubic-bezier(.3,1.4,.5,1)" });
+      nota(1568, .3, .6, .08);
+    }
+    $("soltar").disabled = false; garra.ocupada = false;
+  }
+  $("soltar").onclick = soltar;
+
+  /* ================= 2 · EXPENDEDORA ================= */
+  const exp = { codigo: "", credito: false, ocupada: false };
+  function prepararExpendedora() {
+    const v = $("exp-vidrio"); v.querySelectorAll(".producto").forEach((p) => p.remove());
+    const band = $("bandeja");
+    for (const fila of ["A", "B", "C"]) for (const n of [1, 2, 3]) {
+      const cod = fila + n, s = SNACKS[cod], esp = cod === CODIGO_ESPECIAL;
+      const p = document.createElement("div"); p.className = "producto" + (esp ? " especial" : ""); p.id = "prod-" + cod;
+      p.innerHTML = '<div class="em">' + (esp ? "💿" : s.em) + '</div><div class="cod">' + cod + "</div>";
+      v.insertBefore(p, band);
+    }
+    const t = $("teclado"); t.innerHTML = "";
+    ["A", "B", "C", "1", "2", "3"].forEach((k) => { const b = document.createElement("button"); b.textContent = k; b.onclick = () => tecla(k); t.appendChild(b); });
+    const b = document.createElement("button"); b.className = "borrar"; b.textContent = "BORRAR"; b.onclick = () => { exp.codigo = ""; pantalla(); clic(); }; t.appendChild(b);
+    exp.codigo = ""; exp.credito = false; exp.ocupada = false;
+    $("bolsillo").hidden = false; $("aviso-exp").textContent = ""; band.querySelectorAll(".em-caido").forEach((e) => e.remove());
+    pantalla();
+  }
+  function pantalla(txt) { $("display").textContent = txt || (exp.codigo ? "CÓDIGO: " + exp.codigo : exp.credito ? "CRÉDITO: 1 💛" : "ELIGE UN CÓDIGO"); }
+  async function tecla(k) {
+    if (exp.ocupada) return;
+    iniciarAudio(); clic();
+    const letra = /[A-C]/.test(k);
+    if (letra) exp.codigo = k; else if (exp.codigo.length === 1) exp.codigo += k; else return;
+    pantalla();
+    if (exp.codigo.length === 2) { const c = exp.codigo; exp.codigo = ""; await vender(c); }
+  }
+  async function vender(cod) {
+    const id = corrida;
+    if (cod === CODIGO_ESPECIAL && !exp.credito) {
+      pantalla("NECESITA MONEDA 🪙"); nota(200, 0, .25, .12, "square");
+      $("aviso-exp").textContent = "Este es especial… mete tu moneda dorada primero 😉";
+      await espera(1400); pantalla(); return;
+    }
+    exp.ocupada = true;
+    const prod = $("prod-" + cod);
+    pantalla("SIRVIENDO " + cod + "…"); motor(1.1);
+    // El producto gira en su resorte y cae a la bandeja
+    const em = prod.querySelector(".em");
+    em.animate([{ transform: "none" }, { transform: "translateX(6px) rotate(10deg)" }, { transform: "none" }], { duration: 900 });
+    await espera(950); if (id !== corrida) return;
+    const r1 = em.getBoundingClientRect(), r2 = $("bandeja").getBoundingClientRect();
+    const cae = em.cloneNode(true); cae.style.cssText = "position:fixed;z-index:30;left:" + r1.left + "px;top:" + r1.top + "px;width:" + r1.width + "px;filter:none";
+    document.body.appendChild(cae);
+    const esp = cod === CODIGO_ESPECIAL;
+    if (esp) prod.classList.add("vacio");
+    cae.animate([{ transform: "none" }, { transform: "translate(" + (r2.left + r2.width / 2 - r1.left - r1.width / 2) + "px," + (r2.top + 8 - r1.top) + "px) rotate(" + (esp ? 0 : 200) + "deg)" }],
+      { duration: 520, easing: "cubic-bezier(.5,0,1,1)", fill: "forwards" });
+    await espera(530); golpe(); vibrar(30); cae.remove();
+    const enBandeja = document.createElement("span"); enBandeja.className = "em-caido"; enBandeja.textContent = esp ? "💿" : SNACKS[cod].em;
+    $("bandeja").querySelectorAll(".em-caido").forEach((e) => e.remove());
+    $("bandeja").prepend(enBandeja);
+    if (esp) {
+      exp.credito = false; pantalla("¡DISFRÚTALO! 💙"); premio(); confeti();
+      $("aviso-exp").textContent = "¡Cayó un disco! 💿";
+      await espera(1600); if (id !== corrida) return;
+      irA(3); prepararTocadiscos(); return;
+    }
+    pantalla("¡LISTO! 💙"); nota(1319, 0, .4, .09);
+    $("aviso-exp").textContent = SNACKS[cod].em + " " + SNACKS[cod].txt + " — ¡servido!";
+    await espera(900); exp.ocupada = false; pantalla();
+  }
+  $("moneda-chica").onclick = async () => {
+    if (exp.credito) return;
+    iniciarAudio();
+    const m = $("moneda-chica"), r1 = m.getBoundingClientRect(), r2 = $("ranura").getBoundingClientRect();
+    const vuela = m.cloneNode(true); vuela.style.cssText = "position:fixed;z-index:30;left:" + r1.left + "px;top:" + r1.top + "px;animation:none";
+    document.body.appendChild(vuela); $("bolsillo").hidden = true;
+    await vuela.animate([{ transform: "none" }, { transform: "translate(" + (r2.left + r2.width / 2 - r1.left - 23) + "px," + (r2.top + r2.height / 2 - r1.top - 23) + "px) scale(.5) rotateY(80deg)" }],
+      { duration: 700, easing: "ease-in", fill: "forwards" }).finished;
+    vuela.remove(); moneda(); vibrar(20);
+    exp.credito = true; pantalla();
+    $("aviso-exp").textContent = "Crédito listo… ya sabes qué código marcar 😉";
+  };
+
+  /* ================= 3 · TOCADISCOS ================= */
+  function prepararTocadiscos() {
+    const v = $("vinilo"); v.classList.remove("girando"); v.classList.remove("cae"); void v.offsetWidth; v.classList.add("cae");
+    $("etiqueta-disco").textContent = DISCO.etiqueta;
+    $("brazo").classList.remove("abajo"); $("brazo").classList.add("llama"); $("brazo").disabled = false;
+    $("pista-toca").hidden = false; $("ondas").hidden = true;
+    const d = $("dedicatoria"); d.hidden = true; d.innerHTML = '<div class="cancion">' + DISCO.cancion + "</div>";
+    DEDICATORIA.forEach((l) => { const p = document.createElement("p"); p.textContent = l; d.appendChild(p); });
+    $("escuchar").hidden = true; $("escuchar").href = DISCO.enlace;
+    golpe();
+  }
+  $("brazo").onclick = async () => {
+    const id = corrida, b = $("brazo");
+    if (b.disabled) return;
+    iniciarAudio(); b.disabled = true; b.classList.remove("llama"); b.classList.add("abajo"); $("pista-toca").hidden = true;
+    clic(); await espera(1100); if (id !== corrida) return;
+    nota(90, 0, .3, .08, "sine"); // la aguja toca el disco
+    $("vinilo").classList.add("girando"); $("ondas").hidden = false; sonarCajita();
+    $("titulo3").innerHTML = "Está sonando para ti 🎶<small>Escucha lo que te quiero decir</small>";
+    const d = $("dedicatoria"); d.hidden = false; d.scrollIntoView({ behavior: "smooth", block: "center" });
+    for (const p of d.querySelectorAll("p")) { await espera(1700); if (id !== corrida) return; p.classList.add("ver"); }
+    await espera(1200); if (id !== corrida) return;
+    $("escuchar").hidden = false; confeti(); nota(1568, 0, .8, .06);
+  };
+
+  /* ---------- Reiniciar ---------- */
+  function empezar() {
+    corrida++; pararCajita(); $("revela").hidden = true;
+    garra.ocupada = false; garra.abiertas = 0; garra.x = 50;
+    const g = $("garra"); g.className = "garra abierta"; g.style.transition = ""; $("cable").style.height = "24px"; $("cabeza").style.top = "24px";
+    $("agarre").innerHTML = ""; $("soltar").disabled = false;
+    crearCapsulas(); irA(1);
+    $("titulo3").innerHTML = "Un disco solo para ti 💿<small>Toca el brazo del tocadiscos para bajar la aguja</small>";
+  }
+  $("repetir").onclick = empezar;
+  empezar(); moverGarra();
+
+  /* Nieve suave de fondo */
+  (function nieve() {
+    const c = $("nieve"), x = c.getContext("2d"); let copos = [];
+    function tam() { c.width = innerWidth; c.height = innerHeight; copos = Array.from({ length: 70 }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height, r: Math.random() * 2 + .6, v: Math.random() * .5 + .2 })); }
+    tam(); addEventListener("resize", tam);
+    (function cuadro() {
+      x.clearRect(0, 0, c.width, c.height); x.fillStyle = "rgba(255,255,255,.7)";
+      for (const p of copos) { p.y += p.v; p.x += Math.sin(p.y / 40) * .3; if (p.y > c.height) p.y = -4; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); }
+      requestAnimationFrame(cuadro);
+    })();
+  })();
+</script>
+</body>
+</html>
