@@ -27,9 +27,9 @@ const PUERTO = Number(process.env.PORT) || 3000;
 const TIPOS = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
-  ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml", ".ico": "image/x-icon",
+  ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json",
 };
-const API = { "/api/dias": "./api/dias.js", "/api/foto": "./api/foto.js", "/api/abrir": "./api/abrir.js", "/api/entrada": "./api/entrada.js", "/api/deseos": "./api/deseos.js", "/api/cumplir": "./api/cumplir.js" };
+const API = { "/api/dias": "./api/dias.js", "/api/foto": "./api/foto.js", "/api/abrir": "./api/abrir.js", "/api/entrada": "./api/entrada.js", "/api/deseos": "./api/deseos.js", "/api/cumplir": "./api/cumplir.js", "/api/avisos": "./api/avisos.js", "/api/avisar": "./api/avisar.js" };
 
 http.createServer(async (req, res) => {
   try {

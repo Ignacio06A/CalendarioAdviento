@@ -32,13 +32,34 @@
   .clave { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px; }
   .clave input { padding:10px 14px; border-radius:99px; border:1px solid #c9b98f; font:500 1.05rem "Cormorant Garamond", serif; }
   .clave button, .volver { padding:10px 20px; border-radius:99px; border:0; background:linear-gradient(180deg, #f2c66d, #b8862f); color:#2a1a05; font:700 1rem "Cormorant Garamond", serif; cursor:pointer; text-decoration:none; }
+  .avisos { max-width:680px; margin:0 auto 18px; padding:20px 24px; border-radius:20px; background:#eef3ff; box-shadow:0 24px 50px rgba(0,0,0,.45); }
+  .avisos h2 { margin:0 0 4px; font:700 1.5rem "Cormorant Garamond", serif; color:#1d3a8a; }
+  .avisos .meta { margin:0 0 12px; color:#5a6488; font-size:1rem; }
+  .avisos input, .avisos textarea { width:100%; margin-bottom:8px; padding:10px 14px; border-radius:14px; border:1px solid #b9c6ea; background:#fff;
+    font:500 1.1rem "Cormorant Garamond", serif; color:#2b2440; }
+  .avisos textarea { min-height:74px; resize:vertical; }
+  .avisos .fila { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .avisos .rapidos { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .avisos .rapidos button { padding:5px 12px; border-radius:99px; border:1px solid #b9c6ea; background:#fff; color:#2a5bd8; font:600 .95rem "Cormorant Garamond", serif; cursor:pointer; }
+  .avisos .enviar { padding:10px 22px; border-radius:99px; border:0; background:linear-gradient(180deg, #5b95ff, #2a5bd8); color:#fff; font:700 1.05rem "Cormorant Garamond", serif; cursor:pointer; }
+  .avisos .enviar:disabled { opacity:.5; cursor:wait; }
+  .avisos .estado { font-size:1.05rem; color:#2d6a2d; }
+  .avisos .estado.mal { color:#9b1c2e; }
   .pie { text-align:center; margin-top:18px; }
   .pie a { color:#f2c66d; }
 </style>
 </head>
 <body>
   <h1>Taller de Santa</h1>
-  <p class="sub">Los deseos que ella ha echado al buzón. Solo tú puedes marcarlos.</p>
+  <p class="sub">Mándale avisos y mira los deseos que ha echado al buzón. Solo tú entras aquí.</p>
+  <section class="avisos" id="avisos" hidden>
+    <h2>🔔 Mandarle un aviso</h2>
+    <p class="meta" id="avisos-meta">Cargando…</p>
+    <div class="rapidos" id="rapidos"></div>
+    <input id="aviso-titulo" maxlength="80" placeholder="Título (opcional): Tu calendario de adviento 🎄">
+    <textarea id="aviso-texto" maxlength="200" placeholder="Mensaje: Hay algo nuevo esperándote 👀"></textarea>
+    <div class="fila"><button class="enviar" id="aviso-enviar">Enviar aviso 💌</button><span class="estado" id="aviso-estado" aria-live="polite"></span></div>
+  </section>
   <div class="hoja" id="hoja"><p class="vacio">Cargando…</p></div>
   <p class="pie"><a href="/">Volver al calendario</a></p>
 
@@ -66,6 +87,7 @@
     ]).catch(() => [null, null]);
     if (!dias) { hoja.innerHTML = '<p class="error">No pude conectarme con el servidor.</p>'; return; }
     if (!dias.prueba) return pedirClave("Esa clave no es correcta");
+    cargarAvisos();
     const abiertos = await fetch("/api/dias", { cache: "no-store" }).then((r) => r.json()).then((d) => d.abiertas || []).catch(() => []);
     const deseos = (lista.deseos || []).slice().sort((a, b) => b.fecha - a.fecha);
     const cumplidos = deseos.filter((d) => d.hecho).length;
@@ -87,6 +109,38 @@
       cargar();
     });
   }
+  /* ---------- Avisos (notificaciones) ---------- */
+  const RAPIDOS = ["Ya puedes abrir el regalo de hoy 🎁", "Hay algo nuevo en tu calendario 👀", "Te arreglé algo en el calendario, échale un ojo 💙", "Santa te dejó una sorpresa 🎅"];
+  async function cargarAvisos() {
+    const caja = document.getElementById("avisos"), meta = document.getElementById("avisos-meta");
+    caja.hidden = false;
+    const r = await fetch("/api/avisar?clave=" + encodeURIComponent(clave), { cache: "no-store" }).then((x) => x.json()).catch(() => null);
+    if (!r || !r.ok) { meta.textContent = "No pude revisar los avisos."; return; }
+    if (!r.listo) { meta.textContent = "Faltan las llaves VAPID_PUBLICA y VAPID_PRIVADA en el servidor."; return; }
+    meta.textContent = r.dispositivos
+      ? "Le llegará a " + r.dispositivos + (r.dispositivos === 1 ? " celular que tiene" : " dispositivos que tienen") + " los avisos activados."
+      : "Todavía ningún celular ha activado los avisos (ella tiene que tocar 🔔 Activar avisos en el calendario).";
+  }
+  document.getElementById("rapidos").innerHTML = RAPIDOS.map((t) => '<button type="button">' + esc(t) + "</button>").join("");
+  document.getElementById("rapidos").onclick = (e) => { if (e.target.tagName === "BUTTON") document.getElementById("aviso-texto").value = e.target.textContent; };
+  document.getElementById("aviso-enviar").onclick = async () => {
+    const b = document.getElementById("aviso-enviar"), est = document.getElementById("aviso-estado");
+    const texto = document.getElementById("aviso-texto").value.trim();
+    if (!texto) { est.className = "estado mal"; est.textContent = "Escribe un mensaje primero"; return; }
+    b.disabled = true; est.className = "estado"; est.textContent = "Enviando…";
+    const r = await fetch("/api/avisar?clave=" + encodeURIComponent(clave), {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ titulo: document.getElementById("aviso-titulo").value, texto }),
+    }).then((x) => x.json()).catch(() => null);
+    b.disabled = false;
+    if (!r || !r.ok) { est.className = "estado mal"; est.textContent = (r && r.error) || "No se pudo enviar"; return; }
+    if (!r.dispositivos) { est.className = "estado mal"; est.textContent = "Nadie tiene los avisos activados todavía"; return; }
+    est.className = r.enviados ? "estado" : "estado mal";
+    est.textContent = r.enviados ? "¡Enviado! ✓ (" + r.enviados + (r.fallidos ? ", " + r.fallidos + " fallaron" : "") + ")" : "No se pudo entregar (" + r.fallidos + " fallaron)";
+    if (r.enviados) document.getElementById("aviso-texto").value = "";
+    cargarAvisos();
+  };
+
   cargar();
 </script>
 </body>

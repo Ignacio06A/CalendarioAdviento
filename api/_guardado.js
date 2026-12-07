@@ -71,3 +71,25 @@ export async function cumplirDeseo(id, hecho) {
   await guardarDeseos(lista);
   return true;
 }
+
+// Celulares que activaron las notificaciones (una por dispositivo, guardadas por su "endpoint")
+const LLAVE_AVISOS = "adviento:" + ANIO + ":suscripciones";
+const suscripcionesEnMemoria = new Map();
+
+export async function guardarSuscripcion(sub) {
+  if (conBaseDeDatos) await redis("HSET", LLAVE_AVISOS, sub.endpoint, JSON.stringify(sub));
+  else suscripcionesEnMemoria.set(sub.endpoint, sub);
+}
+
+export async function leerSuscripciones() {
+  if (!conBaseDeDatos) return [...suscripcionesEnMemoria.values()];
+  const plano = (await redis("HGETALL", LLAVE_AVISOS)) || [];
+  const lista = [];
+  for (let i = 1; i < plano.length; i += 2) { try { lista.push(JSON.parse(plano[i])); } catch {} }
+  return lista;
+}
+
+export async function borrarSuscripcion(endpoint) {
+  if (conBaseDeDatos) await redis("HDEL", LLAVE_AVISOS, endpoint);
+  else suscripcionesEnMemoria.delete(endpoint);
+}

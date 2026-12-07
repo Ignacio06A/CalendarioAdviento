@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calendario de Adviento</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0b1433">
+<link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Adviento 💙">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
@@ -1002,6 +1009,19 @@
   }
   @keyframes subir { from { opacity:0; transform:translate(-50%, 12px); } }
 
+  /* ---------- Avisos (notificaciones) ---------- */
+  .campana { display:block; margin:6px auto 0; padding:9px 18px; border-radius:99px; border:1px solid rgba(242,198,109,.6); cursor:pointer;
+    background:rgba(10,16,40,.45); color:var(--oro); font:700 1rem "Cormorant Garamond", serif; animation:campana-late 2.4s ease-in-out infinite; }
+  .campana[hidden], .campana-ayuda[hidden] { display:none; }
+  .campana:focus-visible { outline:3px solid var(--oro2); outline-offset:3px; }
+  @keyframes campana-late { 0%, 80%, 100% { transform:none; } 85% { transform:rotate(-4deg); } 90% { transform:rotate(4deg); } 95% { transform:rotate(-2deg); } }
+  .campana-ayuda { max-width:340px; margin:10px auto 0; padding:14px 16px; border-radius:16px; text-align:left; background:rgba(10,16,40,.75);
+    border:1px solid rgba(242,198,109,.4); color:#fff6e6; font-size:1.05rem; line-height:1.35; }
+  .campana-ayuda b { color:var(--oro); }
+  .campana-ayuda ol { margin:8px 0 6px; padding-left:22px; }
+  .campana-ayuda button { display:block; margin:6px auto 0; padding:6px 14px; border-radius:99px; border:0; background:rgba(255,255,255,.12); color:#fff; font:700 .95rem "Cormorant Garamond", serif; cursor:pointer; }
+  @media (prefers-reduced-motion: reduce) { .campana { animation:none; } }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; }
   }
@@ -1030,6 +1050,16 @@
   <p class="antetitulo">✦ Diciembre <span id="anio"></span> ✦</p>
   <h1 id="titulo" class="titulo"><span class="sr" id="titulo-texto"></span></h1>
   <p class="subtitulo" id="subtitulo"></p>
+  <button class="campana" id="campana" hidden>🔔 Activar avisos</button>
+  <div class="campana-ayuda" id="campana-ayuda" role="note" hidden>
+    <b>Para que te lleguen mis avisos 💙</b>
+    <ol>
+      <li>Toca el botón <b>Compartir</b> <span aria-hidden="true">⬆️</span> de Safari.</li>
+      <li>Elige <b>“Agregar a inicio”</b>.</li>
+      <li>Abre el calendario desde ese ícono 🎁 y toca <b>🔔 Activar avisos</b>.</li>
+    </ol>
+    <button id="campana-ayuda-ok">Entendido</button>
+  </div>
 
   <div class="cuenta" id="cuenta" hidden>
     <div class="unidad"><b id="c-dias">0</b><span>días</span></div>
@@ -3802,6 +3832,52 @@
       if (vivas) requestAnimationFrame(paso); else cx.clearRect(0, 0, W, H);
     })();
   }
+
+  /* ---------- Avisos: notificaciones que tú mandas desde el Taller de Santa ---------- */
+  (function avisos() {
+    const boton = $("campana"), ayuda = $("campana-ayuda");
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const instalada = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+    const soporta = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+    let ayudaVista = false;
+    try { ayudaVista = localStorage.getItem("adviento-ayuda-avisos") === "1"; } catch {}
+
+    const aBytes = (b64) => { const s = atob((b64 + "=".repeat((4 - b64.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(s, (c) => c.charCodeAt(0)); };
+    async function registrar() { return navigator.serviceWorker.register("/sw.js"); }
+    async function suscribir(pedir) {
+      const { publica } = await fetch("/api/avisos", { cache: "no-store" }).then((r) => r.json());
+      if (!publica) throw new Error("sin llave");
+      const reg = await registrar(); await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub && pedir) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: aBytes(publica) });
+      if (!sub) return false;
+      const r = await fetch("/api/avisos", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ suscripcion: sub.toJSON() }) });
+      return r.ok;
+    }
+
+    if (soporta) {
+      if (Notification.permission === "granted") { suscribir(true).catch(() => {}); return; }   // ya activados: mantenerlos al día
+      if (Notification.permission === "denied") return;
+      boton.hidden = false;
+      boton.onclick = async () => {
+        boton.disabled = true;
+        try {
+          const permiso = await Notification.requestPermission();
+          if (permiso !== "granted") { boton.hidden = true; avisar("Está bien, no te mandaré avisos 🙈"); return; }
+          if (await suscribir(true)) { boton.hidden = true; avisar("¡Listo! Te avisaré cuando haya algo nuevo 💙"); sonido("campanas"); }
+          else throw new Error("no se guardó");
+        } catch { boton.disabled = false; avisar("No se pudo activar, inténtalo otra vez"); }
+      };
+    } else if (ios && !instalada && !ayudaVista) {
+      // En iPhone solo funcionan si el calendario está en la pantalla de inicio
+      boton.hidden = false;
+      boton.onclick = () => { ayuda.hidden = !ayuda.hidden; };
+      $("campana-ayuda-ok").onclick = () => {
+        ayuda.hidden = true; boton.hidden = true;
+        try { localStorage.setItem("adviento-ayuda-avisos", "1"); } catch {}
+      };
+    }
+  })();
 </script>
 </body>
 </html>
