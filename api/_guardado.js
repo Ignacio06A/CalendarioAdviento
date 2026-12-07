@@ -134,3 +134,28 @@ export async function leerPresencia(ahora = Date.now()) {
   for (const [m, t] of presenciaEnMemoria) if (t < desde) presenciaEnMemoria.delete(m);
   return [...presenciaEnMemoria.keys()];
 }
+
+// Datos de cada dispositivo (tipo, ciudad, qué está viendo) y los nombres que tú les pones
+const LLAVE_INFO = "adviento:" + ANIO + ":presencia-info";
+const LLAVE_NOMBRES = "adviento:" + ANIO + ":nombres";
+const infoEnMemoria = new Map(), nombresEnMemoria = new Map();
+
+export async function leerInfoDispositivo(disp) {
+  if (!conBaseDeDatos) return infoEnMemoria.get(disp) || null;
+  try { return JSON.parse(await redis("HGET", LLAVE_INFO, disp)); } catch { return null; }
+}
+export async function guardarInfoDispositivo(disp, info) {
+  if (conBaseDeDatos) await redis("HSET", LLAVE_INFO, disp, JSON.stringify(info));
+  else infoEnMemoria.set(disp, info);
+}
+export async function leerNombres() {
+  if (!conBaseDeDatos) return Object.fromEntries(nombresEnMemoria);
+  const plano = (await redis("HGETALL", LLAVE_NOMBRES)) || [];
+  const res = {};
+  for (let i = 0; i < plano.length; i += 2) res[plano[i]] = plano[i + 1];
+  return res;
+}
+export async function ponerNombre(disp, nombre) {
+  if (conBaseDeDatos) { if (nombre) await redis("HSET", LLAVE_NOMBRES, disp, nombre); else await redis("HDEL", LLAVE_NOMBRES, disp); }
+  else if (nombre) nombresEnMemoria.set(disp, nombre); else nombresEnMemoria.delete(disp);
+}

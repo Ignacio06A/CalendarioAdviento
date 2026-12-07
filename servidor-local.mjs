@@ -41,7 +41,7 @@ http.createServer(async (req, res) => {
       const partes = [];
       for await (const parte of req) partes.push(parte);
       const cuerpo = partes.length ? Buffer.concat(partes) : undefined;
-      const r = await manejar(new Request(url, { method: req.method, headers: { "content-type": req.headers["content-type"] || "" }, body: cuerpo }));
+      const r = await manejar(new Request(url, { method: req.method, headers: Object.entries(req.headers).filter(([, v]) => typeof v === "string"), body: cuerpo }));
       res.writeHead(r.status, Object.fromEntries(r.headers));
       res.end(Buffer.from(await r.arrayBuffer()));
       return;

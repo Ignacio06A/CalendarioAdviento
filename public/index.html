@@ -1568,6 +1568,7 @@
     temporizadorAviso = setTimeout(() => { $("aviso").hidden = true; }, 2600);
   }
 
+  let ultimoDiaVisto = 0;
   function abrir(n) {
     const b = puertas[n];
     if (!disponible(n)) {
@@ -1588,6 +1589,7 @@
       }).catch(() => {});
     }
     actualizar();
+    ultimoDiaVisto = n; setTimeout(() => window.latidoPresencia && window.latidoPresencia(), 900);
     ultimoFoco = b;
     // Los regalos físicos se desenvuelven la primera vez que se abren
     // ...y los vales se raspan
@@ -3881,15 +3883,38 @@
     }
   })();
 
-  /* ---------- "Sigo aquí": para que en el Taller de Santa veas si está viendo el calendario ---------- */
+  /* ---------- "Sigo aquí": para que en el Taller de Santa veas quién está viendo y qué hace ---------- */
   (function presencia() {
-    let id;
-    try { id = sessionStorage.getItem("adviento-visita"); } catch {}
-    if (!id) { id = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 10)); try { sessionStorage.setItem("adviento-visita", id); } catch {} }
+    const nuevoId = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12));
+    // Código fijo de este celular/compu (para que le pongas nombre en el Taller) y uno por pestaña
+    let disp, id;
+    try { disp = localStorage.getItem("adviento-dispositivo"); if (!disp) { disp = nuevoId(); localStorage.setItem("adviento-dispositivo", disp); } } catch { disp = nuevoId(); }
+    try { id = sessionStorage.getItem("adviento-visita"); if (!id) { id = nuevoId(); sessionStorage.setItem("adviento-visita", id); } } catch { id = nuevoId(); }
+    const app = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+    const visible = (el) => el && !el.hidden;
+    function actividad() {
+      const d = ultimoDiaVisto;
+      if (visible($("intro"))) return "en la entrada (la carta)";
+      if (visible($("velo-santa"))) return "escribiendo una carta en el buzón ✉️";
+      if (visible($("regalo"))) return "desenvolviendo el regalo del día " + d;
+      if (visible($("vale"))) return "raspando el vale del día " + d;
+      if (visible($("bk-velo"))) return "jugando basket en el día " + d + " 🏀";
+      if (visible($("rd-velo"))) return "en la radio del día " + d + " 📻";
+      if (["velo", "tq-velo", "sk-velo"].some((k) => visible($(k)))) return "viendo el día " + d;
+      return "viendo el calendario";
+    }
     const ruta = conClave("/api/presencia");
-    const latido = () => { if (document.visibilityState === "visible") fetch(ruta, { method: "POST", body: JSON.stringify({ id }), keepalive: true }).catch(() => {}); };
-    const adios = () => { try { navigator.sendBeacon(ruta, JSON.stringify({ id, fuera: true })); } catch {} };
+    let ultimaActividad = "";
+    const latido = () => {
+      if (document.visibilityState !== "visible") return;
+      ultimaActividad = actividad();
+      fetch(ruta, { method: "POST", body: JSON.stringify({ id, disp, app, que: ultimaActividad }), keepalive: true }).catch(() => {});
+    };
+    const adios = () => { try { navigator.sendBeacon(ruta, JSON.stringify({ id, disp, fuera: true })); } catch {} };
+    window.latidoPresencia = latido;
     latido(); setInterval(latido, 25000);
+    // Si cambia lo que está haciendo (abre un día, el buzón…), avisar enseguida
+    setInterval(() => { if (document.visibilityState === "visible" && actividad() !== ultimaActividad) latido(); }, 3000);
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") latido(); else adios(); });
     addEventListener("pagehide", adios);
   })();

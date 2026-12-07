@@ -62,6 +62,16 @@
   .avisame.activo { background:rgba(94,224,160,.15); border-color:#5ee0a0; color:#9ff0c8; }
   .avisame:disabled { opacity:.5; cursor:wait; }
   .avisame-ayuda { flex-basis:100%; margin:4px 0 0; font-size:.95rem; opacity:.85; text-align:center; }
+  .quienes { flex-basis:100%; display:flex; flex-direction:column; gap:8px; margin-top:6px; }
+  .quien { display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border-radius:14px; background:rgba(255,255,255,.07); text-align:left; }
+  .quien.tuyo { opacity:.55; }
+  .quien .ic { font-size:1.5rem; line-height:1.2; }
+  .quien .cuerpo { flex:1; min-width:0; }
+  .quien .nom { font:700 1.15rem "Cormorant Garamond", serif; color:#fff; }
+  .quien .nom.nuevo { color:#f2c66d; font-style:italic; }
+  .quien .det { font-size:.95rem; opacity:.75; }
+  .quien .que { font:600 1.25rem/1.15 "Caveat", cursive; color:#9ff0c8; }
+  .quien button { flex:none; padding:4px 10px; border-radius:99px; border:1px solid rgba(242,198,109,.5); background:transparent; color:#f2c66d; font:700 .9rem "Cormorant Garamond", serif; cursor:pointer; }
   @keyframes pulso { 70% { box-shadow:0 0 0 10px rgba(94,224,160,0); } 100% { box-shadow:0 0 0 0 rgba(94,224,160,0); } }
   .pie { text-align:center; margin-top:18px; }
   .pie a { color:#f2c66d; }
@@ -72,7 +82,8 @@
   <p class="sub">Mándale avisos y mira los deseos que ha echado al buzón. Solo tú entras aquí.</p>
   <div class="en-vivo" id="en-vivo" hidden><span class="punto"></span><span id="en-vivo-txt" aria-live="polite"></span>
     <button class="avisame" id="avisame" hidden>🔔 Avisarme cuando entre o escriba</button>
-    <p class="avisame-ayuda" id="avisame-ayuda" hidden></p></div>
+    <p class="avisame-ayuda" id="avisame-ayuda" hidden></p>
+    <div class="quienes" id="quienes"></div></div>
   <section class="avisos" id="avisos" hidden>
     <h2>🔔 Mandarle un aviso</h2>
     <p class="meta" id="avisos-meta">Cargando…</p>
@@ -166,16 +177,32 @@
 
   /* ---------- Quién está viendo el calendario ahora mismo ---------- */
   let vivoIniciado = false;
+  const hace = (ms) => { const m = Math.max(0, Math.round((Date.now() - ms) / 60000)); return m < 1 ? "recién" : m < 60 ? "hace " + m + " min" : "hace " + Math.floor(m / 60) + " h " + (m % 60) + " min"; };
+  const icono = (x) => /iPhone|Android(?! Tab)/.test(x.dispositivo) ? "📱" : /iPad|Tablet/.test(x.dispositivo) ? "📲" : /Computadora|Mac|Chromebook/.test(x.dispositivo) ? "💻" : "🌐";
   async function enVivo() {
-    const caja = document.getElementById("en-vivo"), txt = document.getElementById("en-vivo-txt");
+    const caja = document.getElementById("en-vivo"), txt = document.getElementById("en-vivo-txt"), lista = document.getElementById("quienes");
     const r = await fetch("/api/presencia?clave=" + encodeURIComponent(clave), { cache: "no-store" }).then((x) => x.json()).catch(() => null);
     if (!r || !r.ok) return;
     caja.hidden = false;
     caja.classList.toggle("activa", r.ella > 0);
-    txt.innerHTML = (r.ella === 0 ? "Nadie está viendo el calendario ahora"
+    txt.innerHTML = r.ella === 0 ? "Nadie está viendo el calendario ahora"
       : r.ella === 1 ? "👀 <b>1 persona</b> está viendo el calendario ahora mismo"
-      : "👀 <b>" + r.ella + " personas</b> están viendo el calendario ahora mismo") +
-      (r.tu ? " <small>(+ tú en " + r.tu + (r.tu === 1 ? " pestaña" : " pestañas") + " con la clave)</small>" : "");
+      : "👀 <b>" + r.ella + " personas</b> están viendo el calendario ahora mismo";
+    lista.innerHTML = (r.dispositivos || []).map((x) => {
+      const tuyo = x.rol === "tu";
+      const nombre = x.nombre ? esc(x.nombre) : tuyo ? "Tú (con la clave)" : "Dispositivo nuevo";
+      const det = [x.dispositivo, x.app ? "desde el ícono de inicio" : x.navegador, x.ciudad ? "📍 " + x.ciudad : "", hace(x.desde)]
+        .filter(Boolean).map(esc).join(" · ") + (x.pestanas > 1 ? " · " + x.pestanas + " pestañas" : "");
+      return '<div class="quien' + (tuyo ? " tuyo" : "") + '"><div class="ic">' + icono(x) + '</div><div class="cuerpo">' +
+        '<div class="nom' + (x.nombre || tuyo ? "" : " nuevo") + '">' + nombre + '</div><div class="que">' + esc(x.que || "") + '</div><div class="det">' + det + '</div></div>' +
+        (tuyo ? "" : '<button data-disp="' + esc(x.disp) + '" data-nombre="' + esc(x.nombre) + '">✏️ ' + (x.nombre ? "Cambiar" : "Ponerle nombre") + "</button>") + "</div>";
+    }).join("");
+    lista.querySelectorAll("button[data-disp]").forEach((b) => b.onclick = async () => {
+      const nombre = prompt("¿Cómo se llama este dispositivo? (por ejemplo: Ella 💙, Su compu)", b.dataset.nombre || "");
+      if (nombre === null) return;
+      await fetch("/api/presencia?clave=" + encodeURIComponent(clave), { method: "POST", body: JSON.stringify({ nombrar: b.dataset.disp, nombre: nombre.trim() }) }).catch(() => {});
+      enVivo();
+    });
   }
   function iniciarEnVivo() { if (vivoIniciado) return; vivoIniciado = true; enVivo(); setInterval(enVivo, 10000); prepararAvisame(); }
 
