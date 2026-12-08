@@ -34,6 +34,9 @@
     font:700 .95rem "Cormorant Garamond", serif; cursor:pointer; }
   .entrada button.hecho { background:#e5f3e5; border-color:#8cc28c; color:#2d6a2d; }
   .entrada button:disabled { opacity:.5; cursor:wait; }
+  .pastel-deseos { margin:0 0 14px; padding:12px 14px; border-radius:14px; background:#fff4e2; border:1px solid #ecd3a4; }
+  .pastel-deseos h3 { margin:0 0 4px; font:700 1.5rem "Caveat", cursive; color:#a2552e; }
+  .pastel-deseos .entrada { padding:10px 0; border-top-color:#ecd3a4; }
   .vacio, .error { text-align:center; padding:20px 6px; color:#6a6080; font-style:italic; font-size:1.1rem; }
   .error { color:#9b1c2e; }
   .clave { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px; }
@@ -123,9 +126,14 @@
     try { localStorage.setItem("taller-clave", clave); } catch {}
     cargarAvisos(); iniciarEnVivo();
     const abiertos = await fetch("/api/dias", { cache: "no-store" }).then((r) => r.json()).then((d) => d.abiertas || []).catch(() => []);
+    const pastel = await fetch("/api/pastel?clave=" + encodeURIComponent(clave), { cache: "no-store" }).then((r) => r.json()).then((d) => d.deseos || []).catch(() => []);
     const deseos = (lista.deseos || []).slice().sort((a, b) => b.fecha - a.fecha);
     const cumplidos = deseos.filter((d) => d.hecho).length;
     hoja.innerHTML =
+      (pastel.length ? '<div class="pastel-deseos"><h3>🎂 Lo que pidió al soplar las velitas</h3>' +
+        pastel.slice().sort((a, b) => b.fecha - a.fecha).map((d) =>
+          '<div class="entrada"><div class="ic">🕯️</div><div class="cuerpo"><div class="meta">Día ' + esc(d.dia) + ' · ' + fecha(d.fecha) + '</div><div class="txt">' + esc(d.txt) + '</div></div></div>'
+        ).join("") + "</div>" : "") +
       '<div class="resumen"><span><b>' + deseos.length + '</b> deseos</span><span><b>' + cumplidos + '</b> cumplidos</span><span><b>' + abiertos.length + '</b> días abiertos</span></div>' +
       (deseos.length ? "" : '<p class="vacio">Todavía no ha escrito ninguna carta ✉️</p>') +
       deseos.map((d) =>

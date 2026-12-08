@@ -159,3 +159,20 @@ export async function ponerNombre(disp, nombre) {
   if (conBaseDeDatos) { if (nombre) await redis("HSET", LLAVE_NOMBRES, disp, nombre); else await redis("HDEL", LLAVE_NOMBRES, disp); }
   else if (nombre) nombresEnMemoria.set(disp, nombre); else nombresEnMemoria.delete(disp);
 }
+
+// Deseos que pide al soplar las velitas del pastel (solo tú los ves, en el Taller)
+const LLAVE_DESEOS_PASTEL = "adviento:" + ANIO + ":deseos-pastel";
+let deseosPastelEnMemoria = [];
+
+export async function leerDeseosPastel() {
+  if (!conBaseDeDatos) return deseosPastelEnMemoria;
+  const texto = await redis("GET", LLAVE_DESEOS_PASTEL);
+  try { return texto ? JSON.parse(texto) : []; } catch { return []; }
+}
+
+export async function agregarDeseoPastel(deseo) {
+  const lista = await leerDeseosPastel();
+  lista.push(deseo);
+  if (conBaseDeDatos) await redis("SET", LLAVE_DESEOS_PASTEL, JSON.stringify(lista));
+  else deseosPastelEnMemoria = lista;
+}

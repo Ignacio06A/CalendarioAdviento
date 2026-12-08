@@ -567,6 +567,15 @@
   .pt-carta h3 { margin:0 0 10px; font:400 2.2rem/1 "Great Vibes", cursive; color:#a2552e; text-align:center; }
   .pt-carta p { margin:0 0 10px; font:500 1.35rem/1.3 "Caveat", cursive; white-space:pre-line; }
   .pt-carta .pt-firma { text-align:right; margin-top:14px; }
+  .pt-deseo { width:100%; padding:20px 18px 18px; border-radius:18px; text-align:center; color:#fff6e6; animation:bk-entra .7s ease;
+    background:linear-gradient(165deg, rgba(60,40,110,.85), rgba(25,18,52,.9)); border:1px solid rgba(242,198,109,.45); box-shadow:0 18px 40px rgba(0,0,0,.45); }
+  .pt-deseo h3 { margin:0; font:700 1.7rem/1.1 "Caveat", cursive; color:#f2c66d; }
+  .pt-deseo p { margin:6px 0 12px; font-style:italic; opacity:.8; }
+  .pt-deseo textarea { width:100%; min-height:86px; padding:10px 12px; border-radius:12px; border:1px solid rgba(242,198,109,.4); resize:vertical;
+    background:rgba(255,250,240,.95); color:#3b2a1a; font:500 1.3rem/1.25 "Caveat", cursive; }
+  .pt-deseo textarea:focus { outline:2px solid #f2c66d; }
+  .pt-deseo-botones { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+  .pt-deseo-ok { margin:6px 0 0; font:700 1.5rem "Caveat", cursive; color:#f2c66d; }
   .pt-otra { margin-top:4px; padding:8px 18px; border-radius:99px; border:1px solid rgba(242,198,109,.6); background:transparent; color:var(--oro); font:700 1rem "Cormorant Garamond", serif; cursor:pointer; }
 
   /* ---------- Rasca y gana (vales) ---------- */
@@ -1277,6 +1286,17 @@
       <div class="pt-mic" id="pt-mic" hidden>🎤 <span class="pt-medidor"><i id="pt-nivel"></i></span></div>
       <button class="pt-boton pt-suave" id="pt-sin-mic">No puedo soplar, mejor las toco</button>
     </div>
+    <section class="pt-deseo" id="pt-deseo" hidden>
+      <div id="pt-deseo-pide">
+        <h3>¿Me cuentas qué pediste? 🤫</h3>
+        <textarea id="pt-deseo-txt" maxlength="280" placeholder="Pedí que…" aria-label="Tu deseo"></textarea>
+        <div class="pt-deseo-botones">
+          <button class="pt-boton" id="pt-deseo-enviar">Contártelo 💌</button>
+          <button class="pt-boton pt-suave" id="pt-deseo-secreto">Es secreto 🤐</button>
+        </div>
+      </div>
+      <p class="pt-deseo-ok" id="pt-deseo-ok" hidden>Listo, ya me llegó</p>
+    </section>
     <section class="pt-final" id="pt-final" hidden>
       <p class="pt-guia">Llevamos juntos</p>
       <div class="pt-contador">
@@ -2456,7 +2476,8 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("bk-velo").hidden) cerrarBasket(); });
 
   /* ---------- Pastel de aniversario: pide un deseo y sopla las velitas ---------- */
-  const pt = { dia: 0, corrida: 0, stream: null, raf: 0, listo: false, reloj: 0, audio: null };
+  const pt = { dia: 0, corrida: 0, stream: null, raf: 0, listo: false, reloj: 0, audio: null, truco: false, gracia: 0 };
+  const ptLlaveDeseo = () => "adviento-pastel-deseo-" + pt.dia;
   const ptDia = () => DATOS[pt.dia] || {};
   const ptEspera = (ms) => new Promise((r) => setTimeout(r, ms));
   function ptDesde() {
@@ -2530,7 +2551,23 @@
       v.appendChild(h); setTimeout(() => h.remove(), 2200);
     }
     ptTono(220 + Math.random() * 60, 0, 0.25, 0.4); vibrar(15);
-    if (ptVelas().every((x) => x.classList.contains("pt-off"))) ptTerminar();
+    if (ptVelas().every((x) => x.classList.contains("pt-off"))) {
+      if (!pt.truco) ptTruco(); else ptTerminar();
+    }
+  }
+  // Cuando cree que ya las apagó todas, una se vuelve a encender sola
+  async function ptTruco() {
+    pt.truco = true;
+    const id = pt.corrida;
+    $("pt-guia").innerHTML = "Ahhh, muy bien… 🥳";
+    await ptEspera(1300); if (id !== pt.corrida) return;
+    const velas = ptVelas(), v = velas[Math.floor(Math.random() * velas.length)];
+    v.querySelectorAll(".pt-humo").forEach((h) => h.remove());
+    v.classList.remove("pt-off");
+    pt.gracia = performance.now() + 1600;
+    [880, 1175, 1568].forEach((f, i) => ptTono(f, i * 0.07, 0.35, 0.3));
+    vibrar([20, 40, 20]);
+    $("pt-guia").innerHTML = "jajaja esa es mágica ✨<small>Sopla más fuerte 😤</small>";
   }
   async function ptEscuchar() {
     const id = pt.corrida;
@@ -2558,8 +2595,8 @@
       encendidas.forEach((v) => v.classList.toggle("pt-viento", rms > 0.04));
       fuerte = rms > 0.12 ? fuerte + 1 : Math.max(0, fuerte - 1);
       // Un soplido sostenido apaga una velita cada ~160 ms
-      if (fuerte > 6 && t - ultima > 160 && encendidas.length) { ptApagar(encendidas[Math.floor(Math.random() * encendidas.length)]); ultima = t; }
-      if (encendidas.length) pt.raf = requestAnimationFrame(bucle);
+      if (fuerte > 6 && t - ultima > 160 && t > pt.gracia && encendidas.length) { ptApagar(encendidas[Math.floor(Math.random() * encendidas.length)]); ultima = t; }
+      if (!pt.listo && id === pt.corrida) pt.raf = requestAnimationFrame(bucle);
     };
     pt.raf = requestAnimationFrame(bucle);
   }
@@ -2586,12 +2623,39 @@
     confeti(); vibrar([40, 30, 60]);
     [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => ptTono(f, i * 0.16, 1.2, 0.35));
     await ptEspera(1700); if (id !== pt.corrida) return;
-    ptMostrarFinal();
-    $("pt-final").scrollIntoView({ behavior: "smooth", block: "start" });
+    let yaLoConto = false;
+    try { yaLoConto = !!localStorage.getItem(ptLlaveDeseo()); } catch {}
+    if (yaLoConto) { ptMostrarFinal(); $("pt-final").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    $("pt-deseo").hidden = false; $("pt-deseo-pide").hidden = false; $("pt-deseo-ok").hidden = true;
+    $("pt-deseo-enviar").disabled = false; $("pt-deseo-txt").value = "";
+    $("pt-deseo").scrollIntoView({ behavior: "smooth", block: "center" });
   }
+  function ptSeguir() {
+    ptMostrarFinal();
+    setTimeout(() => $("pt-final").scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+  }
+  $("pt-deseo-secreto").onclick = () => { $("pt-deseo").hidden = true; ptSeguir(); };
+  $("pt-deseo-enviar").onclick = async () => {
+    const txt = $("pt-deseo-txt").value.trim();
+    if (!txt) { $("pt-deseo-txt").focus(); return; }
+    const b = $("pt-deseo-enviar"); b.disabled = true; b.textContent = "Enviando…";
+    const id = pt.corrida;
+    const r = await fetch(conClave("/api/pastel"), {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ dia: pt.dia, txt }),
+    }).then((x) => x.json()).catch(() => null);
+    b.textContent = "Contártelo 💌";
+    if (!r || !r.ok) { b.disabled = false; alert("No se pudo enviar, inténtalo otra vez 🥺"); return; }
+    try { localStorage.setItem(ptLlaveDeseo(), "1"); } catch {}
+    if (id !== pt.corrida) return;
+    $("pt-deseo-pide").hidden = true; $("pt-deseo-ok").hidden = false;
+    sonido("campanas"); vibrar(30);
+    await ptEspera(1600); if (id !== pt.corrida) return;
+    $("pt-deseo").hidden = true; ptSeguir();
+  };
   function ptEncender() {
-    pt.corrida++; pt.listo = false; ptPararMic(); clearInterval(pt.reloj);
+    pt.corrida++; pt.listo = false; pt.truco = false; pt.gracia = 0; ptPararMic(); clearInterval(pt.reloj);
     ptArmar();
+    $("pt-deseo").hidden = true;
     $("pt-velo").classList.remove("pt-apagado");
     $("pt-guia").innerHTML = "Te hice un pastelito 🎂<small>Antes de soplar, cierra los ojos y pide un deseo</small>";
     $("pt-paso-deseo").hidden = false; $("pt-paso-soplar").hidden = true; $("pt-sin-mic").hidden = false;
