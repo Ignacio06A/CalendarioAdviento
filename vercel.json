@@ -1,0 +1,6 @@
+{
+  "outputDirectory": "public",
+  "functions": {
+    "api/foto.js": { "includeFiles": "privado/**" }
+  }
+}

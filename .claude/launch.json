@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "calendario", "runtimeExecutable": "node", "runtimeArgs": ["servidor-local.mjs"], "port": 3000 }
+  ]
+}

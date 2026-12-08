@@ -1,0 +1,11 @@
+{
+  "name": "calendario-de-adviento",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node servidor-local.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
