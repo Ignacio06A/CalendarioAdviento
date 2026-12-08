@@ -500,6 +500,75 @@
   @keyframes bk-sello { from { opacity:0; transform:rotate(12deg) scale(2.6); } to { opacity:.85; transform:rotate(12deg) scale(1); } }
   .bk-otra { margin-top:4px; padding:8px 18px; border-radius:99px; border:1px solid rgba(242,198,109,.6); background:transparent; color:var(--oro); font:700 1rem "Cormorant Garamond", serif; cursor:pointer; }
 
+  /* ---------- Pastel de aniversario (velitas que se soplan) ---------- */
+  .pt-velo { position:fixed; inset:0; z-index:56; overflow-y:auto; overscroll-behavior:contain; padding:56px 12px 48px;
+    background:radial-gradient(ellipse at 50% 30%, rgba(42,31,77,.98), rgba(7,5,15,.99) 80%); animation:fundido .4s; transition:background 1.5s; }
+  .pt-velo.pt-apagado { background:radial-gradient(ellipse at 50% 30%, rgba(26,23,51,.98), rgba(4,3,8,.99) 80%); }
+  .pt-velo[hidden], .pt-velo [hidden] { display:none !important; }
+  .pt-main { display:flex; flex-direction:column; align-items:center; gap:12px; width:min(380px, 94vw); margin:0 auto; }
+  .pt-x { position:fixed; top:12px; right:14px; z-index:3; width:42px; height:42px; border:0; border-radius:50%; background:rgba(255,255,255,.12); color:#fff; font-size:1.6rem; line-height:1; cursor:pointer; }
+  .pt-x:focus-visible, .pt-velo button:focus-visible { outline:3px solid var(--oro2); outline-offset:3px; }
+  .pt-h { margin:0; font:400 clamp(2rem, 8vw, 2.7rem)/1.05 "Great Vibes", cursive; color:#f2c66d; text-align:center; text-shadow:0 0 18px rgba(242,198,109,.4); }
+  .pt-guia { margin:0; text-align:center; font-style:italic; font-size:1.2rem; color:#fff6e6; min-height:1.6em; }
+  .pt-guia small { display:block; font-size:.92rem; opacity:.65; }
+  .pt-boton { padding:12px 24px; border-radius:99px; border:0; cursor:pointer; background:linear-gradient(180deg, #f6d27a, #c8962f); color:#3a2405;
+    font:700 1.1rem "Cormorant Garamond", serif; box-shadow:0 10px 24px rgba(200,150,47,.4); }
+  .pt-boton.pt-suave { background:rgba(255,255,255,.1); color:#fff6e6; box-shadow:none; border:1px solid rgba(255,255,255,.25); font-size:1rem; padding:9px 18px; }
+  .pt-boton:active { transform:scale(.96); }
+  .pt-escena { position:relative; width:100%; height:330px; display:flex; justify-content:center; align-items:flex-end; }
+  .pt-halo { position:absolute; left:50%; top:30px; width:360px; height:260px; margin-left:-180px; border-radius:50%; pointer-events:none;
+    background:radial-gradient(closest-side, rgba(255,190,90,.35), transparent); transition:opacity 1.2s; }
+  .pt-apagado .pt-halo { opacity:0; }
+  .pt-pastel { position:relative; width:250px; height:210px; }
+  .pt-plato { position:absolute; left:-22px; right:-22px; bottom:-8px; height:22px; border-radius:50%; background:linear-gradient(#f4f1f8, #b9b3c9); box-shadow:0 10px 24px rgba(0,0,0,.5); }
+  .pt-piso { position:absolute; left:50%; transform:translateX(-50%); border-radius:14px 14px 10px 10px; }
+  .pt-abajo { bottom:4px; width:250px; height:92px; background:linear-gradient(90deg, #e9a0b8, #f7c2d2 40%, #e48aa8); }
+  .pt-arriba { bottom:92px; width:190px; height:72px; background:linear-gradient(90deg, #f3d6a8, #fff0d6 40%, #ecc58e); }
+  .pt-piso::before { content:""; position:absolute; left:-2px; right:-2px; top:-6px; height:26px; border-radius:14px; background:#fffaf3;
+    -webkit-mask:radial-gradient(circle at 12px 20px, #000 9px, transparent 10px) 0 6px / 24px 30px repeat-x, linear-gradient(#000 0 0) 0 0 / 100% 14px no-repeat;
+            mask:radial-gradient(circle at 12px 20px, #000 9px, transparent 10px) 0 6px / 24px 30px repeat-x, linear-gradient(#000 0 0) 0 0 / 100% 14px no-repeat; }
+  .pt-perlas { position:absolute; left:10px; right:10px; bottom:10px; height:8px; background:radial-gradient(circle, #fff 2.6px, transparent 3.4px) 0 0 / 16px 8px repeat-x; opacity:.85; }
+  .pt-letrero { position:absolute; left:0; right:0; bottom:30px; text-align:center; font:400 1.75rem/1 "Great Vibes", cursive; color:#8b2f4f; }
+  .pt-arriba .pt-letrero { bottom:18px; font-size:1.55rem; color:#8a5a1c; }
+  .pt-velas { position:absolute; left:50%; bottom:162px; transform:translateX(-50%); display:flex; align-items:flex-end; gap:7px; }
+  .pt-vela { position:relative; width:11px; height:46px; border:0; padding:0; cursor:pointer; border-radius:3px;
+    background:repeating-linear-gradient(135deg, #fff 0 6px, var(--c, #5b95ff) 6px 11px); box-shadow:inset -2px 0 0 rgba(0,0,0,.12); }
+  .pt-vela.pt-anio { width:13px; height:62px; --c:#f2c66d; }
+  .pt-vela::before { content:""; position:absolute; left:calc(50% - 1px); top:-8px; width:2px; height:9px; background:#3a2a1a; border-radius:1px; }
+  .pt-llama { position:absolute; left:50%; top:-33px; width:15px; height:27px; margin-left:-7.5px; border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;
+    background:radial-gradient(ellipse at 50% 75%, #fff 0 18%, #ffe27a 30%, #ff9a2e 62%, rgba(255,90,20,0) 72%);
+    filter:drop-shadow(0 0 8px rgba(255,190,90,.95)); transform-origin:50% 90%; animation:pt-baila var(--v, .9s) ease-in-out infinite alternate; transition:opacity .25s, transform .25s; }
+  @keyframes pt-baila { 0% { transform:rotate(-4deg) scaleY(1); } 50% { transform:rotate(3deg) scaleY(1.12); } 100% { transform:rotate(-2deg) scaleY(.94); } }
+  .pt-vela.pt-viento .pt-llama { animation-duration:.12s; transform:skewX(-20deg); }
+  .pt-vela.pt-off .pt-llama { opacity:0; transform:scale(.2); animation:none; }
+  .pt-humo { position:absolute; left:50%; top:-20px; width:10px; height:10px; margin-left:-5px; border-radius:50%; background:rgba(220,220,235,.5); filter:blur(3px); animation:pt-humo 1.8s ease-out forwards; pointer-events:none; }
+  @keyframes pt-humo { to { transform:translate(var(--dx, 8px), -80px) scale(3.5); opacity:0; } }
+  .pt-leyenda { margin:-4px 0 0; font:500 1.15rem "Caveat", cursive; color:#f2c66d; opacity:.85; text-align:center; }
+  .pt-soplar { display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .pt-mic { display:flex; align-items:center; gap:8px; font-size:.95rem; color:#fff6e6; opacity:.8; }
+  .pt-medidor { width:120px; height:8px; border-radius:99px; background:rgba(255,255,255,.12); overflow:hidden; }
+  .pt-medidor i { display:block; height:100%; width:0; background:linear-gradient(90deg, #7fd1a8, #f2c66d, #e86a8e); transition:width .08s; }
+  .pt-final { width:100%; display:flex; flex-direction:column; align-items:center; gap:12px; animation:bk-entra .9s ease; }
+  .pt-contador { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; width:100%; }
+  .pt-caja { padding:8px 6px 6px; border-radius:12px; text-align:center; background:rgba(255,255,255,.06); border:1px solid rgba(242,198,109,.3); color:#fff6e6; }
+  .pt-caja b { display:block; font:700 1.7rem/1 "Cormorant Garamond", serif; color:#f2c66d; font-variant-numeric:tabular-nums; }
+  .pt-caja span { font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; opacity:.65; }
+  .pt-total { margin:0; font-style:italic; color:#fff6e6; opacity:.75; text-align:center; }
+  .pt-sobre { position:relative; width:230px; height:150px; border:0; padding:0; cursor:pointer; background:none; margin-bottom:26px; }
+  .pt-sobre .pt-cuerpo { position:absolute; inset:0; border-radius:6px; background:linear-gradient(160deg, #f7e7cf, #e7cfa8); box-shadow:0 16px 34px rgba(0,0,0,.5); }
+  .pt-sobre .pt-cuerpo::after { content:""; position:absolute; inset:0; border-radius:6px; background:linear-gradient(28deg, transparent 49.5%, rgba(150,110,60,.25) 50%, transparent 51%), linear-gradient(-28deg, transparent 49.5%, rgba(150,110,60,.25) 50%, transparent 51%); }
+  .pt-sobre .pt-tapa { position:absolute; left:0; right:0; top:0; height:90px; transform-origin:top; transition:transform .7s; z-index:2; background:linear-gradient(180deg, #efd9b6, #e0c294); clip-path:polygon(0 0, 100% 0, 50% 100%); }
+  .pt-sobre .pt-sello { position:absolute; left:50%; top:68px; width:40px; height:40px; margin-left:-20px; border-radius:50%; z-index:3; display:grid; place-items:center; font-size:1.1rem;
+    background:radial-gradient(circle at 35% 35%, #e05a6e, #9b1f37); box-shadow:0 3px 6px rgba(0,0,0,.35); transition:opacity .3s; }
+  .pt-sobre.pt-abierto .pt-tapa { transform:rotateX(180deg); }
+  .pt-sobre.pt-abierto .pt-sello { opacity:0; }
+  .pt-sobre .pt-toca { position:absolute; left:0; right:0; bottom:-28px; font:600 1.15rem "Caveat", cursive; color:#f2c66d; }
+  .pt-carta { width:100%; padding:26px 24px 22px; border-radius:6px; color:#3b2a1a; background:linear-gradient(180deg, #fffaf0, #f6ead2); box-shadow:0 20px 50px rgba(0,0,0,.55); animation:bk-entra .8s ease; }
+  .pt-carta h3 { margin:0 0 10px; font:400 2.2rem/1 "Great Vibes", cursive; color:#a2552e; text-align:center; }
+  .pt-carta p { margin:0 0 10px; font:500 1.35rem/1.3 "Caveat", cursive; white-space:pre-line; }
+  .pt-carta .pt-firma { text-align:right; margin-top:14px; }
+  .pt-otra { margin-top:4px; padding:8px 18px; border-radius:99px; border:1px solid rgba(242,198,109,.6); background:transparent; color:var(--oro); font:700 1rem "Cormorant Garamond", serif; cursor:pointer; }
+
   /* ---------- Rasca y gana (vales) ---------- */
   .cupon-sombra { filter:drop-shadow(0 22px 34px rgba(0,0,0,.55)); margin:26px auto 22px; animation:cupon-entra .8s cubic-bezier(.2,1.3,.4,1); }
   @keyframes cupon-entra { from { opacity:0; transform:translateY(34px) rotate(-3deg) scale(.88); } }
@@ -1188,6 +1257,49 @@
     <div class="bk-aviso-carta"><div>⏱️</div><p id="bk-aviso-txt"></p><button class="bk-boton" id="bk-aviso-ok">Otra vez 🏀</button></div>
   </div>
 </div>
+<div class="pt-velo" id="pt-velo" role="dialog" aria-modal="true" aria-label="Pastel de aniversario" hidden>
+  <button class="pt-x" id="pt-x" aria-label="Cerrar">×</button>
+  <div class="pt-main">
+    <h2 class="pt-h" id="pt-h"></h2>
+    <p class="pt-guia" id="pt-guia" aria-live="polite"></p>
+    <div class="pt-escena">
+      <div class="pt-halo"></div>
+      <div class="pt-pastel">
+        <div class="pt-velas" id="pt-velas"></div>
+        <div class="pt-piso pt-arriba"><span class="pt-letrero" id="pt-letrero"></span></div>
+        <div class="pt-piso pt-abajo"><span class="pt-letrero">te amo</span><span class="pt-perlas"></span></div>
+        <div class="pt-plato"></div>
+      </div>
+    </div>
+    <p class="pt-leyenda" id="pt-leyenda"></p>
+    <div id="pt-paso-deseo"><button class="pt-boton" id="pt-ya">Ya pedí mi deseo 🤫</button></div>
+    <div class="pt-soplar" id="pt-paso-soplar" hidden>
+      <div class="pt-mic" id="pt-mic" hidden>🎤 <span class="pt-medidor"><i id="pt-nivel"></i></span></div>
+      <button class="pt-boton pt-suave" id="pt-sin-mic">No puedo soplar, mejor las toco</button>
+    </div>
+    <section class="pt-final" id="pt-final" hidden>
+      <p class="pt-guia">Llevamos juntos</p>
+      <div class="pt-contador">
+        <div class="pt-caja"><b id="pt-anios">0</b><span>años</span></div>
+        <div class="pt-caja"><b id="pt-meses">0</b><span>meses</span></div>
+        <div class="pt-caja"><b id="pt-dias">0</b><span>días</span></div>
+        <div class="pt-caja"><b id="pt-horas">0</b><span>horas</span></div>
+        <div class="pt-caja"><b id="pt-min">0</b><span>min</span></div>
+        <div class="pt-caja"><b id="pt-seg">0</b><span>seg</span></div>
+      </div>
+      <p class="pt-total" id="pt-total"></p>
+      <button class="pt-sobre" id="pt-sobre" aria-label="Abrir la carta">
+        <span class="pt-cuerpo"></span><span class="pt-tapa"></span><span class="pt-sello">💙</span><span class="pt-toca">tócalo</span>
+      </button>
+      <article class="pt-carta" id="pt-carta" hidden>
+        <h3 id="pt-carta-titulo"></h3>
+        <div id="pt-carta-texto"></div>
+        <p class="pt-firma" id="pt-carta-firma"></p>
+      </article>
+      <button class="pt-otra" id="pt-otra">↺ Encender las velitas otra vez</button>
+    </section>
+  </div>
+</div>
 <div class="rd-velo" id="rd-velo" role="dialog" aria-modal="true" aria-label="Radio Nosotros" hidden>
   <button class="rd-x" id="rd-x" aria-label="Cerrar">×</button>
   <div class="rd-main">
@@ -1385,6 +1497,9 @@
       '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8 17 3"/><circle cx="8.5" cy="14" r="2.5"/><path d="M14 12h4M14 15h4"/>') },
     basket: { etiqueta: "Uno contra uno", icono: svg(
       '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.7 5.7c3 3 3 9.6 0 12.6M18.3 5.7c-3 3-3 9.6 0 12.6"/>') },
+    pastel: { etiqueta: "Nuestro aniversario", icono: svg(
+      '<path d="M4 20h16M5 20v-6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v6"/><path d="M5 16.5c1.2 1 2.3 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0"/>' +
+      '<path d="M8 13V9M12 13V9M16 13V9"/><path d="M8 7.2c-.7-.6-.4-1.6 0-2.2.4.6.7 1.6 0 2.2zM12 7.2c-.7-.6-.4-1.6 0-2.2.4.6.7 1.6 0 2.2zM16 7.2c-.7-.6-.4-1.6 0-2.2.4.6.7 1.6 0 2.2z"/>') },
     tiquete: { etiqueta: "Pedido especial", icono: svg(
       '<path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 11h6M9 14h4"/>') },
     sticker: { etiqueta: "Mensaje misterioso", icono: svg(
@@ -1599,6 +1714,7 @@
       else if (tipo === "tiquete") abrirTiquete(n, primera);
       else if (tipo === "radio") abrirRadio(n, primera);
       else if (tipo === "basket") abrirBasket(n, primera);
+      else if (tipo === "pastel") abrirPastel(n, primera);
       else if (primera && tipo === "fisico") desenvolver(n);
       else if (primera && tipo === "vale") rascar(n);
       else mostrar(n, !yaAbierta);
@@ -2338,6 +2454,197 @@
   $("bk-otra").onclick = bkReiniciar;
   addEventListener("resize", () => { if (!$("bk-velo").hidden && !bk.volando) { bkMoverAro(bk.aroX); bkPonerPelota(50, BK_PELOTA_Y); } });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("bk-velo").hidden) cerrarBasket(); });
+
+  /* ---------- Pastel de aniversario: pide un deseo y sopla las velitas ---------- */
+  const pt = { dia: 0, corrida: 0, stream: null, raf: 0, listo: false, reloj: 0, audio: null };
+  const ptDia = () => DATOS[pt.dia] || {};
+  const ptEspera = (ms) => new Promise((r) => setTimeout(r, ms));
+  function ptDesde() {
+    const [a, m, d] = String(ptDia().desde || "2022-07-08").split("-").map(Number);
+    return new Date(a, m - 1, d);
+  }
+  // Cuánto tiempo llevan juntos: años, meses, días, horas, minutos y segundos
+  function ptTiempo(ahora = new Date()) {
+    const ini = ptDesde();
+    let meses = (ahora.getFullYear() - ini.getFullYear()) * 12 + ahora.getMonth() - ini.getMonth();
+    let ancla = new Date(ini); ancla.setMonth(ini.getMonth() + meses);
+    if (ancla > ahora) { meses--; ancla = new Date(ini); ancla.setMonth(ini.getMonth() + meses); }
+    let r = Math.max(0, Math.floor((ahora - ancla) / 1000));
+    const dias = Math.floor(r / 86400); r %= 86400;
+    const horas = Math.floor(r / 3600); r %= 3600;
+    return { anios: Math.floor(meses / 12), meses: meses % 12, totalMeses: meses, dias, horas, min: Math.floor(r / 60), seg: r % 60,
+      totalDias: Math.floor((ahora - ini) / 86400000) };
+  }
+  function ptContar() {
+    const t = ptTiempo();
+    for (const k of ["anios", "meses", "dias", "horas", "min", "seg"]) $("pt-" + k).textContent = t[k];
+    $("pt-total").textContent = t.totalDias.toLocaleString("es") + " días desde que me dijiste que sí 💙";
+  }
+  const ptPlural = (n, uno, varios) => n + " " + (n === 1 ? uno : varios);
+  function ptArmar() {
+    const d = ptDia();
+    // Las velitas salen de la fecha del día que se abre: una grande por año y una chiquita por mes
+    const t = ptTiempo(new Date(CONFIG.anio, 11, pt.dia, 12));
+    const velas = $("pt-velas"); velas.innerHTML = "";
+    const colores = ["#5b95ff", "#e86a8e", "#7fd1a8", "#b08cff", "#ff9f43", "#5bd0e8", "#f26d6d", "#9fd15b", "#e8b45b", "#c58cff", "#6dd6c0"];
+    const total = Math.min(t.anios + t.meses, 14);
+    for (let i = 0; i < total; i++) {
+      const anio = i < t.anios;
+      const b = document.createElement("button");
+      b.className = "pt-vela" + (anio ? " pt-anio" : "");
+      b.setAttribute("aria-label", anio ? "Vela del año " + (i + 1) : "Vela del mes " + (i - t.anios + 1));
+      if (!anio) b.style.setProperty("--c", colores[(i - t.anios) % colores.length]);
+      b.style.setProperty("--v", (0.8 + Math.random() * 0.35).toFixed(2) + "s");
+      b.innerHTML = '<span class="pt-llama"></span>';
+      b.onclick = () => { if (!$("pt-paso-soplar").hidden) ptApagar(b); };
+      velas.appendChild(b);
+    }
+    const nombre = [t.anios ? ptPlural(t.anios, "año", "años") : "", t.meses ? ptPlural(t.meses, "mes", "meses") : ""].filter(Boolean).join(" y ");
+    $("pt-h").textContent = d.titulo || ("Hoy cumplimos " + nombre);
+    $("pt-letrero").textContent = d.letrero || (t.totalMeses + " meses");
+    $("pt-leyenda").textContent = t.anios && t.meses ? "una velita grande por cada año y una chiquita por cada mes" : "";
+    const c = d.carta || {};
+    $("pt-carta-titulo").textContent = c.titulo || "Feliz aniversario, mi amor";
+    const texto = $("pt-carta-texto"); texto.innerHTML = "";
+    for (const p of c.parrafos || []) { const el = document.createElement("p"); el.textContent = p; texto.appendChild(el); }
+    $("pt-carta-firma").innerHTML = "";
+    String(c.firma || "Te amo 💙\nTu novio").split("\n").forEach((l, i) => { if (i) $("pt-carta-firma").appendChild(document.createElement("br")); $("pt-carta-firma").append(l); });
+    return nombre;
+  }
+  const ptVelas = () => [...$("pt-velas").children];
+  function ptTono(f, cuando, dur, vol = 0.04) {
+    try {
+      pt.audio = pt.audio || new (window.AudioContext || window.webkitAudioContext)(); pt.audio.resume();
+      const ac = pt.audio, o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + cuando;
+      o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol * VOLUMEN, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + 0.05);
+    } catch {}
+  }
+  function ptApagar(v) {
+    if (v.classList.contains("pt-off")) return;
+    v.classList.add("pt-off"); v.classList.remove("pt-viento");
+    for (let k = 0; k < 3; k++) {
+      const h = document.createElement("span");
+      h.className = "pt-humo"; h.style.setProperty("--dx", (Math.random() * 24 - 12) + "px"); h.style.animationDelay = k * 0.15 + "s";
+      v.appendChild(h); setTimeout(() => h.remove(), 2200);
+    }
+    ptTono(220 + Math.random() * 60, 0, 0.25, 0.4); vibrar(15);
+    if (ptVelas().every((x) => x.classList.contains("pt-off"))) ptTerminar();
+  }
+  async function ptEscuchar() {
+    const id = pt.corrida;
+    try {
+      pt.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    } catch {
+      if (id !== pt.corrida) return;
+      $("pt-guia").innerHTML = "Toca cada velita para apagarla 🕯️";
+      $("pt-sin-mic").hidden = true;
+      return;
+    }
+    if (id !== pt.corrida || pt.listo) { ptPararMic(); return; }
+    pt.audio = pt.audio || new (window.AudioContext || window.webkitAudioContext)(); pt.audio.resume();
+    const an = pt.audio.createAnalyser(); an.fftSize = 1024;
+    pt.audio.createMediaStreamSource(pt.stream).connect(an);
+    const buf = new Float32Array(an.fftSize);
+    $("pt-mic").hidden = false;
+    let fuerte = 0, ultima = 0;
+    const bucle = (t) => {
+      an.getFloatTimeDomainData(buf);
+      let s = 0; for (const x of buf) s += x * x;
+      const rms = Math.sqrt(s / buf.length);
+      $("pt-nivel").style.width = Math.min(100, rms * 600) + "%";
+      const encendidas = ptVelas().filter((v) => !v.classList.contains("pt-off"));
+      encendidas.forEach((v) => v.classList.toggle("pt-viento", rms > 0.04));
+      fuerte = rms > 0.12 ? fuerte + 1 : Math.max(0, fuerte - 1);
+      // Un soplido sostenido apaga una velita cada ~160 ms
+      if (fuerte > 6 && t - ultima > 160 && encendidas.length) { ptApagar(encendidas[Math.floor(Math.random() * encendidas.length)]); ultima = t; }
+      if (encendidas.length) pt.raf = requestAnimationFrame(bucle);
+    };
+    pt.raf = requestAnimationFrame(bucle);
+  }
+  function ptPararMic() {
+    cancelAnimationFrame(pt.raf);
+    if (pt.stream) pt.stream.getTracks().forEach((t) => t.stop());
+    pt.stream = null;
+    $("pt-mic").hidden = true;
+  }
+  function ptMostrarFinal() {
+    $("pt-final").hidden = false;
+    clearInterval(pt.reloj); ptContar(); pt.reloj = setInterval(ptContar, 1000);
+  }
+  async function ptTerminar() {
+    if (pt.listo) return; pt.listo = true;
+    const id = pt.corrida;
+    ptPararMic();
+    $("pt-paso-soplar").hidden = true; $("pt-leyenda").hidden = true;
+    $("pt-velo").classList.add("pt-apagado");
+    $("pt-guia").textContent = "";
+    await ptEspera(900); if (id !== pt.corrida) return;
+    $("pt-h").textContent = "¡Feliz aniversario, mi amor!";
+    $("pt-guia").textContent = "Que se te cumpla ese deseo 💙";
+    confeti(); vibrar([40, 30, 60]);
+    [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => ptTono(f, i * 0.16, 1.2, 0.35));
+    await ptEspera(1700); if (id !== pt.corrida) return;
+    ptMostrarFinal();
+    $("pt-final").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function ptEncender() {
+    pt.corrida++; pt.listo = false; ptPararMic(); clearInterval(pt.reloj);
+    ptArmar();
+    $("pt-velo").classList.remove("pt-apagado");
+    $("pt-guia").innerHTML = "Te hice un pastelito 🎂<small>Antes de soplar, cierra los ojos y pide un deseo</small>";
+    $("pt-paso-deseo").hidden = false; $("pt-paso-soplar").hidden = true; $("pt-sin-mic").hidden = false;
+    $("pt-leyenda").hidden = false; $("pt-final").hidden = true;
+    $("pt-sobre").hidden = false; $("pt-sobre").classList.remove("pt-abierto"); $("pt-carta").hidden = true;
+    $("pt-velo").scrollTop = 0;
+  }
+  $("pt-ya").onclick = () => {
+    $("pt-paso-deseo").hidden = true; $("pt-paso-soplar").hidden = false;
+    $("pt-guia").innerHTML = "Ahora sopla las velitas 🌬️<small>Sopla cerca del micrófono del celular</small>";
+    ptEscuchar();
+  };
+  $("pt-sin-mic").onclick = () => {
+    $("pt-guia").innerHTML = "Toca cada velita para apagarla 🕯️";
+    $("pt-sin-mic").hidden = true; pt.corrida++; ptPararMic();
+  };
+  $("pt-sobre").onclick = async () => {
+    const s = $("pt-sobre");
+    if (s.classList.contains("pt-abierto")) return;
+    s.classList.add("pt-abierto"); sonido("rasgar");
+    await ptEspera(750);
+    s.hidden = true; $("pt-carta").hidden = false;
+    $("pt-carta").scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  $("pt-otra").onclick = ptEncender;
+
+  function abrirPastel(n, primera) {
+    pt.dia = n;
+    $("pt-velo").hidden = false;
+    $("principal").inert = true;
+    document.body.style.overflow = "hidden";
+    ptEncender();
+    if (primera) $("pt-ya").focus();
+    else {
+      // Ya lo abrió antes: velitas apagadas, contador y carta a la vista
+      pt.listo = true;
+      ptVelas().forEach((v) => v.classList.add("pt-off"));
+      $("pt-velo").classList.add("pt-apagado");
+      $("pt-paso-deseo").hidden = true; $("pt-leyenda").hidden = true;
+      $("pt-h").textContent = "¡Feliz aniversario, mi amor!"; $("pt-guia").textContent = "";
+      ptMostrarFinal(); $("pt-sobre").hidden = true; $("pt-carta").hidden = false;
+      $("pt-otra").focus();
+    }
+  }
+  function cerrarPastel() {
+    pt.corrida++; ptPararMic(); clearInterval(pt.reloj);
+    $("pt-velo").hidden = true;
+    $("principal").inert = false;
+    document.body.style.overflow = "";
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+  $("pt-x").onclick = cerrarPastel;
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("pt-velo").hidden) cerrarPastel(); });
 
   /* ---------- Tiquete de pedido: una impresora lo imprime línea por línea ---------- */
   const tq = { corrida: 0, dia: 0, audio: null };
@@ -3899,6 +4206,7 @@
       if (visible($("regalo"))) return "desenvolviendo el regalo del día " + d;
       if (visible($("vale"))) return "raspando el vale del día " + d;
       if (visible($("bk-velo"))) return "jugando basket en el día " + d + " 🏀";
+      if (visible($("pt-velo"))) return "soplando las velitas del día " + d + " 🎂";
       if (visible($("rd-velo"))) return "en la radio del día " + d + " 📻";
       if (["velo", "tq-velo", "sk-velo"].some((k) => visible($(k)))) return "viendo el día " + d;
       return "viendo el calendario";

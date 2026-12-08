@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boceto · Día 8 · Nuestra constelación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 12px 48px;
+    font-family: "Cormorant Garamond", Georgia, serif; color: #fff6e6; overflow-x: hidden;
+    background: radial-gradient(ellipse at 50% 0%, #1b2a63 0%, #0a1230 55%, #04070f 100%);
+  }
+  [hidden] { display: none !important; }
+  #cielo { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  main { position: relative; z-index: 1; width: min(400px, 96vw); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  h1 { margin: 0; font: 400 clamp(2.1rem, 8vw, 2.9rem)/1 "Great Vibes", cursive; color: #f2c66d; text-shadow: 0 0 18px rgba(242,198,109,.45); text-align: center; }
+  .guia { margin: 0; text-align: center; font-style: italic; font-size: 1.15rem; opacity: .8; min-height: 1.5em; transition: opacity .4s; }
+
+  /* ---------- El cielo con el corazón ---------- */
+  .lienzo { position: relative; width: 100%; aspect-ratio: 1; }
+  .lienzo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .trazo { fill: none; stroke: #f2c66d; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px rgba(242,198,109,.9)); }
+  .relleno { fill: rgba(242,198,109,0); transition: fill 2.5s ease; }
+  .lienzo.lleno .relleno { fill: rgba(242,198,109,.08); }
+  .polvo { fill: #fff; opacity: 0; transition: opacity 1.2s; }
+  .lienzo.lleno .polvo { opacity: .85; animation: titila 2.4s ease-in-out infinite; }
+  @keyframes titila { 50% { opacity: .25; } }
+
+  .estrella { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
+  .estrella .brillo { width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 4px rgba(255,255,255,.75), 0 0 26px 10px rgba(160,190,255,.45); animation: late 1.8s ease-in-out infinite; transition: background .5s, box-shadow .5s, transform .5s; }
+  .estrella .brillo::before, .estrella .brillo::after { content: ""; position: absolute; left: 50%; top: 50%; width: 34px; height: 2px; margin: -1px 0 0 -17px; background: linear-gradient(90deg, transparent, #fff, transparent); }
+  .estrella .brillo::after { transform: rotate(90deg); }
+  .estrella .num { position: absolute; top: 40px; font: 700 .95rem "Caveat", cursive; color: #cfdcff; opacity: .8; white-space: nowrap; }
+  .estrella.vista .brillo { background: #ffe39a; box-shadow: 0 0 12px 5px rgba(255,220,140,.9), 0 0 30px 12px rgba(242,198,109,.5); animation: none; transform: scale(.85); }
+  .estrella.vista .num { color: #f2c66d; }
+  .estrella.hoy .brillo { width: 20px; height: 20px; }
+  @keyframes late { 50% { transform: scale(1.25); box-shadow: 0 0 14px 6px rgba(255,255,255,.9), 0 0 34px 14px rgba(160,190,255,.55); } }
+  .estrella:focus-visible { outline: 2px dashed #f2c66d; border-radius: 50%; }
+
+  /* ---------- Tarjeta del recuerdo ---------- */
+  .velo { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 16px; background: rgba(3,6,18,.6); backdrop-filter: blur(3px); }
+  .recuerdo { width: min(340px, 92vw); padding: 22px 22px 18px; border-radius: 18px; text-align: center; position: relative;
+    background: linear-gradient(165deg, #1e2d66, #111a3e); border: 1px solid rgba(242,198,109,.45); box-shadow: 0 20px 50px rgba(0,0,0,.6), 0 0 40px rgba(242,198,109,.15);
+    animation: entra .5s cubic-bezier(.2,.9,.3,1.2); }
+  @keyframes entra { from { opacity: 0; transform: translateY(20px) scale(.92); } }
+  .recuerdo .mes { margin: 0; font: 400 2.3rem/1 "Great Vibes", cursive; color: #f2c66d; }
+  .recuerdo .cuando { margin: 4px 0 12px; font-size: .95rem; letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
+  .recuerdo .em { font-size: 2.6rem; }
+  .recuerdo p.texto { margin: 8px 0 16px; font: 500 1.5rem/1.25 "Caveat", cursive; color: #fff6e6; }
+  .boton { padding: 11px 22px; border-radius: 99px; border: 0; cursor: pointer; background: linear-gradient(180deg, #f6d27a, #c8962f); color: #3a2405;
+    font: 700 1.1rem "Cormorant Garamond", serif; box-shadow: 0 10px 24px rgba(200,150,47,.4); }
+  .boton:active { transform: scale(.96); }
+
+  /* ---------- Contador y carta ---------- */
+  .final { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; animation: entra .9s ease; }
+  .contador { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .caja { min-width: 62px; padding: 8px 6px 6px; border-radius: 12px; text-align: center; background: rgba(255,255,255,.06); border: 1px solid rgba(242,198,109,.3); }
+  .caja b { display: block; font: 700 1.7rem/1 "Cormorant Garamond", serif; color: #f2c66d; font-variant-numeric: tabular-nums; }
+  .caja span { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; opacity: .65; }
+  .total { margin: 0; font-style: italic; opacity: .75; text-align: center; }
+  .carta { width: 100%; padding: 26px 24px 22px; border-radius: 6px; color: #3b2a1a; position: relative;
+    background: linear-gradient(180deg, #fffaf0, #f6ead2); box-shadow: 0 20px 50px rgba(0,0,0,.55); animation: entra .8s ease; }
+  .carta h2 { margin: 0 0 10px; font: 400 2.2rem/1 "Great Vibes", cursive; color: #a2552e; text-align: center; }
+  .carta p { margin: 0 0 10px; font: 500 1.35rem/1.3 "Caveat", cursive; }
+  .carta .firma { text-align: right; margin-top: 14px; }
+  .nota-boceto { margin-top: 18px; font-size: .9rem; opacity: .5; text-align: center; font-style: italic; }
+</style>
+</head>
+<body>
+<canvas id="cielo"></canvas>
+<main>
+  <h1>Nuestra constelación</h1>
+  <p class="guia" id="guia">Cada estrella es un mes juntos. Tócalas ✨</p>
+
+  <div class="lienzo" id="lienzo">
+    <svg viewBox="0 0 300 300" aria-hidden="true">
+      <path class="relleno" id="relleno"/>
+      <path class="trazo" id="trazo"/>
+      <g id="polvo"></g>
+    </svg>
+  </div>
+
+  <section class="final" id="final" hidden>
+    <p class="guia" style="opacity:1">Llevamos juntos</p>
+    <div class="contador">
+      <div class="caja"><b id="c-meses">0</b><span>meses</span></div>
+      <div class="caja"><b id="c-dias">0</b><span>días</span></div>
+      <div class="caja"><b id="c-horas">0</b><span>horas</span></div>
+      <div class="caja"><b id="c-min">0</b><span>min</span></div>
+      <div class="caja"><b id="c-seg">0</b><span>seg</span></div>
+    </div>
+    <p class="total" id="total"></p>
+    <button class="boton" id="abrir-carta">Abrir mi carta 💌</button>
+    <article class="carta" id="carta" hidden>
+      <h2>Feliz 5 meses, mi amor</h2>
+      <p>Hace cinco meses me dijiste que sí, y desde entonces cada mes ha tenido algo que quiero guardar para siempre.</p>
+      <p>Gracias por tu risa, por cuidarme, por aguantarme y por hacer que todo sea más bonito solo porque estás tú.</p>
+      <p>Si cada mes es una estrella, quiero llenar el cielo entero contigo.</p>
+      <p class="firma">Te amo 💙<br>Tu novio</p>
+    </article>
+  </section>
+
+  <p class="nota-boceto">Boceto: los recuerdos y la carta son de ejemplo, tú pones los de verdad.</p>
+</main>
+
+<div class="velo" id="velo" hidden>
+  <div class="recuerdo" role="dialog" aria-modal="true" aria-labelledby="r-mes">
+    <div class="em" id="r-em"></div>
+    <h3 class="mes" id="r-mes"></h3>
+    <p class="cuando" id="r-cuando"></p>
+    <p class="texto" id="r-texto"></p>
+    <button class="boton" id="r-cerrar">Seguir ✨</button>
+  </div>
+</div>
+
+<script>
+  /* ====== Lo que él edita ====== */
+  const INICIO = new Date(2026, 6, 8);          // 8 de julio
+  const MESES = [
+    { em: "💙", mes: "Julio",      cuando: "el comienzo",  texto: "El día que dijiste que sí. Todavía me acuerdo de lo nervioso que estaba." },
+    { em: "🌧️", mes: "Agosto",     cuando: "1 mes",        texto: "(un recuerdo de agosto: una salida, una foto, algo que dijiste)" },
+    { em: "🍿", mes: "Septiembre", cuando: "2 meses",      texto: "(un recuerdo de septiembre)" },
+    { em: "🎃", mes: "Octubre",    cuando: "3 meses",      texto: "(un recuerdo de octubre)" },
+    { em: "🍂", mes: "Noviembre",  cuando: "4 meses",      texto: "(un recuerdo de noviembre)" },
+    { em: "🎄", mes: "Diciembre",  cuando: "5 meses · hoy", texto: "Y hoy, cinco meses después, sigo eligiéndote todos los días." },
+  ];
+
+  /* ====== Corazón ====== */
+  const corazon = t => ({
+    x: 150 + 8.2 * 16 * Math.sin(t) ** 3,
+    y: 132 - 8.2 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)),
+  });
+  const pts = [];
+  for (let i = 0; i <= 240; i++) pts.push(corazon(i / 240 * Math.PI * 2));
+  const d = "M" + pts.map(p => p.x.toFixed(1) + " " + p.y.toFixed(1)).join(" L") + " Z";
+  const trazo = document.getElementById("trazo");
+  document.getElementById("relleno").setAttribute("d", d);
+  trazo.setAttribute("d", d);
+  const largo = trazo.getTotalLength();
+  trazo.style.strokeDasharray = largo;
+  trazo.style.strokeDashoffset = largo;
+
+  // Polvo de estrellas que aparece sobre el contorno al final
+  const polvo = document.getElementById("polvo");
+  for (let i = 0; i < 46; i++) {
+    const p = corazon(i / 46 * Math.PI * 2 + 0.03);
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", p.x + (Math.random() - .5) * 6);
+    c.setAttribute("cy", p.y + (Math.random() - .5) * 6);
+    c.setAttribute("r", (Math.random() * 1.1 + .5).toFixed(2));
+    c.setAttribute("class", "polvo");
+    c.style.animationDelay = (Math.random() * 2.4).toFixed(2) + "s";
+    polvo.appendChild(c);
+  }
+
+  // Seis estrellas grandes, de julio a diciembre, recorriendo el corazón
+  const T = [5.55, 4.85, 4.05, 2.24, 1.43, 0.73];
+  const lienzo = document.getElementById("lienzo");
+  const vistas = new Set();
+  const estrellas = MESES.map((m, i) => {
+    const p = corazon(T[i]);
+    const b = document.createElement("button");
+    b.className = "estrella" + (i === MESES.length - 1 ? " hoy" : "");
+    b.style.left = (p.x / 3) + "%";
+    b.style.top = (p.y / 3) + "%";
+    b.setAttribute("aria-label", m.mes);
+    b.innerHTML = '<span class="brillo"></span><span class="num">' + m.mes + "</span>";
+    b.addEventListener("click", () => abrirRecuerdo(i));
+    lienzo.appendChild(b);
+    return b;
+  });
+
+  const velo = document.getElementById("velo");
+  let ultimo = null;
+  function abrirRecuerdo(i) {
+    const m = MESES[i];
+    ultimo = estrellas[i];
+    document.getElementById("r-em").textContent = m.em;
+    document.getElementById("r-mes").textContent = m.mes;
+    document.getElementById("r-cuando").textContent = m.cuando;
+    document.getElementById("r-texto").textContent = m.texto;
+    velo.hidden = false;
+    document.getElementById("r-cerrar").focus();
+    campanita(i);
+    vistas.add(i);
+    estrellas[i].classList.add("vista");
+  }
+  function cerrarRecuerdo() {
+    velo.hidden = true;
+    if (ultimo) ultimo.focus();
+    const faltan = MESES.length - vistas.size;
+    const guia = document.getElementById("guia");
+    if (faltan > 0) guia.textContent = faltan === 1 ? "Falta una estrella…" : "Faltan " + faltan + " estrellas ✨";
+    else if (!lienzo.classList.contains("unido")) unir();
+  }
+  document.getElementById("r-cerrar").addEventListener("click", cerrarRecuerdo);
+  velo.addEventListener("click", e => { if (e.target === velo) cerrarRecuerdo(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !velo.hidden) cerrarRecuerdo(); });
+
+  function unir() {
+    lienzo.classList.add("unido");
+    const guia = document.getElementById("guia");
+    guia.textContent = "Mira lo que forman…";
+    trazo.style.transition = "stroke-dashoffset 4s ease-in-out";
+    requestAnimationFrame(() => (trazo.style.strokeDashoffset = 0));
+    [0, 1, 2, 3, 4, 5].forEach((n, k) => setTimeout(() => campanita(n), 600 + k * 600));
+    setTimeout(() => { lienzo.classList.add("lleno"); guia.textContent = "Somos nosotros 💙"; }, 4100);
+    setTimeout(() => { document.getElementById("final").hidden = false; contar(); setInterval(contar, 1000); }, 5200);
+  }
+
+  /* ====== Contador en vivo ====== */
+  function contar() {
+    const ahora = new Date();
+    let meses = (ahora.getFullYear() - INICIO.getFullYear()) * 12 + ahora.getMonth() - INICIO.getMonth();
+    let ancla = new Date(INICIO); ancla.setMonth(INICIO.getMonth() + meses);
+    if (ancla > ahora) { meses--; ancla = new Date(INICIO); ancla.setMonth(INICIO.getMonth() + meses); }
+    let r = Math.floor((ahora - ancla) / 1000);
+    const dias = Math.floor(r / 86400); r %= 86400;
+    const horas = Math.floor(r / 3600); r %= 3600;
+    const min = Math.floor(r / 60), seg = r % 60;
+    const pon = (id, v) => (document.getElementById(id).textContent = v);
+    pon("c-meses", meses); pon("c-dias", dias); pon("c-horas", horas); pon("c-min", min); pon("c-seg", seg);
+    const totalDias = Math.floor((ahora - INICIO) / 86400000);
+    pon("total", totalDias.toLocaleString("es") + " días, y contando, desde el 8 de julio");
+  }
+  document.getElementById("abrir-carta").addEventListener("click", e => {
+    e.currentTarget.hidden = true;
+    const c = document.getElementById("carta");
+    c.hidden = false;
+    c.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  /* ====== Sonido suave ====== */
+  let ac;
+  function campanita(i) {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const notas = [784, 880, 988, 1175, 1319, 1568];
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine"; o.frequency.value = notas[i % notas.length];
+      g.gain.setValueAtTime(0.0001, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.05, ac.currentTime + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 1.6);
+      o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + 1.7);
+    } catch (e) {}
+  }
+
+  /* ====== Cielo de fondo con estrellas fugaces ====== */
+  const cv = document.getElementById("cielo"), cx = cv.getContext("2d");
+  let fondo = [], fugaz = null;
+  function medir() {
+    cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
+    fondo = Array.from({ length: 140 }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: Math.random() * 1.3 * devicePixelRatio + .3, f: Math.random() * 6 }));
+  }
+  medir(); addEventListener("resize", medir);
+  function pintar(t) {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    for (const s of fondo) { cx.globalAlpha = .35 + .35 * Math.sin(t / 900 + s.f); cx.fillStyle = "#fff"; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 7); cx.fill(); }
+    if (!fugaz && Math.random() < .004) fugaz = { x: Math.random() * cv.width * .8, y: Math.random() * cv.height * .4, v: 9 * devicePixelRatio, vida: 1 };
+    if (fugaz) {
+      cx.globalAlpha = fugaz.vida; cx.strokeStyle = "#fff"; cx.lineWidth = 1.5 * devicePixelRatio;
+      cx.beginPath(); cx.moveTo(fugaz.x, fugaz.y); cx.lineTo(fugaz.x - 60 * devicePixelRatio, fugaz.y - 25 * devicePixelRatio); cx.stroke();
+      fugaz.x += fugaz.v; fugaz.y += fugaz.v * .42; fugaz.vida -= .02;
+      if (fugaz.vida <= 0) fugaz = null;
+    }
+    cx.globalAlpha = 1;
+    requestAnimationFrame(pintar);
+  }
+  requestAnimationFrame(pintar);
+</script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boceto · Día 8 · Pastel de 5 meses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 12px 48px;
+    font-family: "Cormorant Garamond", Georgia, serif; color: #fff6e6; overflow-x: hidden;
+    background: radial-gradient(ellipse at 50% 30%, #2a1f4d 0%, #120d26 60%, #07050f 100%);
+    transition: background 1.5s;
+  }
+  body.apagado { background: radial-gradient(ellipse at 50% 30%, #1a1733 0%, #0b0918 60%, #040308 100%); }
+  [hidden] { display: none !important; }
+  main { position: relative; z-index: 1; width: min(380px, 94vw); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  h1 { margin: 0; font: 400 clamp(2.1rem, 8vw, 2.9rem)/1 "Great Vibes", cursive; color: #f2c66d; text-align: center; text-shadow: 0 0 18px rgba(242,198,109,.4); }
+  .guia { margin: 0; text-align: center; font-style: italic; font-size: 1.2rem; min-height: 1.6em; }
+  .guia small { display: block; font-size: .9rem; opacity: .6; }
+  .boton { padding: 12px 24px; border-radius: 99px; border: 0; cursor: pointer; background: linear-gradient(180deg, #f6d27a, #c8962f); color: #3a2405;
+    font: 700 1.1rem "Cormorant Garamond", serif; box-shadow: 0 10px 24px rgba(200,150,47,.4); }
+  .boton.suave { background: rgba(255,255,255,.1); color: #fff6e6; box-shadow: none; border: 1px solid rgba(255,255,255,.25); font-size: 1rem; padding: 9px 18px; }
+  .boton:active { transform: scale(.96); }
+  @keyframes entra { from { opacity: 0; transform: translateY(18px) scale(.95); } }
+
+  /* ---------- Resplandor de las velas ---------- */
+  .escena { position: relative; width: 100%; height: 340px; display: flex; justify-content: center; align-items: flex-end; }
+  .halo { position: absolute; left: 50%; top: 40px; width: 360px; height: 260px; margin-left: -180px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255,190,90,.35), transparent); transition: opacity 1.2s; pointer-events: none; }
+  body.apagado .halo { opacity: 0; }
+
+  /* ---------- Pastel ---------- */
+  .pastel { position: relative; width: 250px; height: 210px; }
+  .plato { position: absolute; left: -22px; right: -22px; bottom: -8px; height: 22px; border-radius: 50%; background: linear-gradient(#f4f1f8, #b9b3c9); box-shadow: 0 10px 24px rgba(0,0,0,.5); }
+  .piso { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 14px 14px 10px 10px; }
+  .piso.abajo { bottom: 4px; width: 250px; height: 92px; background: linear-gradient(90deg, #e9a0b8, #f7c2d2 40%, #e48aa8); }
+  .piso.arriba { bottom: 92px; width: 180px; height: 72px; background: linear-gradient(90deg, #f3d6a8, #fff0d6 40%, #ecc58e); }
+  .piso::before { content: ""; position: absolute; left: -2px; right: -2px; top: -6px; height: 26px; border-radius: 14px;
+    background: #fffaf3; -webkit-mask: radial-gradient(circle at 12px 20px, #000 9px, transparent 10px) 0 6px / 24px 30px repeat-x, linear-gradient(#000 0 0) 0 0 / 100% 14px no-repeat;
+            mask: radial-gradient(circle at 12px 20px, #000 9px, transparent 10px) 0 6px / 24px 30px repeat-x, linear-gradient(#000 0 0) 0 0 / 100% 14px no-repeat; }
+  .piso .perlas { position: absolute; left: 10px; right: 10px; bottom: 10px; height: 8px; background: radial-gradient(circle, #fff 2.6px, transparent 3.4px) 0 0 / 16px 8px repeat-x; opacity: .85; }
+  .letrero { position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; font: 400 1.75rem/1 "Great Vibes", cursive; color: #8b2f4f; }
+  .piso.arriba .letrero { bottom: 18px; font-size: 1.5rem; color: #8a5a1c; }
+
+  .velas { position: absolute; left: 50%; bottom: 162px; transform: translateX(-50%); display: flex; gap: 18px; }
+  .vela { position: relative; width: 12px; height: 54px; border: 0; padding: 0; cursor: pointer; border-radius: 3px;
+    background: repeating-linear-gradient(135deg, #fff 0 6px, var(--c, #5b95ff) 6px 11px); box-shadow: inset -2px 0 0 rgba(0,0,0,.12); }
+  .vela:nth-child(2) { --c: #f2c66d; height: 60px; } .vela:nth-child(3) { --c: #e86a8e; height: 66px; } .vela:nth-child(4) { --c: #7fd1a8; height: 60px; } .vela:nth-child(5) { --c: #b08cff; }
+  .vela::before { content: ""; position: absolute; left: 5px; top: -8px; width: 2px; height: 9px; background: #3a2a1a; border-radius: 1px; }
+  .llama { position: absolute; left: 50%; top: -34px; width: 16px; height: 28px; margin-left: -8px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+    background: radial-gradient(ellipse at 50% 75%, #fff 0 18%, #ffe27a 30%, #ff9a2e 62%, rgba(255,90,20,0) 72%);
+    filter: drop-shadow(0 0 8px rgba(255,190,90,.95)); transform-origin: 50% 90%; animation: baila var(--v, .9s) ease-in-out infinite alternate; transition: opacity .25s, transform .25s; }
+  @keyframes baila { 0% { transform: rotate(-4deg) scaleY(1); } 50% { transform: rotate(3deg) scaleY(1.12); } 100% { transform: rotate(-2deg) scaleY(.94); } }
+  .vela.viento .llama { animation-duration: .12s; transform: skewX(-20deg); }
+  .vela.off .llama { opacity: 0; transform: scale(.2); animation: none; }
+  .humo { position: absolute; left: 50%; top: -20px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: rgba(220,220,235,.5); filter: blur(3px); animation: humo 1.8s ease-out forwards; pointer-events: none; }
+  @keyframes humo { to { transform: translate(var(--dx, 8px), -80px) scale(3.5); opacity: 0; } }
+
+  .mic { display: flex; align-items: center; gap: 8px; font-size: .95rem; opacity: .8; }
+  .medidor { width: 120px; height: 8px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .medidor i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #7fd1a8, #f2c66d, #e86a8e); transition: width .08s; }
+
+  /* ---------- Confeti ---------- */
+  #confeti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+
+  /* ---------- Contador + sobre + carta ---------- */
+  .final { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; animation: entra .9s ease; }
+  .contador { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .caja { min-width: 60px; padding: 8px 6px 6px; border-radius: 12px; text-align: center; background: rgba(255,255,255,.06); border: 1px solid rgba(242,198,109,.3); }
+  .caja b { display: block; font: 700 1.7rem/1 "Cormorant Garamond", serif; color: #f2c66d; font-variant-numeric: tabular-nums; }
+  .caja span { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; opacity: .65; }
+  .sobre { position: relative; width: 230px; height: 150px; border: 0; padding: 0; cursor: pointer; background: none; perspective: 600px; }
+  .sobre .cuerpo { position: absolute; inset: 0; border-radius: 6px; background: linear-gradient(160deg, #f7e7cf, #e7cfa8); box-shadow: 0 16px 34px rgba(0,0,0,.5); }
+  .sobre .cuerpo::after { content: ""; position: absolute; inset: 0; border-radius: 6px; background: linear-gradient(28deg, transparent 49.5%, rgba(150,110,60,.25) 50%, transparent 51%), linear-gradient(-28deg, transparent 49.5%, rgba(150,110,60,.25) 50%, transparent 51%); }
+  .sobre .tapa { position: absolute; left: 0; right: 0; top: 0; height: 90px; transform-origin: top; transition: transform .7s; z-index: 2;
+    background: linear-gradient(180deg, #efd9b6, #e0c294); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .sobre .sello { position: absolute; left: 50%; top: 68px; width: 40px; height: 40px; margin-left: -20px; border-radius: 50%; z-index: 3; display: grid; place-items: center; font-size: 1.1rem;
+    background: radial-gradient(circle at 35% 35%, #e05a6e, #9b1f37); box-shadow: 0 3px 6px rgba(0,0,0,.35); transition: opacity .3s; }
+  .sobre.abierto .tapa { transform: rotateX(180deg); }
+  .sobre.abierto .sello { opacity: 0; }
+  .sobre .pista { position: absolute; left: 0; right: 0; bottom: -28px; font: 600 1.15rem "Caveat", cursive; color: #f2c66d; }
+  .carta { width: 100%; padding: 26px 24px 22px; border-radius: 6px; color: #3b2a1a; background: linear-gradient(180deg, #fffaf0, #f6ead2); box-shadow: 0 20px 50px rgba(0,0,0,.55); animation: entra .8s ease; }
+  .carta h2 { margin: 0 0 10px; font: 400 2.2rem/1 "Great Vibes", cursive; color: #a2552e; text-align: center; }
+  .carta p { margin: 0 0 10px; font: 500 1.35rem/1.3 "Caveat", cursive; }
+  .carta .firma { text-align: right; margin-top: 14px; }
+  .nota-boceto { margin-top: 18px; font-size: .9rem; opacity: .5; text-align: center; font-style: italic; }
+</style>
+</head>
+<body>
+<canvas id="confeti"></canvas>
+<main>
+  <h1 id="titulo">Hoy cumplimos 5 meses</h1>
+  <p class="guia" id="guia">Te hice un pastelito 🎂<small>Antes de soplar, cierra los ojos y pide un deseo</small></p>
+
+  <div class="escena">
+    <div class="halo"></div>
+    <div class="pastel">
+      <div class="velas" id="velas">
+        <button class="vela" aria-label="Vela 1" style="--v:.8s"><span class="llama"></span></button>
+        <button class="vela" aria-label="Vela 2" style="--v:1s"><span class="llama"></span></button>
+        <button class="vela" aria-label="Vela 3" style="--v:.85s"><span class="llama"></span></button>
+        <button class="vela" aria-label="Vela 4" style="--v:1.1s"><span class="llama"></span></button>
+        <button class="vela" aria-label="Vela 5" style="--v:.95s"><span class="llama"></span></button>
+      </div>
+      <div class="piso arriba"><span class="letrero">5 meses</span></div>
+      <div class="piso abajo"><span class="letrero">te amo</span><span class="perlas"></span></div>
+      <div class="plato"></div>
+    </div>
+  </div>
+
+  <div id="paso-deseo"><button class="boton" id="ya-deseo">Ya pedí mi deseo 🤫</button></div>
+  <div id="paso-soplar" hidden style="display:flex;flex-direction:column;align-items:center;gap:10px">
+    <div class="mic" id="mic" hidden>🎤 <span class="medidor"><i id="nivel"></i></span></div>
+    <button class="boton suave" id="sin-mic">No puedo soplar, mejor las toco</button>
+  </div>
+
+  <section class="final" id="final" hidden>
+    <p class="guia">Llevamos juntos</p>
+    <div class="contador">
+      <div class="caja"><b id="c-meses">0</b><span>meses</span></div>
+      <div class="caja"><b id="c-dias">0</b><span>días</span></div>
+      <div class="caja"><b id="c-horas">0</b><span>horas</span></div>
+      <div class="caja"><b id="c-min">0</b><span>min</span></div>
+      <div class="caja"><b id="c-seg">0</b><span>seg</span></div>
+    </div>
+    <button class="sobre" id="sobre" aria-label="Abrir la carta">
+      <span class="cuerpo"></span><span class="tapa"></span><span class="sello">💙</span>
+      <span class="pista">tócalo</span>
+    </button>
+    <article class="carta" id="carta" hidden>
+      <h2>Feliz 5 meses, mi amor</h2>
+      <p>No sé qué deseo pediste, pero ojalá sea algo que yo pueda cumplirte.</p>
+      <p>El mío ya se cumplió el 8 de julio, cuando me dijiste que sí. Desde entonces cada mes contigo ha sido mejor que el anterior.</p>
+      <p>Gracias por estos cinco meses. Por muchos, muchísimos más.</p>
+      <p class="firma">Te amo 💙<br>Tu novio</p>
+    </article>
+  </section>
+
+  <p class="nota-boceto">Boceto: sopla al micrófono para apagar las velas (o tócalas). La carta es de ejemplo.</p>
+</main>
+
+<script>
+  const INICIO = new Date(2026, 6, 8);
+  const velas = [...document.querySelectorAll(".vela")];
+  const guia = document.getElementById("guia");
+  let listo = false, soplando = false;
+
+  document.getElementById("ya-deseo").addEventListener("click", async () => {
+    document.getElementById("paso-deseo").hidden = true;
+    document.getElementById("paso-soplar").hidden = false;
+    guia.innerHTML = "Ahora sopla las velas 🌬️<small>Sopla cerca del micrófono del celular</small>";
+    escuchar();
+  });
+  document.getElementById("sin-mic").addEventListener("click", () => {
+    guia.innerHTML = "Toca cada vela para apagarla 🕯️";
+    document.getElementById("sin-mic").hidden = true;
+    pararMic();
+  });
+  velas.forEach(v => v.addEventListener("click", () => {
+    if (document.getElementById("paso-soplar").hidden) return;
+    apagar(v);
+  }));
+
+  function apagar(v) {
+    if (v.classList.contains("off")) return;
+    v.classList.add("off");
+    v.classList.remove("viento");
+    for (let k = 0; k < 3; k++) {
+      const h = document.createElement("span");
+      h.className = "humo";
+      h.style.setProperty("--dx", (Math.random() * 24 - 12) + "px");
+      h.style.animationDelay = k * 0.15 + "s";
+      v.appendChild(h);
+      setTimeout(() => h.remove(), 2200);
+    }
+    soplido();
+    if (velas.every(x => x.classList.contains("off"))) terminar();
+  }
+
+  /* ====== Micrófono: detectar el soplido ====== */
+  let stream, ac, analizador, buf, raf;
+  async function escuchar() {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    } catch (e) {
+      guia.innerHTML = "Toca cada vela para apagarla 🕯️<small>(no se pudo usar el micrófono)</small>";
+      document.getElementById("sin-mic").hidden = true;
+      return;
+    }
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const fuente = ac.createMediaStreamSource(stream);
+    analizador = ac.createAnalyser();
+    analizador.fftSize = 1024;
+    buf = new Float32Array(analizador.fftSize);
+    fuente.connect(analizador);
+    document.getElementById("mic").hidden = false;
+    let fuerte = 0, ultimaApagada = 0;
+    const bucle = t => {
+      analizador.getFloatTimeDomainData(buf);
+      let s = 0; for (const x of buf) s += x * x;
+      const rms = Math.sqrt(s / buf.length);
+      document.getElementById("nivel").style.width = Math.min(100, rms * 600) + "%";
+      const encendidas = velas.filter(v => !v.classList.contains("off"));
+      const viento = rms > 0.04;
+      encendidas.forEach(v => v.classList.toggle("viento", viento));
+      fuerte = rms > 0.12 ? fuerte + 1 : Math.max(0, fuerte - 1);
+      // Un soplido sostenido apaga una vela cada ~180 ms
+      if (fuerte > 6 && t - ultimaApagada > 180 && encendidas.length) {
+        apagar(encendidas[Math.floor(Math.random() * encendidas.length)]);
+        ultimaApagada = t;
+      }
+      if (encendidas.length) raf = requestAnimationFrame(bucle);
+    };
+    raf = requestAnimationFrame(bucle);
+  }
+  function pararMic() {
+    cancelAnimationFrame(raf);
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    document.getElementById("mic").hidden = true;
+  }
+
+  function terminar() {
+    if (listo) return; listo = true;
+    pararMic();
+    document.getElementById("paso-soplar").hidden = true;
+    document.body.classList.add("apagado");
+    guia.innerHTML = "";
+    setTimeout(() => {
+      document.getElementById("titulo").textContent = "¡Feliz 5 meses!";
+      guia.innerHTML = "Que se te cumpla 💙";
+      confeti();
+      melodia();
+    }, 900);
+    setTimeout(() => {
+      document.getElementById("final").hidden = false;
+      contar(); setInterval(contar, 1000);
+      document.getElementById("final").scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 2600);
+  }
+
+  document.getElementById("sobre").addEventListener("click", e => {
+    const s = e.currentTarget;
+    if (s.classList.contains("abierto")) return;
+    s.classList.add("abierto");
+    setTimeout(() => {
+      s.hidden = true;
+      const c = document.getElementById("carta");
+      c.hidden = false;
+      c.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 750);
+  });
+
+  function contar() {
+    const ahora = new Date();
+    let meses = (ahora.getFullYear() - INICIO.getFullYear()) * 12 + ahora.getMonth() - INICIO.getMonth();
+    let ancla = new Date(INICIO); ancla.setMonth(INICIO.getMonth() + meses);
+    if (ancla > ahora) { meses--; ancla = new Date(INICIO); ancla.setMonth(INICIO.getMonth() + meses); }
+    let r = Math.floor((ahora - ancla) / 1000);
+    const dias = Math.floor(r / 86400); r %= 86400;
+    const horas = Math.floor(r / 3600); r %= 3600;
+    const pon = (id, v) => (document.getElementById(id).textContent = v);
+    pon("c-meses", meses); pon("c-dias", dias); pon("c-horas", horas); pon("c-min", Math.floor(r / 60)); pon("c-seg", r % 60);
+  }
+
+  /* ====== Sonidos ====== */
+  function tono(f, cuando, dur, vol = 0.04) {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine"; o.frequency.value = f;
+    const t = ac.currentTime + cuando;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function soplido() { try { tono(220 + Math.random() * 60, 0, 0.25, 0.015); } catch (e) {} }
+  function melodia() {
+    // Arpegio suave de campanitas
+    try { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tono(f, i * 0.16, 1.2, 0.035)); } catch (e) {}
+  }
+
+  /* ====== Confeti ====== */
+  function confeti() {
+    const cv = document.getElementById("confeti"), cx = cv.getContext("2d");
+    const dpr = devicePixelRatio || 1;
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+    const colores = ["#f2c66d", "#e86a8e", "#5b95ff", "#7fd1a8", "#b08cff", "#fff"];
+    const ps = Array.from({ length: 160 }, () => ({
+      x: cv.width / 2 + (Math.random() - .5) * 60 * dpr, y: cv.height * .45,
+      vx: (Math.random() - .5) * 14 * dpr, vy: (-Math.random() * 14 - 6) * dpr,
+      w: (Math.random() * 6 + 4) * dpr, h: (Math.random() * 4 + 3) * dpr, a: Math.random() * 6, va: (Math.random() - .5) * .3,
+      c: colores[Math.floor(Math.random() * colores.length)], corazon: Math.random() < .25,
+    }));
+    let vida = 0;
+    (function paso() {
+      cx.clearRect(0, 0, cv.width, cv.height);
+      for (const p of ps) {
+        p.vy += .32 * dpr; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c;
+        if (p.corazon) { cx.font = 14 * dpr + "px serif"; cx.fillText("💙", -7 * dpr, 7 * dpr); }
+        else cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cx.restore();
+      }
+      if (++vida < 260) requestAnimationFrame(paso); else cx.clearRect(0, 0, cv.width, cv.height);
+    })();
+  }
+</script>
+</body>
+</html>

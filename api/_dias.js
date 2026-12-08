@@ -11,6 +11,7 @@
 //  tipo: "tiquete"  -> una impresora imprime un tiquete de pedido (tienda, items, total, estado, sello, pista)
 //  tipo: "radio"    -> sintoniza una frecuencia, pasa por emisoras y gana un concurso (frecuencia, emisoras, preguntas, vale)
 //  tipo: "basket"   -> uno contra uno: encestar más canastas que tu récord a tiempo (record, segundos, frases, vale)
+//  tipo: "pastel"   -> aniversario: pide un deseo y sopla las velitas; contador en vivo y carta (desde, letrero, carta{titulo,parrafos,firma})
 //
 //  Opcionales en cualquier día:
 //    foto:   "dia5.jpg"            (guarda la imagen en la carpeta privado/fotos)
@@ -56,7 +57,20 @@ export const DIAS = [
     frases: { 1: "¡Eso, mi amor! 🔥", 3: "Ufff, qué puntería 😳", 5: "Ya me estás asustando…", 7: "Ya casi me alcanzas 😬", 8: "¡Empate! Una más y me ganas…" },
     vale: { emoji: "🏀", titulo: "Revancha en tiros de basket", texto: "Quiero mi revancha de basket. Esta vez no me vas a ganar 😤🏀 (y si me ganas otra vez, me debes un beso).",
       valido: "VÁLIDO: CUANDO TÚ QUIERAS", firma: "Con amor, tu novio" } },
-  { tipo: "vale",    titulo: "Vale por una noche de película", texto: "Tú eliges la película, yo pongo las palomitas.", pausado: true },
+  // Día 8: cumplimos 4 años y 5 meses. Pide un deseo y sopla las velitas (una grande por año, una chiquita por mes)
+  { tipo: "pastel", titulo: "Hoy cumplimos 4 años y 5 meses", desde: "2022-07-08", letrero: "53 meses",
+    carta: {
+      titulo: "Feliz aniversario, mi amor",
+      parrafos: [
+        "Wow, hoy ya son 4 añitos y 5 meses mi amor, ¿puedes creerlo? ¡¡Qué emoción en serio!! 😁",
+        "A veces me pongo a pensar en todo lo que hemos vivido juntos preciosa, en cómo ha pasado el tiempo y en todas las cosas que hemos compartido. Hemos tenido momentos preciosos, días difíciles, risas, momentos de solo nosotros, aprendizajes y experiencias que poco a poco han ido construyendo nuestra historia. Y si hay algo que tengo claro, es que no cambiaría nada porque te amo un poquito mucho y quiero seguir contigo mi amor, quiero que sigas siendo tú, quiero que sepas que sigo eligiéndote, que sigo enamorándome de ti y que, incluso después de todo este tiempo, todavía me pongo nervioso a veces 😅 por un beso, un abrazo, una caricia, una mirada.",
+        "Gracias por permitirme formar parte de tu vida, por cada abrazo, cada beso, cada sonrisa y hasta por cada momento que contigo lo haces todo increíble, especial. Me encanta saber, pensar en lo afortunado que soy, que entre tantas personas en el mundo, tengo la suerte de caminar de tu mano y tú de la mía con la ayuda de Diosito.",
+        "Quiero seguir creciendo a tu lado, aprendiendo a amarte mejor, cuidándote, apoyándote y recordándote todos los días lo importante que eres para mí.",
+        "¡Felices 4 añitos y 5 meses mi amor!",
+        "Te amo un poquito mucho, ¡te amo con todo mi corazón mi princesa hermosa! 😘❤️",
+      ],
+      firma: "Con todo mi amor,\nIgnacio",
+    } },
   { tipo: "fisico",  titulo: "Un momento calentito", texto: "Busca el paquete número 9. Pista: cerca de las tazas.", pausado: true },
   { tipo: "digital", titulo: "Una playlist para ti", texto: "Canciones que me recuerdan a nosotros.", enlace: "https://open.spotify.com/", boton: "Abrir playlist", pausado: true },
   { tipo: "digital", titulo: "Donde todo empezó", texto: "El lugar donde nos conocimos.", enlace: "https://maps.google.com/", boton: "Ver en el mapa", pausado: true },
