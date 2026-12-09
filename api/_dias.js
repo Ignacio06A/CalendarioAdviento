@@ -11,6 +11,7 @@
 //  tipo: "tiquete"  -> una impresora imprime un tiquete de pedido (tienda, items, total, estado, sello, pista)
 //  tipo: "radio"    -> sintoniza una frecuencia, pasa por emisoras y gana un concurso (frecuencia, emisoras, preguntas, vale)
 //  tipo: "basket"   -> uno contra uno: encestar más canastas que tu récord a tiempo (record, segundos, frases, vale)
+//  tipo: "garra"    -> máquina de peluches: atrapa cápsulas con mensajes y al final la dorada con el vale (capsulas, vale; {n} = intentos)
 //  tipo: "pastel"   -> aniversario: pide un deseo y sopla las velitas; contador en vivo y carta (desde, letrero, carta{titulo,parrafos,firma})
 //
 //  Opcionales en cualquier día:
@@ -71,7 +72,19 @@ export const DIAS = [
       ],
       firma: "Con todo mi amor,\nIgnacio",
     } },
-  { tipo: "fisico",  titulo: "Un momento calentito", texto: "Busca el paquete número 9. Pista: cerca de las tazas.", pausado: true },
+  // Día 9: la máquina de la garra. Saca cápsulas con cosas que amo de ella y al final la dorada con el vale
+  { tipo: "garra", titulo: "La máquina de los te amo",
+    capsulas: [
+      { em: "😊", c: "#5b95ff", tag: "UNA COSA QUE AMO DE TI", txt: "Tu risa, que me arregla cualquier día" },
+      { em: "🍀", c: "#5ee0a0", tag: "UNA COSA QUE AMO DE TI", txt: "Que me cuidas, me apoyas y contigo me siento siempre muy afortunado" },
+      { em: "🌙", c: "#b48bff", tag: "UNA COSA QUE AMO DE TI", txt: "Que eres lo último en lo que pienso antes de dormir" },
+      { em: "📅", c: "#ff8fa3", tag: "UN RECUERDO",            txt: "8 de julio de 2022: el día que dijiste que sí 💙" },
+      { em: "🪙", c: "#ffb35b", tag: "FICHA EXTRA",            txt: "Esta no sirve para nada, solo quería decirte que te amo" },
+      { em: "🧸", c: "#c98b5e", tag: "GARANTÍA",               txt: "Si la garra no te da un peluche, el peluche soy yo" },
+    ],
+    // {n} = cuántas veces soltó la garra hasta ganar
+    vale: { emoji: "😘", titulo: "Vale por {n} besos", texto: "Uno por cada intento que te costó sacar los premios de la máquina. Se cobran todos juntos o de a poquito, como tú quieras 😏",
+      valido: "VÁLIDO: CUANDO TÚ QUIERAS", firma: "Con amor, tu novio" } },
   { tipo: "digital", titulo: "Una playlist para ti", texto: "Canciones que me recuerdan a nosotros.", enlace: "https://open.spotify.com/", boton: "Abrir playlist", pausado: true },
   { tipo: "digital", titulo: "Donde todo empezó", texto: "El lugar donde nos conocimos.", enlace: "https://maps.google.com/", boton: "Ver en el mapa", pausado: true },
   { tipo: "fisico",  titulo: "Foto impresa", texto: "Busca el paquete número 12. Pista: dentro de un libro.", pausado: true },

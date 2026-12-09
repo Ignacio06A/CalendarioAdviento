@@ -578,6 +578,50 @@
   .pt-deseo-ok { margin:6px 0 0; font:700 1.5rem "Caveat", cursive; color:#f2c66d; }
   .pt-otra { margin-top:4px; padding:8px 18px; border-radius:99px; border:1px solid rgba(242,198,109,.6); background:transparent; color:var(--oro); font:700 1rem "Cormorant Garamond", serif; cursor:pointer; }
 
+  /* ---------- Máquina de la garra ---------- */
+  .gr-velo { position:fixed; inset:0; z-index:56; overflow-y:auto; overscroll-behavior:contain; padding:56px 12px 48px;
+    background:radial-gradient(ellipse at 50% 0%, rgba(29,47,107,.97), rgba(5,9,22,.99) 75%); animation:fundido .4s; }
+  .gr-velo[hidden], .gr-velo [hidden] { display:none !important; }
+  .gr-main { display:flex; flex-direction:column; align-items:center; gap:12px; width:min(380px, 94vw); margin:0 auto; }
+  .gr-x { position:fixed; top:12px; right:14px; z-index:3; width:42px; height:42px; border:0; border-radius:50%; background:rgba(255,255,255,.12); color:#fff; font-size:1.6rem; line-height:1; cursor:pointer; }
+  .gr-x:focus-visible, .gr-velo button:focus-visible { outline:3px solid var(--oro2); outline-offset:3px; }
+  .gr-luces { position:absolute; inset:-7px; border-radius:26px; pointer-events:none; padding:7px;
+    background:radial-gradient(circle, #ffe08a 2.5px, transparent 3.5px) 0 0 / 18px 18px;
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
+    animation:gr-titila 1s steps(2) infinite; }
+  @keyframes gr-titila { 50% { filter:brightness(.55); } }
+  .gr-maq { position:relative; width:100%; padding:12px; border-radius:22px; background:linear-gradient(160deg, #3b6fe0, #1b3f9c); box-shadow:0 24px 50px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.3); }
+  .gr-cartel { text-align:center; font:400 1.6rem/1 "Great Vibes", cursive; color:#fff3cf; margin:2px 0 8px; text-shadow:0 0 10px rgba(255,220,140,.8); }
+  .gr-vidrio { position:relative; height:330px; border-radius:14px; overflow:hidden;
+    background:linear-gradient(180deg, rgba(160,200,255,.18), rgba(30,50,110,.55)), linear-gradient(180deg, #16244f, #0c1530);
+    box-shadow:inset 0 0 0 3px rgba(255,255,255,.25), inset 0 10px 30px rgba(0,0,0,.4); }
+  .gr-vidrio::after { content:""; position:absolute; inset:0; background:linear-gradient(115deg, rgba(255,255,255,.12) 0 18%, transparent 18% 100%); pointer-events:none; z-index:4; }
+  .gr-riel { position:absolute; left:0; right:0; top:0; height:10px; background:linear-gradient(#c9ccd6, #8b90a0); }
+  .gr-garra { position:absolute; top:6px; left:50%; width:0; z-index:3; }
+  .gr-cable { position:absolute; left:-1.5px; top:0; width:3px; height:24px; background:#c9ccd6; transition:height .9s ease-in-out; }
+  .gr-cabeza { position:absolute; left:-22px; width:44px; height:36px; transition:top .9s ease-in-out; top:24px; }
+  .gr-cabeza::before { content:""; position:absolute; left:8px; right:8px; top:0; height:14px; border-radius:6px 6px 3px 3px; background:linear-gradient(#e6e8ee, #9aa0b2); }
+  .gr-dedo { position:absolute; top:10px; width:6px; height:26px; border-radius:3px; background:#b9bdca; transform-origin:top center; transition:transform .35s; }
+  .gr-dedo.gr-i { left:6px; transform:rotate(22deg); } .gr-dedo.gr-d { right:6px; transform:rotate(-22deg); }
+  .gr-garra.gr-abierta .gr-i { transform:rotate(38deg); } .gr-garra.gr-abierta .gr-d { transform:rotate(-38deg); }
+  .gr-garra.gr-cerrada .gr-i { transform:rotate(8deg); } .gr-garra.gr-cerrada .gr-d { transform:rotate(-8deg); }
+  .gr-agarre { position:absolute; left:-25px; top:30px; width:50px; height:50px; }
+  .gr-capsula { position:absolute; width:50px; height:50px; margin-left:-25px; bottom:14px; border-radius:50%; display:grid; place-items:center; font-size:1.5rem;
+    background:linear-gradient(180deg, var(--c, #5b95ff) 0 50%, #f4f6fb 50%); box-shadow:inset 0 -4px 8px rgba(0,0,0,.2), inset 0 3px 6px rgba(255,255,255,.5), 0 4px 8px rgba(0,0,0,.35); }
+  .gr-capsula.gr-oro { --c:#f2c66d; animation:gr-brilla 1.4s ease-in-out infinite; }
+  @keyframes gr-brilla { 50% { box-shadow:inset 0 -4px 8px rgba(0,0,0,.2), 0 0 22px 6px rgba(242,198,109,.85); } }
+  .gr-agarre .gr-capsula { position:relative; left:0; bottom:auto; margin:0; }
+  .gr-salida { position:absolute; left:0; bottom:0; width:66px; height:82px; border-top-right-radius:10px; background:rgba(0,0,0,.35); border:2px solid rgba(255,255,255,.25); border-left:0; border-bottom:0; }
+  .gr-salida::after { content:"PREMIO"; position:absolute; bottom:6px; left:0; right:0; text-align:center; font:700 .6rem "Courier Prime", monospace; letter-spacing:.1em; color:#ffe08a; }
+  .gr-panel { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; }
+  .gr-led { flex:1; height:46px; border-radius:8px; background:#071a10; color:#5ee0a0; font:700 .8rem/1.2 "Courier Prime", monospace; display:grid; place-items:center; text-align:center;
+    box-shadow:inset 0 0 8px rgba(0,0,0,.8); text-shadow:0 0 6px rgba(94,224,160,.7); padding:0 6px; }
+  .gr-soltar { flex:none; width:86px; height:86px; border-radius:50%; border:0; cursor:pointer; font:700 1rem "Cormorant Garamond", serif; color:#fff;
+    background:radial-gradient(circle at 40% 35%, #ff7a6b, #c41f2c 70%); box-shadow:0 8px 0 #7c1018, 0 14px 24px rgba(0,0,0,.45); }
+  .gr-soltar:active:not(:disabled) { transform:translateY(5px); box-shadow:0 3px 0 #7c1018, 0 6px 12px rgba(0,0,0,.4); }
+  .gr-soltar:disabled { filter:grayscale(.6); cursor:default; }
+  .gr-aviso-txt { min-height:1.6em; margin:0; text-align:center; font-size:1.15rem; font-style:italic; color:#fff6e6; }
+
   /* ---------- Rasca y gana (vales) ---------- */
   .cupon-sombra { filter:drop-shadow(0 22px 34px rgba(0,0,0,.55)); margin:26px auto 22px; animation:cupon-entra .8s cubic-bezier(.2,1.3,.4,1); }
   @keyframes cupon-entra { from { opacity:0; transform:translateY(34px) rotate(-3deg) scale(.88); } }
@@ -1320,6 +1364,47 @@
     </section>
   </div>
 </div>
+<div class="gr-velo" id="gr-velo" role="dialog" aria-modal="true" aria-label="La máquina de los te amo" hidden>
+  <button class="gr-x" id="gr-x" aria-label="Cerrar">×</button>
+  <div class="gr-main">
+    <section class="bk-final" id="gr-juego" style="animation:none">
+      <p class="bk-titulo" id="gr-titulo"></p>
+      <div class="gr-maq">
+        <div class="gr-luces"></div>
+        <div class="gr-cartel">Atrapa un “te amo”</div>
+        <div class="gr-vidrio" id="gr-vidrio">
+          <div class="gr-riel"></div>
+          <div class="gr-salida"></div>
+          <div class="gr-garra gr-abierta" id="gr-garra">
+            <div class="gr-cable" id="gr-cable"></div>
+            <div class="gr-cabeza" id="gr-cabeza"><div class="gr-dedo gr-i"></div><div class="gr-dedo gr-d"></div><div class="gr-agarre" id="gr-agarre"></div></div>
+          </div>
+        </div>
+        <div class="gr-panel">
+          <div class="gr-led" id="gr-led"></div>
+          <button class="gr-soltar" id="gr-soltar">¡SOLTAR!</button>
+        </div>
+      </div>
+      <p class="gr-aviso-txt" id="gr-aviso-txt" aria-live="polite"></p>
+    </section>
+    <section class="bk-final" id="gr-fin" hidden>
+      <p class="bk-titulo">¡Ganaste el premio mayor! 🏆<small>Guárdalo bien, se canjea conmigo</small></p>
+      <div class="bk-vale">
+        <div class="bk-sello" id="gr-sello">GANADO ✓</div>
+        <div class="bk-vale-sup">★ PREMIO MAYOR · VALE POR ★</div>
+        <div class="bk-vale-em" id="gr-vale-em"></div>
+        <div class="bk-vale-titulo" id="gr-vale-titulo"></div>
+        <p class="bk-vale-txt" id="gr-vale-txt"></p>
+        <div class="bk-vale-pie"><span id="gr-vale-valido"></span><span id="gr-vale-num"></span></div>
+        <div class="bk-vale-firma" id="gr-vale-firma"></div>
+      </div>
+      <button class="bk-otra" id="gr-otra">↺ Jugar otra vez</button>
+    </section>
+  </div>
+  <div class="bk-aviso" id="gr-revela" hidden>
+    <div class="bk-aviso-carta"><div id="gr-revela-em"></div><small class="bk-vale-sup" id="gr-revela-tag"></small><p id="gr-revela-txt"></p><button class="bk-boton" id="gr-revela-ok"></button></div>
+  </div>
+</div>
 <div class="rd-velo" id="rd-velo" role="dialog" aria-modal="true" aria-label="Radio Nosotros" hidden>
   <button class="rd-x" id="rd-x" aria-label="Cerrar">×</button>
   <div class="rd-main">
@@ -1520,6 +1605,8 @@
     pastel: { etiqueta: "Nuestro aniversario", icono: svg(
       '<path d="M4 20h16M5 20v-6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v6"/><path d="M5 16.5c1.2 1 2.3 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0"/>' +
       '<path d="M8 13V9M12 13V9M16 13V9"/><path d="M8 7.2c-.7-.6-.4-1.6 0-2.2.4.6.7 1.6 0 2.2zM12 7.2c-.7-.6-.4-1.6 0-2.2.4.6.7 1.6 0 2.2zM16 7.2c-.7-.6-.4-1.6 0-2.2.4.6.7 1.6 0 2.2z"/>') },
+    garra: { etiqueta: "La máquina de los te amo", icono: svg(
+      '<path d="M3 3h18M12 3v6"/><path d="M8.5 9h7l-1 2h-5z"/><path d="M9.5 11 7 15.5l1.5 1.5M14.5 11l2.5 4.5-1.5 1.5"/><circle cx="12" cy="18.5" r="2.5"/>') },
     tiquete: { etiqueta: "Pedido especial", icono: svg(
       '<path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 11h6M9 14h4"/>') },
     sticker: { etiqueta: "Mensaje misterioso", icono: svg(
@@ -1735,6 +1822,7 @@
       else if (tipo === "radio") abrirRadio(n, primera);
       else if (tipo === "basket") abrirBasket(n, primera);
       else if (tipo === "pastel") abrirPastel(n, primera);
+      else if (tipo === "garra") abrirGarra(n, primera);
       else if (primera && tipo === "fisico") desenvolver(n);
       else if (primera && tipo === "vale") rascar(n);
       else mostrar(n, !yaAbierta);
@@ -2634,7 +2722,11 @@
     ptMostrarFinal();
     setTimeout(() => $("pt-final").scrollIntoView({ behavior: "smooth", block: "start" }), 50);
   }
-  $("pt-deseo-secreto").onclick = () => { $("pt-deseo").hidden = true; ptSeguir(); };
+  $("pt-deseo-secreto").onclick = () => {
+    // También te queda guardado que prefirió no contártelo
+    fetch(conClave("/api/pastel"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ dia: pt.dia, secreto: true }) }).catch(() => {});
+    $("pt-deseo").hidden = true; ptSeguir();
+  };
   $("pt-deseo-enviar").onclick = async () => {
     const txt = $("pt-deseo-txt").value.trim();
     if (!txt) { $("pt-deseo-txt").focus(); return; }
@@ -2709,6 +2801,196 @@
   }
   $("pt-x").onclick = cerrarPastel;
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("pt-velo").hidden) cerrarPastel(); });
+
+  /* ---------- Máquina de la garra: atrapa cápsulas con "te amo" y al final la dorada con el vale ---------- */
+  const gr = { dia: 0, corrida: 0, x: 50, dir: 1, ocupada: false, capsulas: [], abiertas: 0, intentos: 0, soltadas: 0, raf: 0, audio: null };
+  const grEspera = (ms) => new Promise((r) => setTimeout(r, ms));
+  const grDia = () => DATOS[gr.dia] || {};
+  const grLista = () => (grDia().capsulas || []).slice(0, 7);
+  const grLlaveBesos = () => "adviento-garra-besos-" + gr.dia;
+  const GR_X_MIN = 24, GR_X_MAX = 90, GR_ABAJO = [30, 47, 64, 81], GR_ARRIBA = [38.5, 72.5, 55.5], GR_FILA = 41;
+  const GR_TITULO = "La máquina de los te amo 🧸<small>Toca el botón rojo cuando la garra esté encima de una cápsula</small>";
+
+  function grNota(fr, t0, dur, vol = .1, tipo = "triangle") {
+    try {
+      gr.audio = gr.audio || new (window.AudioContext || window.webkitAudioContext)(); gr.audio.resume();
+      const a = gr.audio, t = a.currentTime + t0, o = a.createOscillator(), g = a.createGain();
+      o.type = tipo; o.frequency.value = fr;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .05);
+    } catch {}
+  }
+  // Mientras la garra se mueve: campanitas suaves
+  function grMotor(dur) {
+    const esc = [1047, 1175, 1319, 1568, 1760], n = Math.max(3, Math.round(dur / .18));
+    for (let k = 0; k < n; k++) grNota(esc[k % esc.length], k * dur / n, .35, .025, "sine");
+  }
+  const grClic = () => grNota(1319, 0, .12, .05, "sine");
+  const grGolpe = () => { grNota(120, 0, .2, .2, "sine"); grNota(80, .05, .25, .15, "sine"); };
+  const grPremio = () => [784, 988, 1175, 1568].forEach((f, i) => grNota(f, i * .09, .5, .09));
+  const grFallo = () => { grNota(392, 0, .25, .08); grNota(311, .22, .4, .08); };
+  const grFanfarria = () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => grNota(f, i * .12, .6, .08));
+
+  function grRevelar(em, tag, txt, boton) {
+    return new Promise((res) => {
+      $("gr-revela-em").textContent = em; $("gr-revela-tag").textContent = tag; $("gr-revela-txt").textContent = txt;
+      $("gr-revela-ok").textContent = boton; $("gr-revela").hidden = false; $("gr-revela-ok").focus();
+      $("gr-revela-ok").onclick = () => { $("gr-revela").hidden = true; $("gr-soltar").focus(); res(); };
+    });
+  }
+  function grLed() { $("gr-led").innerHTML = "FICHAS: ∞<br>PREMIOS: " + gr.abiertas + "/" + grLista().length; }
+  // Huecos: fila 0 = abajo, fila 1 = encima (entre dos de abajo)
+  function grHuecos(n) {
+    if (n <= 4) return [[56], [40, 70], [32, 54, 76], GR_ABAJO][n - 1].map((x) => ({ x, fila: 0 }));
+    return [...GR_ARRIBA.slice(0, n - 4).map((x) => ({ x, fila: 1 })), ...GR_ABAJO.map((x) => ({ x, fila: 0 }))];
+  }
+  const grFondo = (c) => 14 + (c.fila || 0) * GR_FILA;
+  // Una cápsula de abajo no se puede sacar mientras tenga otra encima
+  const grLibre = (c) => !gr.capsulas.some((o) => (o.fila || 0) > (c.fila || 0) && Math.abs(o.x - c.x) < 12);
+  function grPoner(c) {
+    const el = document.createElement("div"); el.className = "gr-capsula" + (c.oro ? " gr-oro" : ""); el.style.setProperty("--c", c.c || "#5b95ff");
+    el.style.left = c.x + "%"; el.style.bottom = grFondo(c) + "px"; el.textContent = c.em; c.el = el; $("gr-vidrio").appendChild(el);
+  }
+  function grCrear() {
+    $("gr-vidrio").querySelectorAll(".gr-capsula").forEach((c) => c.remove());
+    const lista = grLista(); if (!lista.length) return;
+    const hs = grHuecos(lista.length);
+    gr.capsulas = lista.map((c, i) => ({ ...c, ...hs[i] }));
+    [...gr.capsulas].sort((p, q) => p.fila - q.fila).forEach(grPoner);
+  }
+  function grMover() {
+    if (!gr.ocupada) {
+      gr.x += gr.dir * 0.42;
+      if (gr.x > GR_X_MAX) { gr.x = GR_X_MAX; gr.dir = -1; }
+      if (gr.x < GR_X_MIN) { gr.x = GR_X_MIN; gr.dir = 1; }
+      $("gr-garra").style.left = gr.x + "%";
+    }
+    gr.raf = requestAnimationFrame(grMover);
+  }
+  function grLiberar() { $("gr-garra").classList.replace("gr-cerrada", "gr-abierta"); $("gr-garra").style.transition = ""; $("gr-soltar").disabled = false; gr.ocupada = false; }
+
+  async function grSoltar() {
+    if (gr.ocupada) return;
+    const id = gr.corrida, g = $("gr-garra");
+    gr.ocupada = true; gr.soltadas++; $("gr-soltar").disabled = true; $("gr-aviso-txt").textContent = "";
+    // ¿Hay una cápsula debajo? (margen generoso para que sea fácil)
+    let blanco = null, mejor = 99;
+    for (const c of gr.capsulas.filter(grLibre)) { const d = Math.abs(c.x - gr.x); if (d < mejor) { mejor = d; blanco = c; } }
+    if (mejor > 10) blanco = null;
+    if (blanco) { gr.x = blanco.x; g.style.transition = "left .25s"; g.style.left = gr.x + "%"; await grEspera(260); g.style.transition = ""; }
+    const hondo = 238 - (blanco ? (blanco.fila || 0) * GR_FILA : 0) + "px";
+    grMotor(.9); $("gr-cable").style.height = hondo; $("gr-cabeza").style.top = hondo;
+    await grEspera(950); if (id !== gr.corrida) return;
+    g.classList.replace("gr-abierta", "gr-cerrada"); grClic(); vibrar(15);
+    await grEspera(350); if (id !== gr.corrida) return;
+    if (blanco) { $("gr-agarre").appendChild(blanco.el); blanco.el.style.left = ""; blanco.el.style.bottom = ""; }
+    grMotor(.9); $("gr-cable").style.height = "24px"; $("gr-cabeza").style.top = "24px";
+    await grEspera(950); if (id !== gr.corrida) return;
+    if (!blanco) { grFallo(); $("gr-aviso-txt").textContent = "Casi… ¡otra vez! 🙈"; grLiberar(); return; }
+
+    gr.intentos++;
+    // La broma: la primera vez se le resbala, como en las máquinas de verdad
+    if (grDia().resbala !== false && gr.intentos === 1 && !blanco.oro) {
+      await grEspera(250);
+      g.classList.replace("gr-cerrada", "gr-abierta");
+      blanco.el.style.left = blanco.x + "%"; blanco.el.style.bottom = grFondo(blanco) + "px"; $("gr-vidrio").appendChild(blanco.el);
+      blanco.el.animate([{ bottom: "220px" }, { bottom: grFondo(blanco) + "px" }], { duration: 480, easing: "cubic-bezier(.5,0,1,1)" });
+      await grEspera(490); grGolpe(); vibrar(20); grFallo();
+      $("gr-aviso-txt").textContent = "¡Uy! Se le resbaló… estas máquinas siempre están arregladas 😏 Intenta otra vez";
+      grLiberar(); return;
+    }
+    gr.capsulas = gr.capsulas.filter((c) => c !== blanco);
+
+    // Llevarla a la salida
+    grMotor(.8); g.style.transition = "left .8s ease-in-out"; g.style.left = "9%";
+    await grEspera(850); if (id !== gr.corrida) return;
+    g.classList.replace("gr-cerrada", "gr-abierta");
+    blanco.el.remove();
+    const caida = document.createElement("div"); caida.className = "gr-capsula" + (blanco.oro ? " gr-oro" : ""); caida.style.setProperty("--c", blanco.c || "#5b95ff");
+    caida.style.left = "9%"; caida.style.bottom = "auto"; caida.style.top = "80px"; caida.textContent = blanco.em;
+    $("gr-vidrio").appendChild(caida);
+    caida.animate([{ top: "80px" }, { top: "282px" }], { duration: 420, easing: "cubic-bezier(.5,0,1,1)", fill: "forwards" });
+    await grEspera(430); grGolpe(); vibrar(25);
+    await grEspera(350); caida.remove();
+    if (id !== gr.corrida) return;
+    g.style.transition = ""; gr.x = 9;
+
+    if (blanco.oro) { await grGanar(id); return; }
+
+    grPremio();
+    gr.abiertas++; grLed();
+    const total = grLista().length, ultima = gr.abiertas === total;
+    await grRevelar(blanco.em, (blanco.tag || "") + " · " + gr.abiertas + "/" + total, blanco.txt || "", ultima ? "¿Y eso que brilla? ✨" : "Seguir jugando");
+    if (id !== gr.corrida) return;
+    // Cuando ya abrió todas, cae la cápsula dorada con el premio mayor
+    if (ultima) {
+      const oro = { em: "🏆", c: "#f2c66d", oro: true, x: 60 };
+      grPoner(oro); gr.capsulas.push(oro);
+      oro.el.animate([{ transform: "translateY(-260px)" }, { transform: "none" }], { duration: 700, easing: "cubic-bezier(.3,1.4,.5,1)" });
+      grNota(1568, .3, .6, .08);
+      $("gr-titulo").innerHTML = "¡Apareció el premio mayor! ✨<small>Atrapa la cápsula dorada</small>";
+      $("gr-led").innerHTML = "★ PREMIO MAYOR ★<br>¡ATRÁPALO!";
+    }
+    grLiberar();
+  }
+  $("gr-soltar").onclick = grSoltar;
+
+  // El vale: "{n}" se cambia por los intentos que le costó (un beso por cada uno)
+  function grVale(besos) {
+    const v = grDia().vale || {}, n = besos || 0, pon = (t) => String(t || "").split("{n}").join(n);
+    $("gr-juego").hidden = true; $("gr-fin").hidden = false;
+    $("gr-vale-em").textContent = v.emoji || "🏆"; $("gr-vale-titulo").textContent = pon(v.titulo); $("gr-vale-txt").textContent = pon(v.texto);
+    $("gr-vale-valido").textContent = v.valido || "VÁLIDO: CUANDO TÚ QUIERAS"; $("gr-vale-firma").textContent = v.firma || "";
+    $("gr-vale-num").textContent = "N.º " + String(gr.dia).padStart(3, "0");
+  }
+  async function grGanar(id) {
+    grFanfarria(); confeti(); vibrar([40, 30, 60]);
+    try { localStorage.setItem(grLlaveBesos(), String(gr.soltadas)); } catch {}
+    // Cada partida ganada se guarda para ti en el Taller (ella no ve esta lista)
+    fetch(conClave("/api/garra"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ dia: gr.dia, besos: gr.soltadas }) }).catch(() => {});
+    await grRevelar("🏆", "★ ¡PREMIO MAYOR! ★", "Dentro de la cápsula dorada hay algo para ti…", "Abrir mi premio 🎁");
+    if (id !== gr.corrida) return;
+    grVale(gr.soltadas);
+    const s = $("gr-sello"); s.className = "bk-sello";
+    $("gr-velo").scrollTo({ top: 0, behavior: "smooth" }); $("gr-otra").focus();
+    await grEspera(900); if (id !== gr.corrida) return;
+    s.classList.add("bk-pum"); grGolpe(); vibrar(30); confeti(); sonido("campanas");
+  }
+
+  function grReiniciar() {
+    gr.corrida++;
+    Object.assign(gr, { ocupada: false, abiertas: 0, intentos: 0, soltadas: 0, x: 50, dir: 1 });
+    $("gr-revela").hidden = true; $("gr-juego").hidden = false; $("gr-fin").hidden = true; $("gr-sello").className = "bk-sello";
+    const g = $("gr-garra"); g.className = "gr-garra gr-abierta"; g.style.transition = ""; g.style.left = "50%";
+    $("gr-cable").style.height = "24px"; $("gr-cabeza").style.top = "24px";
+    $("gr-agarre").innerHTML = ""; $("gr-soltar").disabled = false; $("gr-aviso-txt").textContent = "";
+    $("gr-titulo").innerHTML = GR_TITULO;
+    grCrear(); grLed();
+    $("gr-velo").scrollTop = 0;
+  }
+
+  function abrirGarra(n, primera) {
+    gr.dia = n;
+    $("gr-velo").hidden = false;
+    $("principal").inert = true;
+    document.body.style.overflow = "hidden";
+    cancelAnimationFrame(gr.raf); gr.raf = requestAnimationFrame(grMover);
+    grReiniciar();
+    let besos = 0; try { besos = +localStorage.getItem(grLlaveBesos()) || 0; } catch {}
+    // Si ya lo había abierto y ganó, se ve su vale; si lo cerró antes de ganar, vuelve a jugar
+    if (!primera && besos) { gr.ocupada = true; grVale(besos); $("gr-sello").className = "bk-sello bk-fijo"; $("gr-otra").focus(); }
+    else $("gr-soltar").focus();
+  }
+  function cerrarGarra() {
+    gr.corrida++; cancelAnimationFrame(gr.raf);
+    $("gr-velo").hidden = true; $("gr-revela").hidden = true;
+    $("principal").inert = false;
+    document.body.style.overflow = "";
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+  $("gr-x").onclick = cerrarGarra;
+  $("gr-otra").onclick = () => { grReiniciar(); $("gr-soltar").focus(); };
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("gr-velo").hidden) cerrarGarra(); });
 
   /* ---------- Tiquete de pedido: una impresora lo imprime línea por línea ---------- */
   const tq = { corrida: 0, dia: 0, audio: null };
@@ -4270,6 +4552,7 @@
       if (visible($("regalo"))) return "desenvolviendo el regalo del día " + d;
       if (visible($("vale"))) return "raspando el vale del día " + d;
       if (visible($("bk-velo"))) return "jugando basket en el día " + d + " 🏀";
+      if (visible($("gr-velo"))) return "jugando a la garra en el día " + d + " 🧸";
       if (visible($("pt-velo"))) return "soplando las velitas del día " + d + " 🎂";
       if (visible($("rd-velo"))) return "en la radio del día " + d + " 📻";
       if (["velo", "tq-velo", "sk-velo"].some((k) => visible($(k)))) return "viendo el día " + d;

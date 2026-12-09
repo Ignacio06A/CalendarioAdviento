@@ -176,3 +176,20 @@ export async function agregarDeseoPastel(deseo) {
   if (conBaseDeDatos) await redis("SET", LLAVE_DESEOS_PASTEL, JSON.stringify(lista));
   else deseosPastelEnMemoria = lista;
 }
+
+/* ---------- Besos de la garra: cada partida que gana, con cuántas veces soltó la garra ---------- */
+const LLAVE_BESOS_GARRA = "adviento:" + ANIO + ":besos-garra";
+let besosGarraEnMemoria = [];
+
+export async function leerBesosGarra() {
+  if (!conBaseDeDatos) return besosGarraEnMemoria;
+  const texto = await redis("GET", LLAVE_BESOS_GARRA);
+  try { return texto ? JSON.parse(texto) : []; } catch { return []; }
+}
+
+export async function agregarBesosGarra(partida) {
+  const lista = await leerBesosGarra();
+  lista.push(partida);
+  if (conBaseDeDatos) await redis("SET", LLAVE_BESOS_GARRA, JSON.stringify(lista));
+  else besosGarraEnMemoria = lista;
+}
