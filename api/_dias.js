@@ -12,6 +12,9 @@
 //  tipo: "radio"    -> sintoniza una frecuencia, pasa por emisoras y gana un concurso (frecuencia, emisoras, preguntas, vale)
 //  tipo: "basket"   -> uno contra uno: encestar más canastas que tu récord a tiempo (record, segundos, frases, vale)
 //  tipo: "garra"    -> máquina de peluches: atrapa cápsulas con mensajes y al final la dorada con el vale (capsulas, vale; {n} = intentos)
+//  tipo: "ruleta"   -> ruleta para elegir la peli: ponen las opciones en el momento y la giran (texto, frase, opciones iniciales)
+//  tipo: "album"    -> fotos que se revelan como polaroid + espacio para subir la foto de ese día (fotos[{archivo,txt,fecha}], pendiente, ruleta: true = pestaña de ruleta)
+//                      en txt, lo que va entre ||…|| sale tapado ("🤫 toca aquí") y se ve al tocarlo
 //  tipo: "pastel"   -> aniversario: pide un deseo y sopla las velitas; contador en vivo y carta (desde, letrero, carta{titulo,parrafos,firma})
 //
 //  Opcionales en cualquier día:
@@ -85,7 +88,23 @@ export const DIAS = [
     // {n} = cuántas veces soltó la garra hasta ganar
     vale: { emoji: "😘", titulo: "Vale por {n} besos", texto: "Uno por cada intento que te costó sacar los premios de la máquina. Se cobran todos juntos o de a poquito, como tú quieras 😏",
       valido: "VÁLIDO: CUANDO TÚ QUIERAS", firma: "Con amor, tu novio" } },
-  { tipo: "digital", titulo: "Una playlist para ti", texto: "Canciones que me recuerdan a nosotros.", enlace: "https://open.spotify.com/", boton: "Abrir playlist", pausado: true },
+  // Día 10: nuestras fotos se revelan como polaroid; al final falta la de hoy (la suben desde el calendario).
+  // Las fotos van en privado/fotos. Tiene una segunda pestaña con la ruleta de pelis.
+  { tipo: "album", titulo: "Nuestros recuerdos 📸", texto: "Cada foto tiene algo que quiero decirte",
+    fotos: [
+      { archivo: "dia10-1.jpg", txt: "Esa sonrisa hermosa me tenía loco desde el principio", fecha: "NOV 2022" },
+      { archivo: "dia10-2.jpg", txt: "Mi lugar favorito: a tu lado ||(o encima de ti 😏)||", fecha: "MAY 2023" },
+      { archivo: "dia10-3.jpg", txt: "Un día tan importante, y tú conmigo 🎓", fecha: "AGO 2023" },
+      { archivo: "dia10-4.jpg", txt: "Qué hermosa estabas esa noche ✨ No podía dejar de verte: la más linda de todo el lugar, parecías una princesa… porque lo eres 💙", fecha: "OCT 2023" },
+      { archivo: "dia10-5.jpg", txt: "Quiero mil viajes más contigo 🌊", fecha: "ABR 2025" },
+      { archivo: "dia10-6.jpg", txt: "Frío afuera, pero contigo siempre calientito", fecha: "DIC 2025" },
+      { archivo: "dia10-7.jpg", txt: "Mis caras favoritas del mundo 😜", fecha: "AGO 2026" },
+    ],
+    tituloMuro: "Todos nuestros recuerdos 💙", textoMuro: "…pero todavía falta uno",
+    // El espacio vacío del final: la foto que se toman hoy (máximo 3)
+    pendiente: { etiqueta: "10 DIC · PENDIENTE", txt: "Nuestra historia sigue… hay que agregar más, ¿quieres poner una hoy? 💙", otra: "¿Una más? 😏", leyenda: "10 de diciembre 💙", max: 3 },
+    // Pestaña "🍿 Ruleta de pelis" dentro del día, para usarla cuando quieran
+    ruleta: true },
   { tipo: "digital", titulo: "Donde todo empezó", texto: "El lugar donde nos conocimos.", enlace: "https://maps.google.com/", boton: "Ver en el mapa", pausado: true },
   { tipo: "fisico",  titulo: "Foto impresa", texto: "Busca el paquete número 12. Pista: dentro de un libro.", pausado: true },
   { tipo: "vale",    titulo: "Vale por un desayuno en la cama", texto: "Elige el fin de semana que quieras.", pausado: true },

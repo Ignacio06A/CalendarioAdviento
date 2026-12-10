@@ -622,6 +622,90 @@
   .gr-soltar:disabled { filter:grayscale(.6); cursor:default; }
   .gr-aviso-txt { min-height:1.6em; margin:0; text-align:center; font-size:1.15rem; font-style:italic; color:#fff6e6; }
 
+  /* ---------- Álbum: fotos que se revelan como polaroid + espacio para la foto de hoy ---------- */
+  .al-velo { position:fixed; inset:0; z-index:56; overflow-y:auto; overscroll-behavior:contain; padding:56px 12px 60px;
+    background:radial-gradient(ellipse at 50% 0%, rgba(58,38,28,.97), rgba(14,9,8,.99) 75%); animation:fundido .4s; }
+  .al-velo[hidden], .al-velo [hidden] { display:none !important; }
+  .al-main { display:flex; flex-direction:column; align-items:center; gap:14px; width:min(420px, 94vw); margin:0 auto; color:#fff6e6; }
+  .al-x { position:fixed; top:12px; right:14px; z-index:3; width:42px; height:42px; border:0; border-radius:50%; background:rgba(255,255,255,.12); color:#fff; font-size:1.6rem; line-height:1; cursor:pointer; }
+  .al-x:focus-visible, .al-velo button:focus-visible { outline:3px solid var(--oro2); outline-offset:3px; }
+  .al-etapa { width:100%; display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .al-cont { font:700 .8rem "Courier Prime", monospace; letter-spacing:.18em; color:#e8c99a; }
+  .al-polaroid { margin:0; padding:12px 12px 14px; background:#fbf8f1; border-radius:3px; box-shadow:0 18px 40px rgba(0,0,0,.55); color:#2b2440; text-align:center; }
+  .al-grande { width:min(320px, 82vw); transform:rotate(-1.5deg); animation:al-cae .7s cubic-bezier(.2,1.3,.4,1); }
+  @keyframes al-cae { from { transform:translateY(-40px) rotate(-8deg); opacity:0; } }
+  .al-foto { position:relative; aspect-ratio:1; overflow:hidden; background:#1c1410; touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab; }
+  .al-foto img { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; -webkit-user-drag:none; }
+  .al-foto .al-sin { position:absolute; inset:0; display:grid; place-items:center; font-size:3rem; background:linear-gradient(135deg, #f3c9a8, #c98ba8, #8ba8d6); }
+  .al-niebla { position:absolute; inset:0; pointer-events:none; background:radial-gradient(circle at 50% 45%, #3a2a1f, #120c09); }
+  .al-flash { position:absolute; inset:0; pointer-events:none; background:#fff; opacity:0; }
+  .al-flash.al-pum { animation:al-flash .7s ease-out; }
+  @keyframes al-flash { 15% { opacity:.85; } }
+  .al-polaroid figcaption { min-height:1.3em; margin-top:10px; font:700 1.55rem/1.15 "Caveat", cursive; color:#1d3a8a; }
+  .al-polaroid small { display:block; margin-top:2px; font:700 .72rem "Courier Prime", monospace; letter-spacing:.08em; color:#8a80a0; min-height:1em; }
+  .al-pista { margin:0; text-align:center; font-style:italic; opacity:.8; }
+  .al-barra { width:min(240px, 70vw); height:6px; border-radius:99px; background:rgba(255,255,255,.12); overflow:hidden; }
+  .al-barra i { display:block; height:100%; width:0; background:linear-gradient(90deg, #f2c66d, #fff3cf); }
+  /* El muro con todas */
+  .al-muro { width:100%; display:grid; grid-template-columns:1fr 1fr; gap:18px 14px; padding:6px 4px 10px; }
+  .al-mini { position:relative; padding:7px 7px 9px; cursor:pointer; transform:rotate(var(--r, 0deg)); transition:transform .25s; animation:al-entra .6s both; border:0; font:inherit; }
+  .al-mini:hover { transform:rotate(0deg) scale(1.03); }
+  @keyframes al-entra { from { opacity:0; transform:translateY(20px) rotate(var(--r, 0deg)) scale(.9); } }
+  .al-mini::before { content:""; position:absolute; top:-9px; left:50%; width:16px; height:16px; margin-left:-8px; border-radius:50%; z-index:2;
+    background:radial-gradient(circle at 35% 35%, #ff9a9a, #c41f2c 70%); box-shadow:0 2px 3px rgba(0,0,0,.4); }
+  .al-mini figcaption { margin-top:6px; font-size:1.05rem; line-height:1.1; }
+  .al-mini .al-foto { cursor:pointer; touch-action:auto; }
+  .al-mini.al-nueva .al-foto img { animation:al-revela 3.2s ease-out both; }
+  @keyframes al-revela { from { filter:brightness(.08) sepia(1) blur(8px); } 60% { filter:brightness(.8) sepia(.4) blur(1px); } to { filter:none; } }
+  .al-quitar { position:absolute; top:4px; right:4px; z-index:3; width:24px; height:24px; border:0; border-radius:50%; background:rgba(0,0,0,.45); color:#fff; font-size:.95rem; line-height:1; cursor:pointer; }
+  .al-vacia { padding:7px 7px 9px; border:2px dashed rgba(255,246,230,.55); border-radius:4px; background:rgba(255,255,255,.05); color:#fff6e6; cursor:pointer;
+    transform:rotate(var(--r, 0deg)); font:inherit; animation:al-entra .6s both, al-late 2.2s ease-in-out infinite 1s; }
+  @keyframes al-late { 50% { border-color:#f2c66d; box-shadow:0 0 18px rgba(242,198,109,.35); } }
+  .al-vacia .al-hueco { aspect-ratio:1; display:grid; place-items:center; align-content:center; gap:4px; font-size:2.4rem; background:rgba(0,0,0,.25); }
+  .al-vacia .al-hueco span { font:700 .7rem "Courier Prime", monospace; letter-spacing:.1em; color:#e8c99a; }
+  .al-vacia p { margin:8px 0 2px; font:700 1.1rem/1.15 "Caveat", cursive; }
+  .al-vacia b { display:inline-block; margin-top:4px; padding:5px 12px; border-radius:99px; background:linear-gradient(180deg, #f6d27a, #c8962f); color:#3a2405; font:700 .9rem "Cormorant Garamond", serif; }
+  .al-subiendo .al-hueco { font-size:1.1rem; font-style:italic; }
+  .al-secreto { display:inline-block; margin:0 2px; padding:0 8px; border:0; border-radius:99px; background:#1d3a8a; color:#fff3cf; cursor:pointer;
+    font:700 .8em "Cormorant Garamond", serif; vertical-align:middle; line-height:1.5; }
+  .al-secreto.al-visto { padding:0 2px; background:rgba(255,224,138,.45); color:inherit; font:inherit; animation:bk-salta .35s cubic-bezier(.2,1.6,.4,1); }
+  .al-zoom { position:fixed; inset:0; z-index:5; display:grid; place-items:center; padding:20px; background:rgba(8,5,4,.85); backdrop-filter:blur(4px); animation:fundido .25s; cursor:zoom-out; }
+  .al-zoom .al-polaroid { width:min(380px, 88vw); animation:bk-abre .45s cubic-bezier(.2,1.5,.4,1); }
+  .al-zoom .al-foto { cursor:zoom-out; touch-action:auto; }
+
+  /* ---------- Ruleta de la peli (opciones que ponen en el momento) ---------- */
+  .ru-velo { position:fixed; inset:0; z-index:57; overflow-y:auto; overscroll-behavior:contain; padding:56px 12px 48px;
+    background:radial-gradient(ellipse at 50% 0%, rgba(74,24,60,.97), rgba(12,6,20,.99) 75%); animation:fundido .4s; }
+  .ru-velo[hidden], .ru-velo [hidden] { display:none !important; }
+  .ru-main { display:flex; flex-direction:column; align-items:center; gap:14px; width:min(400px, 94vw); margin:0 auto; color:#fff6e6; }
+  .ru-x { position:fixed; top:12px; right:14px; z-index:3; width:42px; height:42px; border:0; border-radius:50%; background:rgba(255,255,255,.12); color:#fff; font-size:1.6rem; line-height:1; cursor:pointer; }
+  .ru-x:focus-visible, .ru-velo button:focus-visible, .ru-velo input:focus-visible { outline:3px solid var(--oro2); outline-offset:3px; }
+  .ru-rueda { position:relative; width:min(320px, 84vw); aspect-ratio:1; margin-top:22px; }
+  .ru-rueda canvas { width:100%; height:100%; border-radius:50%; box-shadow:0 0 0 8px #f2c66d, 0 0 0 12px #7a1f3d, 0 20px 50px rgba(0,0,0,.6); }
+  .ru-flecha { position:absolute; top:-18px; left:50%; width:0; height:0; margin-left:-16px; border-left:16px solid transparent; border-right:16px solid transparent;
+    border-top:34px solid #fff3cf; filter:drop-shadow(0 3px 4px rgba(0,0,0,.5)); z-index:2; transform-origin:50% 0; }
+  .ru-flecha.ru-tic { animation:ru-tic .12s ease-out; }
+  @keyframes ru-tic { 50% { transform:rotate(-14deg); } }
+  .ru-centro { position:absolute; left:50%; top:50%; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%; border:0; cursor:pointer;
+    background:radial-gradient(circle at 40% 35%, #ffe7a8, #c8962f 75%); color:#3a2405; font:700 .95rem "Cormorant Garamond", serif; box-shadow:0 6px 14px rgba(0,0,0,.5); }
+  .ru-centro:disabled { cursor:default; filter:saturate(.6); }
+  .ru-res { min-height:2.4em; margin:0; text-align:center; font:700 1.8rem/1.15 "Caveat", cursive; color:#ffe08a; }
+  .ru-res.ru-salta { animation:bk-salta .5s cubic-bezier(.2,1.6,.4,1); }
+  .ru-res small { display:block; font:italic 500 1rem "Cormorant Garamond", serif; color:#fff6e6; opacity:.75; }
+  .ru-panel { width:100%; padding:14px; border-radius:16px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); }
+  .ru-panel h3 { margin:0 0 8px; font:700 1.1rem "Cormorant Garamond", serif; }
+  .ru-panel h3 small { font-weight:500; opacity:.65; font-style:italic; }
+  .ru-agregar { display:flex; gap:8px; }
+  .ru-agregar input { flex:1; min-width:0; padding:10px 14px; border-radius:99px; border:1px solid rgba(255,255,255,.3); background:rgba(0,0,0,.25); color:#fff; font:500 1.05rem "Cormorant Garamond", serif; }
+  .ru-agregar input::placeholder { color:rgba(255,246,230,.5); }
+  .ru-agregar button { flex:none; padding:0 16px; border-radius:99px; border:0; background:linear-gradient(180deg, #f6d27a, #c8962f); color:#3a2405; font:700 1rem "Cormorant Garamond", serif; cursor:pointer; }
+  .ru-lista { list-style:none; margin:10px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .ru-lista li { display:flex; align-items:center; gap:4px; max-width:100%; padding:4px 6px 4px 12px; border-radius:99px; background:var(--c); color:#fff; font:600 1rem "Cormorant Garamond", serif; text-shadow:0 1px 2px rgba(0,0,0,.4); }
+  .ru-lista li span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ru-lista li button { flex:none; width:24px; height:24px; border:0; border-radius:50%; background:rgba(0,0,0,.25); color:#fff; font-size:1rem; line-height:1; cursor:pointer; }
+  .ru-vacia { margin:10px 0 0; font-style:italic; opacity:.7; }
+  .ru-botones { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+
   /* ---------- Rasca y gana (vales) ---------- */
   .cupon-sombra { filter:drop-shadow(0 22px 34px rgba(0,0,0,.55)); margin:26px auto 22px; animation:cupon-entra .8s cubic-bezier(.2,1.3,.4,1); }
   @keyframes cupon-entra { from { opacity:0; transform:translateY(34px) rotate(-3deg) scale(.88); } }
@@ -857,6 +941,12 @@
     content:""; width:min(90px, 14vw); height:1px; background:linear-gradient(90deg, transparent, var(--oro));
   }
   .leyenda-titulo::after { transform:scaleX(-1); }
+  /* Pestañas dentro de un día (ej. día 10: Recuerdos / Ruleta) */
+  .dia-tabs { display:flex; gap:4px; padding:4px; border-radius:99px; background:rgba(0,0,0,.3); border:1px solid rgba(255,255,255,.14); }
+  .dia-tabs[hidden] { display:none !important; }
+  .dia-tab { padding:8px 16px; border:0; border-radius:99px; background:transparent; color:#fff6e6; opacity:.7; cursor:pointer; font:700 1rem "Cormorant Garamond", serif; }
+  .dia-tab.activo { opacity:1; background:linear-gradient(180deg, #f6d27a, #c8962f); color:#3a2405; box-shadow:0 4px 12px rgba(0,0,0,.35); cursor:default; }
+  .dia-tab:focus-visible { outline:3px solid var(--oro2); outline-offset:2px; }
   .leyenda {
     display:grid; grid-template-columns:repeat(3, 1fr); max-width:780px; margin:0 auto 44px; padding:0; list-style:none;
     border-radius:20px; border:1px solid rgba(242,198,109,.3);
@@ -1405,6 +1495,61 @@
     <div class="bk-aviso-carta"><div id="gr-revela-em"></div><small class="bk-vale-sup" id="gr-revela-tag"></small><p id="gr-revela-txt"></p><button class="bk-boton" id="gr-revela-ok"></button></div>
   </div>
 </div>
+<div class="al-velo" id="al-velo" role="dialog" aria-modal="true" aria-label="Nuestros recuerdos" hidden>
+  <button class="al-x" id="al-x" aria-label="Cerrar">×</button>
+  <div class="al-main">
+    <div class="dia-tabs" id="al-tabs" role="tablist" hidden>
+      <button class="dia-tab activo" role="tab" aria-selected="true">📸 Recuerdos</button>
+      <button class="dia-tab" role="tab" aria-selected="false" id="al-tab-ruleta">🍿 Ruleta de pelis</button>
+    </div>
+    <p class="bk-titulo" id="al-titulo"></p>
+    <section class="al-etapa" id="al-revelar">
+      <div class="al-cont" id="al-cont"></div>
+      <figure class="al-polaroid al-grande" id="al-pol">
+        <div class="al-foto" id="al-caja"><img id="al-img" alt=""><div class="al-niebla" id="al-niebla"></div><div class="al-flash" id="al-flash"></div></div>
+        <figcaption id="al-txt"></figcaption><small id="al-fecha"></small>
+      </figure>
+      <div class="al-barra"><i id="al-barra"></i></div>
+      <p class="al-pista" id="al-pista">Frota la foto con el dedo (o sacude el celular) para revelarla 📸</p>
+      <button class="bk-boton" id="al-sig" hidden>Siguiente ✨</button>
+    </section>
+    <section class="al-etapa" id="al-final" hidden>
+      <div class="al-muro" id="al-muro"></div>
+      <input type="file" id="al-archivo" accept="image/*" hidden>
+    </section>
+  </div>
+  <div class="al-zoom" id="al-zoom" hidden></div>
+</div>
+<div class="ru-velo" id="ru-velo" role="dialog" aria-modal="true" aria-label="Ruleta de la peli" hidden>
+  <button class="ru-x" id="ru-x" aria-label="Cerrar">×</button>
+  <div class="ru-main">
+    <div class="dia-tabs" id="ru-tabs" role="tablist" hidden>
+      <button class="dia-tab" role="tab" aria-selected="false" id="ru-tab-album">📸 Recuerdos</button>
+      <button class="dia-tab activo" role="tab" aria-selected="true">🍿 Ruleta de pelis</button>
+    </div>
+    <p class="bk-titulo" id="ru-titulo"></p>
+    <div class="ru-rueda">
+      <div class="ru-flecha" id="ru-flecha"></div>
+      <canvas id="ru-canvas" width="640" height="640" aria-hidden="true"></canvas>
+      <button class="ru-centro" id="ru-girar">GIRAR</button>
+    </div>
+    <p class="ru-res" id="ru-res" aria-live="polite"></p>
+    <div class="ru-botones" id="ru-tras" hidden>
+      <button class="bk-otra" id="ru-quitar">✖ Quitar esa y girar otra vez</button>
+      <button class="bk-otra" id="ru-otra">↺ Girar otra vez</button>
+    </div>
+    <div class="ru-panel">
+      <h3>🍿 Las opciones de hoy <small id="ru-cuantas"></small></h3>
+      <form class="ru-agregar" id="ru-form">
+        <input id="ru-input" maxlength="40" placeholder="Escribe una peli o serie…" autocomplete="off">
+        <button type="submit">Agregar</button>
+      </form>
+      <ul class="ru-lista" id="ru-lista"></ul>
+      <p class="ru-vacia" id="ru-vacia">Agreguen al menos 2 opciones para poder girar 🎬</p>
+    </div>
+    <button class="bk-otra" id="ru-limpiar">🗑️ Borrar todas</button>
+  </div>
+</div>
 <div class="rd-velo" id="rd-velo" role="dialog" aria-modal="true" aria-label="Radio Nosotros" hidden>
   <button class="rd-x" id="rd-x" aria-label="Cerrar">×</button>
   <div class="rd-main">
@@ -1607,6 +1752,10 @@
       '<path d="M8 13V9M12 13V9M16 13V9"/><path d="M8 7.2c-.7-.6-.4-1.6 0-2.2.4.6.7 1.6 0 2.2zM12 7.2c-.7-.6-.4-1.6 0-2.2.4.6.7 1.6 0 2.2zM16 7.2c-.7-.6-.4-1.6 0-2.2.4.6.7 1.6 0 2.2z"/>') },
     garra: { etiqueta: "La máquina de los te amo", icono: svg(
       '<path d="M3 3h18M12 3v6"/><path d="M8.5 9h7l-1 2h-5z"/><path d="M9.5 11 7 15.5l1.5 1.5M14.5 11l2.5 4.5-1.5 1.5"/><circle cx="12" cy="18.5" r="2.5"/>') },
+    ruleta: { etiqueta: "Noche de peli", icono: svg(
+      '<circle cx="12" cy="13" r="8"/><path d="M12 5v16M4 13h16M6.3 7.3l11.4 11.4M17.7 7.3 6.3 18.7"/><path d="M10 2h4l-2 3z"/>') },
+    album: { etiqueta: "Nuestros recuerdos", icono: svg(
+      '<rect x="4" y="3" width="14" height="17" rx="1" transform="rotate(-6 11 11.5)"/><rect x="7" y="6" width="8" height="8"/><path d="M8 17h6"/>') },
     tiquete: { etiqueta: "Pedido especial", icono: svg(
       '<path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 11h6M9 14h4"/>') },
     sticker: { etiqueta: "Mensaje misterioso", icono: svg(
@@ -1823,6 +1972,8 @@
       else if (tipo === "basket") abrirBasket(n, primera);
       else if (tipo === "pastel") abrirPastel(n, primera);
       else if (tipo === "garra") abrirGarra(n, primera);
+      else if (tipo === "ruleta") abrirRuleta(n);
+      else if (tipo === "album") abrirAlbum(n, primera);
       else if (primera && tipo === "fisico") desenvolver(n);
       else if (primera && tipo === "vale") rascar(n);
       else mostrar(n, !yaAbierta);
@@ -2991,6 +3142,375 @@
   $("gr-x").onclick = cerrarGarra;
   $("gr-otra").onclick = () => { grReiniciar(); $("gr-soltar").focus(); };
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("gr-velo").hidden) cerrarGarra(); });
+
+  /* ---------- Álbum: las fotos se revelan como polaroid; al final falta la de hoy ---------- */
+  const al = { dia: 0, corrida: 0, i: 0, prog: 0, listo: false, nuevas: [], locales: [], audio: null, ultX: null, ultY: null };
+  const alDia = () => DATOS[al.dia] || {};
+  const alFotos = () => alDia().fotos || [];
+  const alPend = () => alDia().pendiente || {};
+  const alMax = () => alPend().max || 3;
+  const AL_GIROS = ["-3deg", "2.5deg", "-1.5deg", "3deg", "-2.5deg", "1.5deg"];
+  function alNota(fr, t0, dur, vol = .07, tipo = "sine") {
+    try {
+      al.audio = al.audio || new (window.AudioContext || window.webkitAudioContext)(); al.audio.resume();
+      const a = al.audio, t = a.currentTime + t0, o = a.createOscillator(), g = a.createGain();
+      o.type = tipo; o.frequency.value = fr;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .05);
+    } catch {}
+  }
+  // Imagen con plan B si todavía no está la foto
+  function alImg(img, url, caja) {
+    caja.querySelectorAll(".al-sin").forEach((e) => e.remove());
+    img.hidden = false;
+    img.onerror = () => { img.hidden = true; const d = document.createElement("div"); d.className = "al-sin"; d.textContent = "📷"; caja.prepend(d); };
+    img.src = url;
+  }
+  // Lo que va entre ||…|| en una frase sale tapado y se ve al tocarlo (por si hay alguien viendo)
+  const alSinSecretos = (t) => String(t || "").replace(/\s*\|\|[\s\S]*?\|\|/g, "").trim();
+  function alPintarTxt(el, t) {
+    el.textContent = "";
+    String(t || "").split("||").forEach((parte, i) => {
+      if (!parte) return;
+      if (i % 2 === 0) { el.append(document.createTextNode(parte)); return; }
+      const b = document.createElement("button"); b.type = "button"; b.className = "al-secreto"; b.textContent = "🤫 toca aquí";
+      b.setAttribute("aria-label", "Ver la parte secreta");
+      b.onkeydown = (e) => e.stopPropagation();
+      b.onclick = (e) => {
+        e.stopPropagation();
+        const ver = !b.classList.contains("al-visto");
+        b.classList.toggle("al-visto", ver); b.textContent = ver ? parte.trim() : "🤫 toca aquí";
+        if (ver) alNota(1319, 0, .15, .04);
+      };
+      el.append(" ", b);
+    });
+  }
+  function alPintarProg() {
+    const p = Math.min(1, al.prog), img = $("al-img");
+    img.style.filter = "brightness(" + (.08 + .92 * p) + ") sepia(" + (1 - p) + ") blur(" + ((1 - p) * 8) + "px) saturate(" + (.3 + .7 * p) + ")";
+    $("al-niebla").style.opacity = Math.max(0, 1 - p * 1.4);
+    $("al-barra").style.width = (p * 100) + "%";
+  }
+  function alSumar(d) {
+    if (al.listo || $("al-revelar").hidden) return;
+    al.prog += d; alPintarProg();
+    if (al.prog >= 1) alRevelada();
+  }
+  async function alRevelada() {
+    al.listo = true; const id = al.corrida, f = alFotos()[al.i] || {};
+    $("al-img").style.filter = ""; $("al-niebla").style.opacity = 0;
+    const fl = $("al-flash"); fl.classList.remove("al-pum"); void fl.offsetWidth; fl.classList.add("al-pum");
+    alNota(1568, 0, .25, .05); [784, 988, 1175].forEach((fr, k) => alNota(fr, .15 + k * .12, .6, .06, "triangle")); vibrar(25);
+    $("al-pista").textContent = "";
+    // La frase se escribe a mano, letra por letra
+    const letras = Array.from(alSinSecretos(f.txt)), cap = $("al-txt");
+    for (let k = 1; k <= letras.length; k++) { if (id !== al.corrida) return; cap.textContent = letras.slice(0, k).join(""); await new Promise((r) => setTimeout(r, 38)); }
+    alPintarTxt(cap, f.txt);
+    $("al-fecha").textContent = f.fecha || "";
+    const ultima = al.i >= alFotos().length - 1;
+    $("al-sig").textContent = ultima ? "Ver todas juntas 💙" : "Siguiente ✨";
+    $("al-sig").hidden = false; $("al-sig").focus();
+  }
+  function alMostrarFoto(i) {
+    al.i = i; al.prog = 0; al.listo = false;
+    const f = alFotos()[i] || {}, pol = $("al-pol");
+    pol.style.animation = "none"; void pol.offsetWidth; pol.style.animation = "";
+    pol.style.transform = "rotate(" + AL_GIROS[i % AL_GIROS.length] + ")";
+    alImg($("al-img"), f.url || "", $("al-caja"));
+    $("al-cont").textContent = "RECUERDO " + (i + 1) + " / " + alFotos().length;
+    $("al-txt").textContent = ""; $("al-fecha").textContent = ""; $("al-sig").hidden = true;
+    $("al-pista").textContent = "Frota la foto con el dedo (o sacude el celular) para revelarla 📸";
+    alPintarProg();
+  }
+  // Frotar: cuenta la distancia que recorre el dedo o el mouse sobre la foto
+  (function alControles() {
+    const caja = $("al-caja");
+    caja.addEventListener("pointerdown", (e) => { al.ultX = e.clientX; al.ultY = e.clientY; alSumar(.04); try { caja.setPointerCapture(e.pointerId); } catch {} });
+    caja.addEventListener("pointermove", (e) => {
+      if (al.ultX === null) { if (e.pointerType === "mouse") { al.ultX = e.clientX; al.ultY = e.clientY; } return; }
+      const d = Math.hypot(e.clientX - al.ultX, e.clientY - al.ultY); al.ultX = e.clientX; al.ultY = e.clientY;
+      alSumar(d / 1600);
+    });
+    const soltar = () => { al.ultX = null; };
+    caja.addEventListener("pointerup", soltar); caja.addEventListener("pointercancel", soltar); caja.addEventListener("pointerleave", soltar);
+    addEventListener("devicemotion", (e) => {
+      const a = e.acceleration || {}; const m = Math.hypot(a.x || 0, a.y || 0, a.z || 0);
+      if (m > 12 && !$("al-velo").hidden) alSumar(.03);
+    });
+  })();
+  $("al-sig").onclick = () => { if (al.i < alFotos().length - 1) alMostrarFoto(al.i + 1); else alMuro(true); };
+
+  function alZoom(url, txt, fecha) {
+    const z = $("al-zoom"); z.innerHTML = "";
+    const pol = document.createElement("figure"); pol.className = "al-polaroid";
+    const caja = document.createElement("div"); caja.className = "al-foto"; const img = document.createElement("img"); img.alt = ""; caja.appendChild(img);
+    const cap = document.createElement("figcaption"); alPintarTxt(cap, txt);
+    const sm = document.createElement("small"); sm.textContent = fecha || "";
+    pol.append(caja, cap, sm); z.appendChild(pol); alImg(img, url, caja);
+    z.hidden = false; z.onclick = () => { z.hidden = true; };
+  }
+  function alMini(url, txt, fecha, giro, extra) {
+    const b = document.createElement("figure"); b.className = "al-polaroid al-mini" + (extra || ""); b.style.setProperty("--r", giro); b.tabIndex = 0;
+    const caja = document.createElement("div"); caja.className = "al-foto"; const img = document.createElement("img"); img.alt = alSinSecretos(txt) || "Foto"; caja.appendChild(img);
+    const cap = document.createElement("figcaption"); alPintarTxt(cap, txt);
+    b.append(caja, cap); alImg(img, url, caja);
+    const abrir = () => alZoom(url, txt, fecha);
+    b.onclick = abrir; b.onkeydown = (e) => { if (e.key === "Enter") abrir(); };
+    return b;
+  }
+  const alUrlNueva = (f) => f.local || conClave("/api/album?dia=" + al.dia + "&id=" + encodeURIComponent(f.id));
+  function alPintarMuro(nuevaId) {
+    const m = $("al-muro"); m.innerHTML = "";
+    let k = 0;
+    alFotos().forEach((f, i) => { const el = alMini(f.url, f.txt, f.fecha, AL_GIROS[k % AL_GIROS.length]); el.style.animationDelay = (k * .08) + "s"; m.appendChild(el); k++; });
+    const todas = [...al.nuevas, ...al.locales];
+    todas.forEach((f) => {
+      const el = alMini(alUrlNueva(f), alPend().leyenda || "Hoy 💙", "", AL_GIROS[k % AL_GIROS.length], f.id === nuevaId ? " al-nueva" : "");
+      el.style.animationDelay = (k * .08) + "s";
+      const q = document.createElement("button"); q.className = "al-quitar"; q.textContent = "×"; q.setAttribute("aria-label", "Quitar esta foto");
+      q.onclick = (e) => { e.stopPropagation(); alQuitar(f); };
+      el.appendChild(q); m.appendChild(el); k++;
+    });
+    if (todas.length < alMax()) {
+      const v = document.createElement("button"); v.className = "al-vacia"; v.style.setProperty("--r", AL_GIROS[k % AL_GIROS.length]); v.style.animationDelay = (k * .08) + "s";
+      const h = document.createElement("div"); h.className = "al-hueco"; h.textContent = "📷";
+      const sp = document.createElement("span"); sp.textContent = todas.length ? "¿OTRA?" : (alPend().etiqueta || "PENDIENTE"); h.appendChild(sp);
+      const p = document.createElement("p"); p.textContent = todas.length ? (alPend().otra || "¿Una más? 😏") : (alPend().txt || "Esta nos falta… nos la tomamos hoy 💙");
+      const b = document.createElement("b"); b.textContent = todas.length ? "Agregar otra" : "Poner nuestra foto";
+      v.append(h, p, b); v.id = "al-hueco";
+      v.onclick = () => $("al-archivo").click();
+      m.appendChild(v);
+    }
+  }
+  async function alCargarNuevas() {
+    try {
+      const r = await fetch(conClave("/api/album?dia=" + al.dia), { cache: "no-store" }).then((x) => x.json());
+      al.nuevas = r.fotos || [];
+    } catch { al.nuevas = []; }
+  }
+  async function alMuro(desdeRevelar) {
+    const id = al.corrida;
+    $("al-revelar").hidden = true; $("al-final").hidden = false;
+    const t = $("al-titulo"); t.innerHTML = ""; t.append(document.createTextNode(alDia().tituloMuro || "Todos nuestros recuerdos 💙"));
+    const sm = document.createElement("small"); sm.textContent = alDia().textoMuro || "…pero todavía falta uno"; t.appendChild(sm);
+    await alCargarNuevas(); if (id !== al.corrida) return;
+    alPintarMuro();
+    $("al-velo").scrollTo({ top: 0, behavior: desdeRevelar ? "smooth" : "auto" });
+  }
+  // Achica la foto en el celular antes de subirla
+  function alAchicar(archivo, lado, calidad) {
+    return new Promise((res, rej) => {
+      const url = URL.createObjectURL(archivo), img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, lado / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        res(c.toDataURL("image/jpeg", calidad));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("No es una imagen")); };
+      img.src = url;
+    });
+  }
+  $("al-archivo").onchange = async (e) => {
+    const archivo = e.target.files && e.target.files[0]; e.target.value = "";
+    if (!archivo) return;
+    const hueco = $("al-hueco");
+    if (hueco) { hueco.classList.add("al-subiendo"); hueco.querySelector(".al-hueco").textContent = "Revelando…"; hueco.disabled = true; }
+    try {
+      let datos = await alAchicar(archivo, 1100, .78);
+      if (datos.length > 650 * 1024) datos = await alAchicar(archivo, 800, .62);
+      const r = await fetch(conClave("/api/album"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ dia: al.dia, imagen: datos }) }).then((x) => x.json());
+      if (!r.ok) throw new Error(r.error || "No se pudo");
+      let nuevaId;
+      if (r.guardado) { al.nuevas.push(r.foto); nuevaId = r.foto.id; }
+      else { nuevaId = "local-" + Date.now(); al.locales.push({ id: nuevaId, local: datos }); } // tu prueba: solo en esta pantalla
+      alPintarMuro(nuevaId);
+      alNota(1568, 0, .25, .05); setTimeout(() => { [784, 988, 1175, 1568].forEach((fr, k) => alNota(fr, k * .1, .5, .06, "triangle")); confeti(); }, 1800);
+      vibrar(25);
+    } catch (err) {
+      alPintarMuro(); alert("No se pudo poner la foto 🥺 " + (err.message || "Inténtalo otra vez"));
+    }
+  };
+  async function alQuitar(f) {
+    if (!confirm("¿Quitar esta foto?")) return;
+    if (f.local) al.locales = al.locales.filter((x) => x !== f);
+    else {
+      await fetch(conClave("/api/album?dia=" + al.dia + "&id=" + encodeURIComponent(f.id)), { method: "DELETE" }).catch(() => {});
+      al.nuevas = al.nuevas.filter((x) => x.id !== f.id);
+    }
+    alPintarMuro();
+  }
+
+  function abrirAlbum(n, primera) {
+    al.dia = n; al.corrida++; al.locales = [];
+    $("al-velo").hidden = false; $("al-zoom").hidden = true; $("al-tabs").hidden = !alDia().ruleta;
+    $("principal").inert = true;
+    document.body.style.overflow = "hidden";
+    if (primera && alFotos().length) {
+      $("al-revelar").hidden = false; $("al-final").hidden = true;
+      const t = $("al-titulo"); t.innerHTML = ""; t.append(document.createTextNode(alDia().titulo || "Nuestros recuerdos 📸"));
+      const sm = document.createElement("small"); sm.textContent = alDia().texto || ""; t.appendChild(sm);
+      alMostrarFoto(0); $("al-velo").scrollTop = 0; $("al-x").focus();
+    } else alMuro(false);
+  }
+  function cerrarAlbum() {
+    al.corrida++;
+    $("al-velo").hidden = true;
+    $("principal").inert = false;
+    document.body.style.overflow = "";
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+  $("al-x").onclick = cerrarAlbum;
+  $("al-tab-ruleta").onclick = () => abrirRuleta(al.dia);
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || $("al-velo").hidden || !$("ru-velo").hidden) return;
+    if (!$("al-zoom").hidden) { $("al-zoom").hidden = true; return; }
+    cerrarAlbum();
+  });
+
+  /* ---------- Ruleta de la peli: ponen las opciones en el momento y la giran ---------- */
+  const ru = { dia: 0, cfg: null, opciones: [], rot: 0, girando: false, raf: 0, audio: null, ultima: -1, ganadora: -1 };
+  const RU_COLORES = ["#e0475b", "#f39c4a", "#e7c14b", "#5cb87a", "#3fa3c4", "#5b7be0", "#9b6be0", "#d65fae", "#c98b5e", "#4fb3a6", "#e06b6b", "#7a8be0"];
+  const RU_MAX = 12;
+  const ruDia = () => ru.cfg || RULETA;
+  const ruLlave = () => "adviento-ruleta";
+  // La ruleta de pelis: una herramienta para usar cuando quieran (vive en una pestaña del día 10)
+  const RULETA = { titulo: "Ruleta de pelis", texto: "Pongan las pelis o series que quieran ver y giren la ruleta. Lo que salga, se ve 😏", frase: "¡Eso vemos! Yo pongo las palomitas 🍿" };
+  function ruNota(fr, t0, dur, vol = .08, tipo = "triangle") {
+    try {
+      ru.audio = ru.audio || new (window.AudioContext || window.webkitAudioContext)(); ru.audio.resume();
+      const a = ru.audio, t = a.currentTime + t0, o = a.createOscillator(), g = a.createGain();
+      o.type = tipo; o.frequency.value = fr;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .05);
+    } catch {}
+  }
+  function ruGuardar() { try { localStorage.setItem(ruLlave(), JSON.stringify(ru.opciones)); } catch {} }
+  function ruDibujar() {
+    const c = $("ru-canvas"), x = c.getContext("2d"), W = c.width, r = W / 2, n = ru.opciones.length;
+    x.clearRect(0, 0, W, W);
+    if (!n) {
+      x.fillStyle = "#2a1630"; x.beginPath(); x.arc(r, r, r, 0, 7); x.fill();
+      x.fillStyle = "rgba(255,246,230,.5)"; x.font = "italic 600 34px 'Cormorant Garamond', serif"; x.textAlign = "center";
+      x.fillText("Agrega opciones 🍿", r, r + 90);
+      return;
+    }
+    const seg = Math.PI * 2 / n;
+    for (let i = 0; i < n; i++) {
+      const a0 = ru.rot + i * seg - Math.PI / 2;
+      x.fillStyle = RU_COLORES[i % RU_COLORES.length];
+      x.beginPath(); x.moveTo(r, r); x.arc(r, r, r, a0, a0 + seg); x.closePath(); x.fill();
+      x.strokeStyle = "rgba(255,255,255,.55)"; x.lineWidth = 3; x.stroke();
+      // Texto a lo largo del gajo
+      x.save(); x.translate(r, r); x.rotate(a0 + seg / 2);
+      x.fillStyle = "#fff"; x.textAlign = "right"; x.textBaseline = "middle";
+      x.shadowColor = "rgba(0,0,0,.45)"; x.shadowBlur = 4;
+      let tam = n > 8 ? 30 : 36, txt = ru.opciones[i];
+      x.font = "700 " + tam + "px 'Cormorant Garamond', serif";
+      const max = r - 70;
+      while (x.measureText(txt).width > max && txt.length > 3) txt = txt.slice(0, -2) + "…";
+      x.fillText(txt, r - 22, 0);
+      x.restore();
+    }
+  }
+  function ruPintarLista() {
+    const ul = $("ru-lista"); ul.innerHTML = "";
+    ru.opciones.forEach((o, i) => {
+      const li = document.createElement("li"); li.style.setProperty("--c", RU_COLORES[i % RU_COLORES.length]);
+      const sp = document.createElement("span"); sp.textContent = o;
+      const b = document.createElement("button"); b.type = "button"; b.textContent = "×"; b.setAttribute("aria-label", "Quitar " + o);
+      b.onclick = () => { if (ru.girando) return; ru.opciones.splice(i, 1); ruCambio(); };
+      li.append(sp, b); ul.appendChild(li);
+    });
+    const n = ru.opciones.length;
+    $("ru-vacia").hidden = n >= 2;
+    $("ru-cuantas").textContent = n ? "(" + n + "/" + RU_MAX + ")" : "";
+    $("ru-girar").disabled = n < 2 || ru.girando;
+    $("ru-limpiar").hidden = !n;
+  }
+  function ruCambio() { ru.ganadora = -1; $("ru-tras").hidden = true; ruGuardar(); ruPintarLista(); ruDibujar(); }
+  $("ru-form").onsubmit = (e) => {
+    e.preventDefault();
+    const v = $("ru-input").value.trim().replace(/\s+/g, " ");
+    if (!v || ru.girando) return;
+    if (ru.opciones.length >= RU_MAX) { $("ru-res").innerHTML = "<small>Máximo " + RU_MAX + " opciones 😅</small>"; return; }
+    ru.opciones.push(v); $("ru-input").value = ""; $("ru-input").focus(); ruCambio();
+  };
+  $("ru-limpiar").onclick = () => { if (ru.girando || !confirm("¿Borrar todas las opciones?")) return; ru.opciones = []; $("ru-res").textContent = ""; ruCambio(); };
+
+  function ruGirar() {
+    const n = ru.opciones.length;
+    if (n < 2 || ru.girando) return;
+    ru.girando = true; ruPintarLista(); $("ru-tras").hidden = true; $("ru-res").textContent = "";
+    const seg = Math.PI * 2 / n, ganadora = Math.floor(Math.random() * n);
+    // Ángulo final: el centro (más o menos) de la ganadora queda bajo la flecha
+    const jitter = (Math.random() - .5) * seg * .7;
+    const meta = -((ganadora + .5) * seg + jitter);
+    const norm = (a) => ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    const desde = ru.rot, hasta = desde + (5 + Math.floor(Math.random() * 3)) * Math.PI * 2 + norm(meta - desde);
+    const dur = 4800 + Math.random() * 1200, t0 = performance.now();
+    const indice = () => Math.floor(norm(-ru.rot) / seg) % n;
+    ru.ultima = indice();
+    cancelAnimationFrame(ru.raf);
+    const paso = (t) => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+      ru.rot = desde + (hasta - desde) * e; ruDibujar();
+      const i = indice();
+      if (i !== ru.ultima) {
+        ru.ultima = i; ruNota(1400 + (i % 3) * 120, 0, .05, .04, "square");
+        const f = $("ru-flecha"); f.classList.remove("ru-tic"); void f.offsetWidth; f.classList.add("ru-tic");
+      }
+      if (p < 1) ru.raf = requestAnimationFrame(paso);
+      else ruFin(ganadora);
+    };
+    ru.raf = requestAnimationFrame(paso);
+  }
+  function ruFin(i) {
+    ru.girando = false; ru.ganadora = i; ruPintarLista();
+    const r = $("ru-res");
+    r.innerHTML = ""; r.append(document.createTextNode("🎬 " + ru.opciones[i] + " 🍿"));
+    const sm = document.createElement("small"); sm.textContent = ruDia().frase || "¡Eso es lo que vemos hoy!"; r.appendChild(sm);
+    r.classList.remove("ru-salta"); void r.offsetWidth; r.classList.add("ru-salta");
+    [784, 988, 1175, 1568].forEach((f, k) => ruNota(f, k * .1, .5, .08));
+    confeti(); vibrar([30, 30, 60]);
+    $("ru-tras").hidden = false; $("ru-quitar").hidden = ru.opciones.length <= 2;
+    $("ru-otra").focus();
+  }
+  $("ru-girar").onclick = ruGirar;
+  $("ru-otra").onclick = ruGirar;
+  $("ru-quitar").onclick = () => {
+    if (ru.ganadora < 0 || ru.girando) return;
+    ru.opciones.splice(ru.ganadora, 1); ruCambio(); $("ru-res").textContent = ""; setTimeout(ruGirar, 250);
+  };
+
+  function abrirRuleta(n, cfg) {
+    ru.dia = n; ru.cfg = cfg || null;
+    $("ru-tabs").hidden = $("al-velo").hidden;
+    $("ru-velo").hidden = false;
+    $("principal").inert = true;
+    document.body.style.overflow = "hidden";
+    $("ru-titulo").innerHTML = "";
+    $("ru-titulo").append(document.createTextNode((ruDia().titulo || "Ruleta de pelis") + " 🍿"));
+    const sm = document.createElement("small"); sm.textContent = ruDia().texto || "Pongan las pelis o series que quieran ver y giren la ruleta"; $("ru-titulo").appendChild(sm);
+    let guardadas = null; try { guardadas = JSON.parse(localStorage.getItem(ruLlave()) || "null"); } catch {}
+    ru.opciones = Array.isArray(guardadas) ? guardadas.slice(0, RU_MAX) : (ruDia().opciones || []).slice(0, RU_MAX);
+    $("ru-res").textContent = ""; ruCambio();
+    // Que la fuente cargue antes de dibujar el texto
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ruDibujar);
+    $("ru-input").focus();
+  }
+  function cerrarRuleta(volver) {
+    cancelAnimationFrame(ru.raf); ru.girando = false;
+    $("ru-velo").hidden = true;
+    // Desde la pestaña del álbum: "Recuerdos" vuelve al álbum; la × cierra todo el día
+    if (!$("al-velo").hidden) { if (volver === true) { $("al-tab-ruleta").focus(); return; } cerrarAlbum(); return; }
+    $("principal").inert = false;
+    document.body.style.overflow = "";
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+  $("ru-x").onclick = () => cerrarRuleta();
+  $("ru-tab-album").onclick = () => cerrarRuleta(true);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("ru-velo").hidden) cerrarRuleta(); });
 
   /* ---------- Tiquete de pedido: una impresora lo imprime línea por línea ---------- */
   const tq = { corrida: 0, dia: 0, audio: null };
@@ -4552,6 +5072,8 @@
       if (visible($("regalo"))) return "desenvolviendo el regalo del día " + d;
       if (visible($("vale"))) return "raspando el vale del día " + d;
       if (visible($("bk-velo"))) return "jugando basket en el día " + d + " 🏀";
+      if (visible($("al-velo")) && !visible($("ru-velo"))) return "viendo nuestras fotos en el día " + d + " 📸";
+      if (visible($("ru-velo"))) return "girando la ruleta de pelis 🍿";
       if (visible($("gr-velo"))) return "jugando a la garra en el día " + d + " 🧸";
       if (visible($("pt-velo"))) return "soplando las velitas del día " + d + " 🎂";
       if (visible($("rd-velo"))) return "en la radio del día " + d + " 📻";

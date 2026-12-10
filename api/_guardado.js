@@ -193,3 +193,35 @@ export async function agregarBesosGarra(partida) {
   if (conBaseDeDatos) await redis("SET", LLAVE_BESOS_GARRA, JSON.stringify(lista));
   else besosGarraEnMemoria = lista;
 }
+
+/* ---------- Fotos nuevas del álbum (las que se toman ese día y suben desde el calendario) ---------- */
+const llaveAlbum = (dia) => "adviento:" + ANIO + ":album-" + dia;
+const llaveAlbumImg = (id) => "adviento:" + ANIO + ":album-img:" + id;
+const albumEnMemoria = {}, albumImgEnMemoria = {};
+
+export async function leerAlbum(dia) {
+  if (!conBaseDeDatos) return albumEnMemoria[dia] || [];
+  const texto = await redis("GET", llaveAlbum(dia));
+  try { return texto ? JSON.parse(texto) : []; } catch { return []; }
+}
+
+export async function agregarFotoAlbum(dia, meta, imagen) {
+  const lista = await leerAlbum(dia);
+  lista.push(meta);
+  if (conBaseDeDatos) {
+    await redis("SET", llaveAlbumImg(meta.id), imagen);
+    await redis("SET", llaveAlbum(dia), JSON.stringify(lista));
+  } else { albumImgEnMemoria[meta.id] = imagen; albumEnMemoria[dia] = lista; }
+}
+
+export async function leerFotoAlbum(id) {
+  return conBaseDeDatos ? await redis("GET", llaveAlbumImg(id)) : albumImgEnMemoria[id] || null;
+}
+
+export async function quitarFotoAlbum(dia, id) {
+  const lista = (await leerAlbum(dia)).filter((f) => f.id !== id);
+  if (conBaseDeDatos) {
+    await redis("SET", llaveAlbum(dia), JSON.stringify(lista));
+    await redis("DEL", llaveAlbumImg(id));
+  } else { albumEnMemoria[dia] = lista; delete albumImgEnMemoria[id]; }
+}

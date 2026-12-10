@@ -18,6 +18,8 @@ export async function GET(request) {
     delete dia.pausado;
     // Las fotos también pasan por el servidor, para que no se puedan ver antes
     if (dia.foto) dia.foto = "/api/foto?dia=" + n + (prueba ? "&clave=" + encodeURIComponent(clave) : "");
+    // Varias fotos (álbum): cada una con su propia ruta, sin decir el nombre del archivo
+    if (Array.isArray(dia.fotos)) dia.fotos = dia.fotos.map(({ archivo, ...f }, i) => ({ ...f, url: "/api/foto?dia=" + n + "&n=" + (i + 1) + (prueba ? "&clave=" + encodeURIComponent(clave) : "") }));
     dias[n] = dia;
   }
 

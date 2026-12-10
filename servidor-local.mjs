@@ -29,7 +29,7 @@ const TIPOS = {
   ".json": "application/json", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
   ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json",
 };
-const API = { "/api/dias": "./api/dias.js", "/api/foto": "./api/foto.js", "/api/abrir": "./api/abrir.js", "/api/entrada": "./api/entrada.js", "/api/deseos": "./api/deseos.js", "/api/cumplir": "./api/cumplir.js", "/api/avisos": "./api/avisos.js", "/api/avisar": "./api/avisar.js", "/api/presencia": "./api/presencia.js", "/api/pastel": "./api/pastel.js", "/api/garra": "./api/garra.js" };
+const API = { "/api/dias": "./api/dias.js", "/api/foto": "./api/foto.js", "/api/abrir": "./api/abrir.js", "/api/entrada": "./api/entrada.js", "/api/deseos": "./api/deseos.js", "/api/cumplir": "./api/cumplir.js", "/api/avisos": "./api/avisos.js", "/api/avisar": "./api/avisar.js", "/api/presencia": "./api/presencia.js", "/api/pastel": "./api/pastel.js", "/api/garra": "./api/garra.js", "/api/album": "./api/album.js" };
 
 http.createServer(async (req, res) => {
   try {

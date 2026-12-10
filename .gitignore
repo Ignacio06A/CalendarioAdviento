@@ -1,3 +1,7 @@
 .env.local
 node_modules
 .vercel
+
+# Fotos originales: solo se suben las que usa el calendario (diaN-*.jpg)
+privado/fotos/*
+!privado/fotos/dia*.jpg
