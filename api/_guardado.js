@@ -225,3 +225,46 @@ export async function quitarFotoAlbum(dia, id) {
     await redis("DEL", llaveAlbumImg(id));
   } else { albumEnMemoria[dia] = lista; delete albumImgEnMemoria[id]; }
 }
+
+/* ---------- Mapa: a dónde quiere ir contigo (el último lugar del mapa) ---------- */
+const LLAVE_LUGARES_MAPA = "adviento:" + ANIO + ":lugares-mapa";
+let lugaresMapaEnMemoria = [];
+
+export async function leerLugaresMapa() {
+  if (!conBaseDeDatos) return lugaresMapaEnMemoria;
+  const texto = await redis("GET", LLAVE_LUGARES_MAPA);
+  try { return texto ? JSON.parse(texto) : []; } catch { return []; }
+}
+
+export async function agregarLugarMapa(lugar) {
+  const lista = await leerLugaresMapa();
+  lista.push(lugar);
+  if (conBaseDeDatos) await redis("SET", LLAVE_LUGARES_MAPA, JSON.stringify(lista));
+  else lugaresMapaEnMemoria = lista;
+}
+
+/* ---------- Qué tan lejos están: la última ubicación de cada uno (se borra sola a los 10 min) ---------- */
+const cercaEnMemoria = {};
+const unaVezEnMemoria = {};
+
+export async function leerUbicacion(quien) {
+  const llave = "adviento:" + ANIO + ":cerca-" + quien;
+  if (!conBaseDeDatos) { const x = cercaEnMemoria[llave]; return x && x.vence > Date.now() ? x.dato : null; }
+  const texto = await redis("GET", llave);
+  try { return texto ? JSON.parse(texto) : null; } catch { return null; }
+}
+
+export async function guardarUbicacion(quien, dato, segundos = 600) {
+  const llave = "adviento:" + ANIO + ":cerca-" + quien;
+  if (conBaseDeDatos) await redis("SET", llave, JSON.stringify(dato), "EX", String(segundos));
+  else cercaEnMemoria[llave] = { dato, vence: Date.now() + segundos * 1000 };
+}
+
+// true solo la primera vez dentro de ese tiempo (para no mandar el mismo aviso muchas veces)
+export async function primeraVez(nombre, segundos) {
+  const llave = "adviento:" + ANIO + ":una-vez-" + nombre;
+  if (conBaseDeDatos) return (await redis("SET", llave, "1", "NX", "EX", String(segundos))) === "OK";
+  if ((unaVezEnMemoria[llave] || 0) > Date.now()) return false;
+  unaVezEnMemoria[llave] = Date.now() + segundos * 1000;
+  return true;
+}

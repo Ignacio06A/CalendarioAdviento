@@ -15,6 +15,8 @@
 //  tipo: "ruleta"   -> ruleta para elegir la peli: ponen las opciones en el momento y la giran (texto, frase, opciones iniciales)
 //  tipo: "album"    -> fotos que se revelan como polaroid + espacio para subir la foto de ese día (fotos[{archivo,txt,fecha}], pendiente, ruleta: true = pestaña de ruleta)
 //                      en txt, lo que va entre ||…|| sale tapado ("🤫 toca aquí") y se ve al tocarlo
+//  tipo: "cerca"    -> distancia en vivo entre los dos celulares (cerca.html); tú lo abres desde el Taller
+//  tipo: "mapa"     -> mapa ilustrado con un caminito: lugares[{emoji,nombre,cuando,txt,desde,foto}], final (pregunta a dónde ir); {tiempo} = contador en vivo
 //  tipo: "pastel"   -> aniversario: pide un deseo y sopla las velitas; contador en vivo y carta (desde, letrero, carta{titulo,parrafos,firma})
 //
 //  Opcionales en cualquier día:
@@ -105,7 +107,8 @@ export const DIAS = [
     pendiente: { etiqueta: "10 DIC · PENDIENTE", txt: "Nuestra historia sigue… hay que agregar más, ¿quieres poner una hoy? 💙", otra: "¿Una más? 😏", leyenda: "10 de diciembre 💙", max: 3 },
     // Pestaña "🍿 Ruleta de pelis" dentro del día, para usarla cuando quieran
     ruleta: true },
-  { tipo: "digital", titulo: "Donde todo empezó", texto: "El lugar donde nos conocimos.", enlace: "https://maps.google.com/", boton: "Ver en el mapa", pausado: true },
+  // Día 11: qué tan lejos estamos. Con la ubicación de los dos celulares se ven dos corazoncitos que se acercan (cerca.html).
+  { tipo: "cerca", titulo: "¿Qué tan lejos estamos?", texto: "Hoy nos vemos… mira cómo me voy acercando 💙" },
   { tipo: "fisico",  titulo: "Foto impresa", texto: "Busca el paquete número 12. Pista: dentro de un libro.", pausado: true },
   { tipo: "vale",    titulo: "Vale por un desayuno en la cama", texto: "Elige el fin de semana que quieras.", pausado: true },
   { tipo: "digital", titulo: "Un video para ti", texto: "Grabé esto pensando en ti. (Sube tu video como 'no listado' y pega el enlace.)", enlace: "https://youtube.com/", boton: "Ver video", pausado: true },

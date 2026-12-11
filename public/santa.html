@@ -45,6 +45,9 @@
   .dia-bloque .entrada { padding:8px 0; border-top-color:var(--borde, #e3dccd); }
   .dia-bloque .nada { margin:4px 0 2px; font-style:italic; color:#8a80a0; }
   .dia-bloque.d-pastel { --fondo:#fff4e2; --borde:#ecd3a4; --tinta:#a2552e; }
+  .dia-bloque.d-cerca { --fondo:#eef2ff; --borde:#bccbf5; --tinta:#2f4fb0; }
+  .dia-bloque.d-cerca .volver { display:inline-block; margin:8px 0 4px; }
+  .dia-bloque.d-mapa { --fondo:#e8f6f2; --borde:#a9d8cb; --tinta:#1f6b5c; }
   .dia-bloque.d-garra { --fondo:#ffeef2; --borde:#f3c2cf; --tinta:#b0345a; }
   .vacio, .error { text-align:center; padding:20px 6px; color:#6a6080; font-style:italic; font-size:1.1rem; }
   .error { color:#9b1c2e; }
@@ -133,11 +136,13 @@
     if (!dias) { hoja.innerHTML = '<p class="error">No pude conectarme con el servidor.</p>'; return; }
     if (!dias.prueba) { try { localStorage.removeItem("taller-clave"); } catch {} return pedirClave("Esa clave no es correcta"); }
     try { localStorage.setItem("taller-clave", clave); } catch {}
+    if (location.hash === "#cerca") { location.replace("/cerca.html?clave=" + encodeURIComponent(clave)); return; }
     cargarAvisos(); iniciarEnVivo();
     const abiertos = await fetch("/api/dias", { cache: "no-store" }).then((r) => r.json()).then((d) => d.abiertas || []).catch(() => []);
     const pastel = await fetch("/api/pastel?clave=" + encodeURIComponent(clave), { cache: "no-store" }).then((r) => r.json()).then((d) => d.deseos || []).catch(() => []);
     const garra = await fetch("/api/garra?clave=" + encodeURIComponent(clave), { cache: "no-store" }).then((r) => r.json()).catch(() => ({}));
     const partidas = (garra.partidas || []).slice().sort((a, b) => b.fecha - a.fecha);
+    const mapa = await fetch("/api/mapa?clave=" + encodeURIComponent(clave), { cache: "no-store" }).then((r) => r.json()).then((d) => d.lugares || []).catch(() => []);
     const deseos = (lista.deseos || []).slice().sort((a, b) => b.fecha - a.fecha);
     const cumplidos = deseos.filter((d) => d.hecho).length;
     const entrada = (ic, meta, txt) => '<div class="entrada"><div class="ic">' + ic + '</div><div class="cuerpo"><div class="meta">' + meta + '</div><div class="txt">' + txt + '</div></div></div>';
@@ -148,7 +153,11 @@
       { dia: 9, clase: "d-garra", titulo: "😘 Besos que te debe la garra", datos: partidas, nada: "Todavía no ha ganado en la garra 🧸",
         html: () => '<p class="total">En total: <b>' + esc(garra.total || 0) + '</b> besos en ' + partidas.length + (partidas.length === 1 ? ' partida' : ' partidas') + '</p>' +
           partidas.map((p) => entrada("🧸", fecha(p.fecha), esc(p.besos) + " besos")).join("") },
-    ].filter((b) => b.datos.length || abiertos.includes(b.dia)).sort((a, b) => b.dia - a.dia);
+      { dia: 11, clase: "d-cerca", titulo: "📍 Qué tan lejos está", datos: [1],
+        html: () => '<p class="nada">Ábrelo cuando vayas a verla: los dos corazoncitos se acercan mientras ustedes se acercan 💞</p><a class="volver" href="/cerca.html?clave=' + encodeURIComponent(clave) + '">Abrir el radar 📍</a>' },
+      { dia: 0, soloConDatos: true, clase: "d-mapa", titulo: "🗺️ A dónde quiere ir contigo", datos: mapa, nada: "Todavía no ha terminado el mapa 👣",
+        html: () => mapa.slice().sort((a, b) => b.fecha - a.fecha).map((l) => l.sorpresa ? entrada("😏", fecha(l.fecha), "Eligió “Sorpréndeme”… te toca a ti escoger") : entrada("📍", fecha(l.fecha), esc(l.txt))).join("") },
+    ].filter((b) => b.soloConDatos ? b.datos.length : (b.datos.length || abiertos.includes(b.dia))).sort((a, b) => b.dia - a.dia);
     hoja.innerHTML =
       (porDia.length ? '<h2 class="seccion-h">Lo que se guardó cada día<small>Esto solo lo ves tú</small></h2>' +
         porDia.map((b) => '<div class="dia-bloque ' + b.clase + '"><h3><span class="dia-num">DÍA ' + b.dia + '</span>' + b.titulo + '</h3>' +

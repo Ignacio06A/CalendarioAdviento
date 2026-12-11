@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>¿Qué tan lejos estamos?</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="theme-color" content="#060b1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;700&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; }
+  html, body { margin:0; min-height:100%; }
+  body { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:40px 18px 30px;
+    font-family:"Cormorant Garamond", Georgia, serif; color:#fff6e6; text-align:center; overflow-x:hidden;
+    background:radial-gradient(ellipse at 50% 30%, #1b2b5c, #0a1230 60%, #050816); }
+  .estrellas { position:fixed; inset:0; pointer-events:none; z-index:-1; }
+  .estrellas i { position:absolute; width:2px; height:2px; border-radius:50%; background:#fff; animation:titila 3s ease-in-out infinite; }
+  @keyframes titila { 50% { opacity:.2; } }
+  h1 { margin:0; font:400 clamp(2.2rem, 9vw, 3rem)/1.1 "Great Vibes", cursive; color:#f2c66d; }
+  .sub { margin:0; font-style:italic; opacity:.8; font-size:1.1rem; }
+  .pista { position:relative; width:min(420px, 100%); height:120px; margin:10px 0 0; }
+  .pista::before { content:""; position:absolute; left:6%; right:6%; top:50%; border-top:3px dotted rgba(255,246,230,.35); }
+  .corazon { position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); transition:left 1.2s cubic-bezier(.4,1.3,.5,1), opacity .5s;
+    display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .corazon .em { font-size:3rem; line-height:1; filter:drop-shadow(0 0 12px rgba(255,120,160,.5)); animation:late 1.2s ease-in-out infinite; }
+  .corazon.yo-tu .em { filter:drop-shadow(0 0 12px rgba(91,149,255,.6)); }
+  .corazon .nom { font:700 .75rem "Courier Prime", monospace; letter-spacing:.12em; opacity:.75; }
+  .corazon.lejos { opacity:.3; }
+  .corazon.lejos .em { animation:none; }
+  @keyframes late { 50% { transform:scale(1.14); } }
+  .juntos-em { position:absolute; left:50%; top:50%; transform:translate(-50%, -50%) scale(0); font-size:4.2rem; transition:transform .6s cubic-bezier(.2,1.6,.4,1); }
+  .juntos .corazon { opacity:0; left:50% !important; }
+  .juntos .juntos-em { transform:translate(-50%, -50%) scale(1); animation:late 1s ease-in-out infinite .6s; }
+  .dist { margin:0; font:700 clamp(3rem, 15vw, 4.6rem)/1 "Cormorant Garamond", serif; color:#fff; text-shadow:0 0 30px rgba(242,198,109,.45); }
+  .dist small { display:block; font-size:1.15rem; font-weight:500; font-style:italic; color:#fff6e6; opacity:.85; text-shadow:none; margin-bottom:4px; }
+  .dist small.abajo { margin:6px 0 0; }
+  .frase { margin:0; min-height:1.6em; font:600 1.7rem/1.2 "Caveat", cursive; color:#ffe08a; }
+  .estado { margin:0; font-size:1rem; opacity:.75; font-style:italic; max-width:360px; }
+  .boton { margin-top:6px; padding:13px 26px; border:0; border-radius:99px; background:linear-gradient(180deg, #5b95ff, #2f62d8); color:#fff;
+    font:700 1.15rem "Cormorant Garamond", serif; cursor:pointer; box-shadow:0 10px 24px rgba(47,98,216,.45); }
+  .boton:focus-visible, a:focus-visible { outline:3px solid #f2c66d; outline-offset:3px; }
+  .notas { margin-top:auto; padding-top:18px; font-size:.92rem; opacity:.6; line-height:1.5; }
+  .notas a { color:#f2c66d; }
+  [hidden] { display:none !important; }
+  canvas { position:fixed; inset:0; pointer-events:none; z-index:5; }
+</style>
+</head>
+<body>
+<div class="estrellas" id="estrellas" aria-hidden="true"></div>
+<canvas id="confeti" aria-hidden="true"></canvas>
+
+<h1 id="titulo">¿Qué tan lejos estamos?</h1>
+<p class="sub" id="sub">Hoy nos vemos… mira cómo me voy acercando 💙</p>
+
+<div class="pista" id="pista" aria-hidden="true">
+  <div class="corazon" id="c-otro"><span class="em" id="em-otro">💙</span><span class="nom" id="nom-otro">YO</span></div>
+  <div class="corazon" id="c-yo"><span class="em" id="em-yo">💗</span><span class="nom" id="nom-yo">TÚ</span></div>
+  <div class="juntos-em">💞</div>
+</div>
+
+<div id="inicio">
+  <p class="estado" id="pide">Para ver qué tan cerca estamos, deja que la página vea dónde estás. Solo se muestra la distancia, nunca el lugar 🔒</p>
+  <button class="boton" id="activar">📍 Ver qué tan lejos estamos</button>
+</div>
+
+<div id="vivo" hidden>
+  <p class="dist" id="dist" aria-live="polite"></p>
+  <p class="frase" id="frase"></p>
+  <p class="estado" id="estado"></p>
+</div>
+
+<div class="notas" id="notas">
+  Se actualiza solo mientras esta página esté abierta 📱<br>Solo se ve la distancia, nunca dónde estás 🔒
+  <span id="volver" hidden><br><a href="/santa.html">Volver al Taller</a></span>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  let clave = q.get("clave");
+  if (!clave && !q.has("dia")) { try { clave = localStorage.getItem("taller-clave"); } catch {} }
+  const dia = parseInt(q.get("dia"), 10) || 11;
+  const como = q.get("como"); // solo para probar el lado de ella con tu clave
+  const enMarco = window.top !== window;
+  const api = "/api/cerca" + (clave ? "?clave=" + encodeURIComponent(clave) : "");
+  const est = { quien: null, pos: null, ultimoEnvio: 0, reloj: 0, vigia: null, juntos: false, wake: null, audio: null };
+
+  // Estrellitas de fondo
+  for (let i = 0; i < 50; i++) {
+    const s = document.createElement("i");
+    s.style.left = Math.random() * 100 + "%"; s.style.top = Math.random() * 100 + "%";
+    s.style.animationDelay = (Math.random() * 3).toFixed(2) + "s"; s.style.opacity = (.3 + Math.random() * .7).toFixed(2);
+    $("estrellas").appendChild(s);
+  }
+
+  function ponerRol(quien) {
+    est.quien = quien;
+    const soyEl = quien === "tu";
+    $("em-yo").textContent = soyEl ? "💙" : "💗"; $("em-otro").textContent = soyEl ? "💗" : "💙";
+    $("nom-yo").textContent = soyEl ? "TÚ" : "TÚ"; $("nom-otro").textContent = soyEl ? "ELLA" : "YO";
+    $("c-yo").classList.toggle("yo-tu", soyEl); $("c-otro").classList.toggle("yo-tu", !soyEl);
+    if (soyEl) $("sub").textContent = "Mira cómo se van acercando 💙";
+    $("volver").hidden = !soyEl || enMarco;
+  }
+  ponerRol(clave && como !== "ella" ? "tu" : "ella");
+
+  const formato = (m) => m >= 1000 ? (m / 1000).toFixed(m < 10000 ? 1 : 0).replace(".", ",") + " km" : Math.max(10, Math.round(m / 10) * 10) + " m";
+  function frase(m) {
+    if (m > 50000) return "Todavía lejitos… pero cada minuto falta menos 🥺";
+    if (m > 10000) return "Ya vamos en camino 🚗💨";
+    if (m > 3000) return "Cada vez más cerca 💙";
+    if (m > 1000) return "Ya casi… ¡prepárate! 👀";
+    if (m > 300) return "Ya está a la vuelta 🏃";
+    return "¡Ya casi se ven! 😍";
+  }
+  const hace = (s) => s < 60 ? "hace un momento" : "hace " + Math.round(s / 60) + " min";
+
+  // Qué tan separados se dibujan: 10 m = juntitos, 100 km o más = en las puntas
+  function separar(m) {
+    const f = m == null ? 1 : Math.max(0, Math.min(1, (Math.log10(Math.max(m, 10)) - 1) / 4));
+    const media = 44 * f; // % desde el centro
+    $("c-yo").style.left = (50 - Math.max(media, 7)) + "%";
+    $("c-otro").style.left = (50 + Math.max(media, 7)) + "%";
+  }
+  separar(null);
+
+  function pintar(r) {
+    $("inicio").hidden = true; $("vivo").hidden = false;
+    const soyEl = est.quien === "tu";
+    const o = r.otro;
+    if (!o) {
+      $("c-otro").classList.add("lejos"); separar(null);
+      $("dist").innerHTML = ""; $("dist").append("💤");
+      $("frase").textContent = "";
+      $("estado").textContent = soyEl ? "Ella todavía no ha abierto su radar… cuando lo abra, aquí vas a ver qué tan lejos está 💗" : "Yo todavía no he abierto el mío… en cuanto lo abra vas a ver qué tan lejos estoy 💙";
+      return;
+    }
+    $("c-otro").classList.toggle("lejos", o.hace > 180);
+    if (o.metros == null) { $("estado").textContent = "Buscando tu ubicación…"; return; }
+    const m = o.metros;
+    const precision = Math.min(200, ((est.pos?.prec || 0) + (o.prec || 0)) / 2);
+    const juntos = m <= Math.max(80, precision);
+    separar(m);
+    if (juntos) {
+      $("pista").classList.add("juntos");
+      $("dist").innerHTML = "¡Juntos! <small class='abajo'>" + (soyEl ? "Ya está contigo 💗" : "Ya estoy contigo 💙") + "</small>";
+      $("frase").textContent = "Lo mejor del día empieza ahora 💞";
+      if (!est.juntos) { est.juntos = true; festejar(); }
+    } else {
+      $("pista").classList.remove("juntos"); est.juntos = false;
+      $("dist").innerHTML = "<small>" + (soyEl ? "Está a" : "Estás a") + "</small>" + formato(m) + "<small class='abajo'>" + (soyEl ? "de ti" : "de mí") + "</small>";
+      $("frase").textContent = frase(m);
+    }
+    $("estado").textContent = o.hace > 180
+      ? (soyEl ? "Su radar se pausó (" + hace(o.hace) + "). Puede que haya cerrado la página." : "Mi radar se pausó (" + hace(o.hace) + ")… seguro ya voy manejando 😅")
+      : "Actualizado " + hace(o.hace);
+  }
+
+  async function enviar() {
+    est.ultimoEnvio = Date.now();
+    const cuerpo = { dia, como };
+    if (est.pos) Object.assign(cuerpo, est.pos);
+    const r = await fetch(api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo), cache: "no-store" })
+      .then((x) => x.json()).catch(() => null);
+    if (!r) { $("estado").textContent = "Sin conexión… reintentando 📶"; return; }
+    if (!r.ok) { $("inicio").hidden = true; $("vivo").hidden = false; $("dist").textContent = "🔒"; $("estado").textContent = "Esto se abre el día " + dia + " 💙"; return; }
+    if (r.quien !== est.quien) ponerRol(r.quien);
+    pintar(r);
+  }
+
+  function nota(fr, t0, dur) {
+    try {
+      est.audio = est.audio || new (window.AudioContext || window.webkitAudioContext)(); est.audio.resume();
+      const a = est.audio, t = a.currentTime + t0, o = a.createOscillator(), g = a.createGain();
+      o.type = "triangle"; o.frequency.value = fr;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.08, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .05);
+    } catch {}
+  }
+  function festejar() {
+    [784, 988, 1175, 1568, 1319, 1568].forEach((f, k) => nota(f, k * .12, .6));
+    try { navigator.vibrate && navigator.vibrate([60, 40, 60, 40, 200]); } catch {}
+    const cv = $("confeti"), cx = cv.getContext("2d"), r = devicePixelRatio || 1, W = innerWidth, H = innerHeight;
+    cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0);
+    const cols = ["#f2c66d", "#ff6f91", "#5b95ff", "#fff", "#ff9ff3"];
+    const ps = Array.from({ length: 140 }, () => ({ x: W / 2, y: H * .4, vx: (Math.random() - .5) * 12, vy: -Math.random() * 12 - 3, s: 4 + Math.random() * 5, c: cols[Math.random() * 5 | 0], r: Math.random() * 6, corazon: Math.random() < .25 }));
+    const t0 = performance.now();
+    (function paso(t) {
+      cx.clearRect(0, 0, W, H);
+      for (const p of ps) {
+        p.vy += .25; p.x += p.vx; p.y += p.vy; p.vx *= .99; p.r += .1;
+        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c;
+        if (p.corazon) { cx.font = (p.s * 3) + "px serif"; cx.fillText("💗", 0, 0); } else cx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .6);
+        cx.restore();
+      }
+      if (t - t0 < 4000) requestAnimationFrame(paso); else cx.clearRect(0, 0, W, H);
+    })(t0);
+  }
+
+  async function mantenerPantalla() {
+    try { if ("wakeLock" in navigator && !est.wake) { est.wake = await navigator.wakeLock.request("screen"); est.wake.addEventListener("release", () => { est.wake = null; }); } } catch {}
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && est.vigia != null) { mantenerPantalla(); enviar(); } });
+
+  function empezar() {
+    if (!("geolocation" in navigator)) { $("pide").textContent = "Este navegador no deja ver la ubicación 😢"; return; }
+    $("activar").disabled = true; $("activar").textContent = "Buscando dónde estás…";
+    nota(0, 0, 0); mantenerPantalla();
+    est.vigia = navigator.geolocation.watchPosition((p) => {
+      est.pos = { lat: p.coords.latitude, lon: p.coords.longitude, prec: Math.round(p.coords.accuracy || 0) };
+      if (Date.now() - est.ultimoEnvio > 3500) enviar();
+    }, (e) => {
+      $("activar").disabled = false; $("activar").textContent = "📍 Intentar otra vez";
+      $("pide").textContent = e.code === 1
+        ? "No me dejaste ver la ubicación 🥺 Actívala en los ajustes del navegador para esta página y vuelve a intentarlo."
+        : "No pude encontrar dónde estás… revisa que el GPS esté encendido 📡";
+      if (e.code === 1 && est.vigia != null) { navigator.geolocation.clearWatch(est.vigia); est.vigia = null; }
+    }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
+    // Aunque yo no me mueva, sigo preguntando cómo va el otro
+    clearInterval(est.reloj); est.reloj = setInterval(() => { if (document.visibilityState === "visible" && Date.now() - est.ultimoEnvio > 4500) enviar(); }, 5000);
+  }
+  $("activar").onclick = empezar;
+  // Si ya dio permiso antes, empieza solo
+  try { navigator.permissions?.query({ name: "geolocation" }).then((p) => { if (p.state === "granted") empezar(); }).catch(() => {}); } catch {}
+</script>
+</body>
+</html>

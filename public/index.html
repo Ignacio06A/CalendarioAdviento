@@ -622,6 +622,53 @@
   .gr-soltar:disabled { filter:grayscale(.6); cursor:default; }
   .gr-aviso-txt { min-height:1.6em; margin:0; text-align:center; font-size:1.15rem; font-style:italic; color:#fff6e6; }
 
+  /* ---------- Qué tan lejos estamos: la página cerca.html dentro del día ---------- */
+  .ce-velo { position:fixed; inset:0; z-index:56; background:#050816; animation:fundido .4s; }
+  .ce-velo[hidden] { display:none; }
+  .ce-velo iframe { display:block; width:100%; height:100%; border:0; }
+  .ce-x { position:absolute; top:12px; right:14px; z-index:2; width:42px; height:42px; border:0; border-radius:50%; background:rgba(255,255,255,.12); color:#fff; font-size:1.6rem; line-height:1; cursor:pointer; }
+  .ce-x:focus-visible { outline:3px solid var(--oro2); outline-offset:3px; }
+
+  /* ---------- Mapa de nuestros lugares: un caminito que se recorre lugar por lugar ---------- */
+  .mp-velo { position:fixed; inset:0; z-index:56; overflow-y:auto; overscroll-behavior:contain; padding:56px 12px 48px;
+    background:radial-gradient(ellipse at 50% 0%, rgba(20,48,58,.97), rgba(5,12,20,.99) 75%); animation:fundido .4s; }
+  .mp-velo[hidden], .mp-velo [hidden] { display:none !important; }
+  .mp-main { display:flex; flex-direction:column; align-items:center; gap:12px; width:min(400px, 94vw); margin:0 auto; color:#fff6e6; }
+  .mp-x { position:fixed; top:12px; right:14px; z-index:3; width:42px; height:42px; border:0; border-radius:50%; background:rgba(255,255,255,.12); color:#fff; font-size:1.6rem; line-height:1; cursor:pointer; }
+  .mp-x:focus-visible, .mp-velo button:focus-visible, .mp-velo textarea:focus-visible { outline:3px solid var(--oro2); outline-offset:3px; }
+  .mp-mapa { position:relative; width:100%; border-radius:22px; overflow:hidden; box-shadow:0 24px 50px rgba(0,0,0,.55), inset 0 0 0 2px rgba(242,198,109,.35); }
+  .mp-mapa svg { display:block; width:100%; height:auto; }
+  .mp-camino { fill:none; stroke:rgba(255,246,230,.45); stroke-width:4; stroke-linecap:round; stroke-dasharray:2 11; }
+  .mp-hecho { fill:none; stroke:#f2c66d; stroke-width:5; stroke-linecap:round; filter:drop-shadow(0 0 4px rgba(242,198,109,.7)); }
+  .mp-pin { cursor:default; }
+  .mp-pin circle { fill:#26303f; stroke:rgba(255,255,255,.35); stroke-width:2.5; transition:fill .4s, stroke .4s; }
+  .mp-pin text.mp-em { font-size:20px; opacity:.35; transition:opacity .4s; }
+  .mp-pin text.mp-nom { font:700 12.5px "Cormorant Garamond", serif; fill:rgba(255,246,230,.5); }
+  .mp-pin.mp-sig { cursor:pointer; }
+  .mp-pin.mp-sig circle { fill:#3a4a63; stroke:#f2c66d; animation:mp-late 1.3s ease-in-out infinite; }
+  .mp-pin.mp-sig text.mp-em { opacity:1; }
+  .mp-pin.mp-sig text.mp-nom { fill:#ffe08a; }
+  @keyframes mp-late { 50% { stroke-width:7; stroke:#fff3cf; } }
+  .mp-pin.mp-visto { cursor:pointer; }
+  .mp-pin.mp-visto circle { fill:#c8962f; stroke:#fff3cf; }
+  .mp-pin.mp-visto text.mp-em { opacity:1; }
+  .mp-pin.mp-visto text.mp-nom { fill:#fff6e6; }
+  .mp-pin:focus-visible circle { stroke:#fff; stroke-width:6; }
+  .mp-pista { margin:0; min-height:1.4em; text-align:center; font-style:italic; opacity:.85; }
+  .mp-modal { position:fixed; inset:0; z-index:4; display:grid; place-items:center; padding:20px; background:rgba(3,8,14,.72); backdrop-filter:blur(4px); animation:fundido .3s; overflow-y:auto; }
+  .mp-carta { position:relative; width:min(340px, 90vw); padding:22px 20px 18px; border-radius:16px; text-align:center; color:#2b2440;
+    background:linear-gradient(180deg, #fffaf0, #f3e6cc); box-shadow:0 24px 50px rgba(0,0,0,.55); animation:bk-abre .55s cubic-bezier(.2,1.5,.4,1); }
+  .mp-carta::before { content:""; position:absolute; inset:7px; border:1.5px dashed rgba(138,100,32,.35); border-radius:11px; pointer-events:none; }
+  .mp-tag { font:700 .72rem "Courier Prime", monospace; letter-spacing:.14em; color:#8a6420; }
+  .mp-carta h3 { margin:6px 0 8px; font:700 2rem/1.05 "Caveat", cursive; color:#1d3a8a; }
+  .mp-carta img { display:block; width:100%; max-height:42vh; object-fit:cover; margin:4px 0 10px; border:6px solid #fff; border-radius:3px; box-shadow:0 6px 16px rgba(0,0,0,.25); transform:rotate(-1.2deg); }
+  .mp-carta p { margin:0 0 14px; font:500 1.2rem/1.35 "Cormorant Garamond", serif; font-style:italic; }
+  .mp-tiempo { display:inline; font-style:normal; font-weight:700; color:#b0345a; white-space:normal; }
+  .mp-carta textarea { width:100%; min-height:80px; margin:0 0 10px; padding:10px 12px; border-radius:12px; border:1px solid #d8c49a; background:#fff;
+    font:500 1.1rem "Cormorant Garamond", serif; color:#2b2440; resize:vertical; }
+  .mp-botones { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .mp-botones .bk-otra { color:#8a6420; border-color:rgba(138,100,32,.5); }
+
   /* ---------- Álbum: fotos que se revelan como polaroid + espacio para la foto de hoy ---------- */
   .al-velo { position:fixed; inset:0; z-index:56; overflow-y:auto; overscroll-behavior:contain; padding:56px 12px 60px;
     background:radial-gradient(ellipse at 50% 0%, rgba(58,38,28,.97), rgba(14,9,8,.99) 75%); animation:fundido .4s; }
@@ -1495,6 +1542,35 @@
     <div class="bk-aviso-carta"><div id="gr-revela-em"></div><small class="bk-vale-sup" id="gr-revela-tag"></small><p id="gr-revela-txt"></p><button class="bk-boton" id="gr-revela-ok"></button></div>
   </div>
 </div>
+<div class="ce-velo" id="ce-velo" role="dialog" aria-modal="true" aria-label="Qué tan lejos estamos" hidden>
+  <button class="ce-x" id="ce-x" aria-label="Cerrar">×</button>
+  <iframe id="ce-marco" title="Qué tan lejos estamos" allow="geolocation; screen-wake-lock"></iframe>
+</div>
+<div class="mp-velo" id="mp-velo" role="dialog" aria-modal="true" aria-label="Nuestro mapa" hidden>
+  <button class="mp-x" id="mp-x" aria-label="Cerrar">×</button>
+  <div class="mp-main">
+    <p class="bk-titulo" id="mp-titulo"></p>
+    <div class="mp-mapa"><svg id="mp-svg" viewBox="0 0 360 620" role="group" aria-label="Mapa con nuestros lugares"></svg></div>
+    <p class="mp-pista" id="mp-pista" aria-live="polite"></p>
+    <button class="bk-otra" id="mp-otra" hidden>↺ Recorrer el camino otra vez</button>
+  </div>
+  <div class="mp-modal" id="mp-modal" hidden>
+    <div class="mp-carta" role="document">
+      <div class="mp-tag" id="mp-tag"></div>
+      <h3 id="mp-nombre"></h3>
+      <img id="mp-foto" alt="" hidden>
+      <p id="mp-txt"></p>
+      <div id="mp-pregunta" hidden>
+        <textarea id="mp-resp" maxlength="200" placeholder="Escribe a dónde…"></textarea>
+        <div class="mp-botones">
+          <button class="bk-boton" id="mp-enviar">Ponerlo en el mapa 📍</button>
+          <button class="bk-otra" id="mp-sorpresa">Sorpréndeme 😏</button>
+        </div>
+      </div>
+      <div class="mp-botones" id="mp-seguir-caja"><button class="bk-boton" id="mp-seguir">Seguir el camino 👣</button></div>
+    </div>
+  </div>
+</div>
 <div class="al-velo" id="al-velo" role="dialog" aria-modal="true" aria-label="Nuestros recuerdos" hidden>
   <button class="al-x" id="al-x" aria-label="Cerrar">×</button>
   <div class="al-main">
@@ -1754,6 +1830,10 @@
       '<path d="M3 3h18M12 3v6"/><path d="M8.5 9h7l-1 2h-5z"/><path d="M9.5 11 7 15.5l1.5 1.5M14.5 11l2.5 4.5-1.5 1.5"/><circle cx="12" cy="18.5" r="2.5"/>') },
     ruleta: { etiqueta: "Noche de peli", icono: svg(
       '<circle cx="12" cy="13" r="8"/><path d="M12 5v16M4 13h16M6.3 7.3l11.4 11.4M17.7 7.3 6.3 18.7"/><path d="M10 2h4l-2 3z"/>') },
+    cerca: { etiqueta: "Qué tan lejos estamos", icono: svg(
+      '<path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/>') },
+    mapa: { etiqueta: "Nuestros lugares", icono: svg(
+      '<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/>') },
     album: { etiqueta: "Nuestros recuerdos", icono: svg(
       '<rect x="4" y="3" width="14" height="17" rx="1" transform="rotate(-6 11 11.5)"/><rect x="7" y="6" width="8" height="8"/><path d="M8 17h6"/>') },
     tiquete: { etiqueta: "Pedido especial", icono: svg(
@@ -1974,6 +2054,8 @@
       else if (tipo === "garra") abrirGarra(n, primera);
       else if (tipo === "ruleta") abrirRuleta(n);
       else if (tipo === "album") abrirAlbum(n, primera);
+      else if (tipo === "mapa") abrirMapa(n, primera);
+      else if (tipo === "cerca") abrirCerca(n);
       else if (primera && tipo === "fisico") desenvolver(n);
       else if (primera && tipo === "vale") rascar(n);
       else mostrar(n, !yaAbierta);
@@ -3142,6 +3224,225 @@
   $("gr-x").onclick = cerrarGarra;
   $("gr-otra").onclick = () => { grReiniciar(); $("gr-soltar").focus(); };
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("gr-velo").hidden) cerrarGarra(); });
+
+  /* ---------- Qué tan lejos estamos: dos corazoncitos que se acercan con la ubicación de los dos ---------- */
+  function abrirCerca(n) {
+    const marco = $("ce-marco");
+    marco.src = "/cerca.html?dia=" + n + (claveURL ? "&clave=" + encodeURIComponent(claveURL) : "");
+    $("ce-velo").hidden = false; $("principal").inert = true; document.body.style.overflow = "hidden";
+    $("ce-x").focus();
+  }
+  function cerrarCerca() {
+    $("ce-velo").hidden = true; $("ce-marco").src = "about:blank";
+    $("principal").inert = false; document.body.style.overflow = "";
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+  $("ce-x").onclick = cerrarCerca;
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("ce-velo").hidden) cerrarCerca(); });
+
+  /* ---------- Mapa de nuestros lugares: un corazoncito recorre el camino y en cada lugar sale un recuerdo ---------- */
+  const mp = { dia: 0, corrida: 0, visto: 0, pts: [], largos: [], total: 0, andando: false, reloj: 0, audio: null, abierto: -1 };
+  const mpDia = () => DATOS[mp.dia] || {};
+  const mpLugares = () => mpDia().lugares || [];
+  const mpFinal = () => mpDia().final || null;
+  const mpN = () => mpLugares().length + (mpFinal() ? 1 : 0);
+  const mpLlave = () => "adviento-mapa-" + mp.dia;
+  const MP_NS = "http://www.w3.org/2000/svg";
+  function mpNota(fr, t0, dur, vol = .07, tipo = "sine") {
+    try {
+      mp.audio = mp.audio || new (window.AudioContext || window.webkitAudioContext)(); mp.audio.resume();
+      const a = mp.audio, t = a.currentTime + t0, o = a.createOscillator(), g = a.createGain();
+      o.type = tipo; o.frequency.value = fr;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .05);
+    } catch {}
+  }
+  // Tiempo en vivo desde una fecha ("2022-09-12"): años, meses, días, horas, minutos y segundos
+  function mpTiempo(desde) {
+    const [a, m, d] = String(desde).split("-").map(Number), ini = new Date(a, m - 1, d), ahora = new Date();
+    let meses = (ahora.getFullYear() - ini.getFullYear()) * 12 + ahora.getMonth() - ini.getMonth();
+    let ancla = new Date(ini); ancla.setMonth(ini.getMonth() + meses);
+    if (ancla > ahora) { meses--; ancla = new Date(ini); ancla.setMonth(ini.getMonth() + meses); }
+    let r = Math.max(0, Math.floor((ahora - ancla) / 1000));
+    const dias = Math.floor(r / 86400); r %= 86400;
+    const h = Math.floor(r / 3600); r %= 3600;
+    const pl = (n, uno, varios) => n + " " + (n === 1 ? uno : varios);
+    const partes = [pl(Math.floor(meses / 12), "año", "años"), pl(meses % 12, "mes", "meses"), pl(dias, "día", "días"),
+      pl(h, "hora", "horas"), pl(Math.floor(r / 60), "minuto", "minutos")];
+    return partes.join(", ") + " y " + pl(r % 60, "segundo", "segundos");
+  }
+  function mpPintarTexto(el, txt, desde) {
+    el.textContent = "";
+    String(txt || "").split("{tiempo}").forEach((parte, i) => {
+      if (i) { const t = document.createElement("span"); t.className = "mp-tiempo"; t.dataset.desde = desde || ""; t.textContent = mpTiempo(desde); el.appendChild(t); }
+      el.append(parte);
+    });
+  }
+  function mpActualizarTiempos() { document.querySelectorAll(".mp-tiempo").forEach((t) => { t.textContent = mpTiempo(t.dataset.desde); }); }
+
+  function mpEl(tag, attrs, padre) { const e = document.createElementNS(MP_NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (padre) padre.appendChild(e); return e; }
+  function mpArmar() {
+    const svg = $("mp-svg"); svg.innerHTML = "";
+    const n = mpN(), W = 360, H = 620;
+    // Fondo: tierra, un río y adornitos
+    const defs = mpEl("defs", {}, svg);
+    const gr = mpEl("radialGradient", { id: "mp-tierra", cx: "50%", cy: "40%", r: "75%" }, defs);
+    mpEl("stop", { offset: "0", "stop-color": "#1f4a45" }, gr); mpEl("stop", { offset: "1", "stop-color": "#0d2228" }, gr);
+    mpEl("rect", { x: 0, y: 0, width: W, height: H, fill: "url(#mp-tierra)" }, svg);
+    mpEl("path", { d: "M-10 150 C 80 112, 130 192, 220 165 S 330 122, 380 158", fill: "none", stroke: "rgba(91,149,255,.35)", "stroke-width": 16, "stroke-linecap": "round" }, svg);
+    mpEl("path", { d: "M-10 150 C 80 112, 130 192, 220 165 S 330 122, 380 158", fill: "none", stroke: "rgba(159,192,255,.25)", "stroke-width": 3, "stroke-dasharray": "6 10" }, svg);
+    [[30, 70, "🌳"], [320, 120, "🌲"], [40, 330, "🏡"], [325, 390, "🌳"], [28, 520, "🌲"], [330, 560, "🏘️"], [175, 40, "⭐"], [300, 30, "🌙"], [60, 430, "🌷"], [290, 290, "🌲"], [150, 600, "🌱"]]
+      .forEach(([x, y, e]) => { const t = mpEl("text", { x, y, "text-anchor": "middle", "font-size": 22, opacity: .55 }, svg); t.textContent = e; });
+    // Puntos: inicio abajo y los lugares subiendo en zigzag
+    const pts = [{ x: W / 2, y: H - 22 }];
+    for (let i = 0; i < n; i++) {
+      const y = H - 95 - i * ((H - 175) / Math.max(1, n - 1));
+      pts.push({ x: i % 2 === 0 ? 105 : 255, y });
+    }
+    mp.pts = pts;
+    let d = "M" + pts[0].x + " " + pts[0].y;
+    const segs = [];
+    for (let i = 1; i < pts.length; i++) {
+      const p = pts[i - 1], q = pts[i], s = " C " + p.x + " " + (p.y - 55) + ", " + q.x + " " + (q.y + 55) + ", " + q.x + " " + q.y;
+      d += s; segs.push(d);
+    }
+    mpEl("path", { d, class: "mp-camino" }, svg);
+    const hecho = mpEl("path", { d, class: "mp-hecho", id: "mp-hecho" }, svg);
+    // Largo del camino hasta cada lugar
+    mp.largos = [0]; segs.forEach((sd) => { const t = mpEl("path", { d: sd }, svg); mp.largos.push(t.getTotalLength()); t.remove(); });
+    mp.total = hecho.getTotalLength();
+    hecho.style.strokeDasharray = mp.total; hecho.style.strokeDashoffset = mp.total;
+    const ini = mpEl("text", { x: pts[0].x, y: pts[0].y + 4, "text-anchor": "middle", "font-size": 11, fill: "rgba(255,246,230,.6)", "font-family": "Courier Prime, monospace", "letter-spacing": "2" }, svg);
+    ini.textContent = "INICIO";
+    // Pines
+    for (let i = 0; i < n; i++) {
+      const p = pts[i + 1], l = mpLugares()[i] || mpFinal(), esFinal = i >= mpLugares().length;
+      const g = mpEl("g", { class: "mp-pin", "data-i": i, transform: "translate(" + p.x + " " + p.y + ")", tabindex: -1, role: "button" }, svg);
+      g.setAttribute("aria-label", (l.nombre || "Lugar " + (i + 1)));
+      mpEl("circle", { r: 22 }, g);
+      const em = mpEl("text", { class: "mp-em", "text-anchor": "middle", y: 7 }, g); em.textContent = esFinal ? "❔" : (l.emoji || "📍");
+      const lado = p.x < W / 2 ? 1 : -1;
+      const nom = mpEl("text", { class: "mp-nom", "text-anchor": lado > 0 ? "start" : "end", x: lado * 30, y: 5 }, g); nom.textContent = l.nombre || "";
+      g.addEventListener("click", () => mpTocar(i));
+      g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); mpTocar(i); } });
+    }
+    // El corazoncito que camina
+    const yo = mpEl("text", { id: "mp-yo", "text-anchor": "middle", "font-size": 24 }, svg); yo.textContent = "💙";
+  }
+  function mpPonerYo(largo) {
+    const hecho = $("mp-hecho"), p = hecho.getPointAtLength(Math.min(largo, mp.total));
+    $("mp-yo").setAttribute("x", p.x); $("mp-yo").setAttribute("y", p.y - 26);
+    hecho.style.strokeDashoffset = mp.total - largo;
+  }
+  function mpEstado() {
+    document.querySelectorAll("#mp-svg .mp-pin").forEach((g) => {
+      const i = +g.dataset.i;
+      g.classList.toggle("mp-visto", i < mp.visto); g.classList.toggle("mp-sig", i === mp.visto);
+      g.setAttribute("tabindex", i <= mp.visto ? 0 : -1);
+    });
+    const n = mpN();
+    $("mp-pista").textContent = mp.visto >= n ? "Toca cualquier lugar para volver a leerlo 💙" : mp.visto === 0 ? "Toca el primer lugar para empezar el camino 👣" : "Sigue el caminito hasta el siguiente lugar 👣";
+    $("mp-otra").hidden = mp.visto < n;
+  }
+  async function mpTocar(i) {
+    if (mp.andando || i > mp.visto) return;
+    if (i < mp.visto) { mpAbrirCarta(i, false); return; }
+    // Caminar hasta el siguiente lugar
+    const id = mp.corrida; mp.andando = true;
+    const desde = mp.largos[i], hasta = mp.largos[i + 1], dur = 1300, t0 = performance.now();
+    for (let k = 0; k < 4; k++) mpNota([1047, 1175, 1319, 1568][k], k * .28, .3, .03);
+    await new Promise((res) => {
+      const paso = (t) => {
+        if (id !== mp.corrida) return res();
+        const p = Math.min(1, (t - t0) / dur), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        mpPonerYo(desde + (hasta - desde) * e);
+        if (p < 1) requestAnimationFrame(paso); else res();
+      };
+      requestAnimationFrame(paso);
+    });
+    if (id !== mp.corrida) return;
+    mp.andando = false; mp.visto = i + 1; mpEstado();
+    [784, 988, 1175].forEach((f, k) => mpNota(f, k * .1, .5, .06, "triangle")); vibrar(20);
+    try { localStorage.setItem(mpLlave() + "-visto", String(mp.visto)); } catch {}
+    mpAbrirCarta(i, true);
+  }
+  function mpAbrirCarta(i, nuevo) {
+    mp.abierto = i;
+    const l = mpLugares()[i], esFinal = !l, f = mpFinal() || {};
+    const dato = l || f;
+    $("mp-tag").textContent = esFinal ? "❔ LUGAR " + (i + 1) + " · PRÓXIMAMENTE" : (dato.emoji || "📍") + " LUGAR " + (i + 1) + (dato.cuando ? " · " + String(dato.cuando).toUpperCase() : "");
+    $("mp-nombre").textContent = dato.nombre || "";
+    const foto = $("mp-foto"); foto.hidden = !dato.foto; foto.onerror = () => { foto.hidden = true; }; if (dato.foto) foto.src = dato.foto;
+    let guardada = null; try { guardada = localStorage.getItem(mpLlave() + "-resp"); } catch {}
+    if (esFinal && guardada !== null) mpPintarTexto($("mp-txt"), guardada ? "Me dijiste que quieres ir a: “" + guardada + "” 📍 Ahí vamos a ir 💙" : "Me pediste que te sorprenda… y lo voy a hacer 😏💙");
+    else mpPintarTexto($("mp-txt"), dato.txt, dato.desde);
+    const preguntar = esFinal && guardada === null;
+    $("mp-pregunta").hidden = !preguntar; $("mp-seguir-caja").hidden = preguntar;
+    $("mp-resp").value = ""; $("mp-enviar").disabled = false;
+    $("mp-seguir").textContent = !nuevo ? "Cerrar" : i >= mpN() - 1 ? "Ver nuestro mapa 💙" : "Seguir el camino 👣";
+    $("mp-modal").hidden = false;
+    clearInterval(mp.reloj); mp.reloj = setInterval(mpActualizarTiempos, 1000);
+    (preguntar ? $("mp-resp") : $("mp-seguir")).focus();
+  }
+  function mpCerrarCarta() {
+    $("mp-modal").hidden = true; clearInterval(mp.reloj);
+    if (mp.visto >= mpN() && mp.abierto >= mpN() - 1 && !mp.festejado) mpFestejar();
+    const g = document.querySelector('#mp-svg .mp-pin[data-i="' + Math.min(mp.visto, mpN() - 1) + '"]'); if (g) g.focus();
+  }
+  $("mp-seguir").onclick = mpCerrarCarta;
+  function mpFestejar() {
+    mp.festejado = true; confeti(); sonido("campanas"); vibrar([30, 30, 60]); mpTituloFinal();
+  }
+  function mpTituloFinal() {
+    const t = $("mp-titulo"); t.innerHTML = ""; t.append(document.createTextNode(mpDia().tituloFinal || "Nuestro mapa 💙"));
+    const sm = document.createElement("small"); sm.textContent = mpDia().textoFinal || "…y todo lo que nos falta por recorrer"; t.appendChild(sm);
+  }
+  async function mpResponder(txt) {
+    const b = $("mp-enviar"); b.disabled = true;
+    const r = await fetch(conClave("/api/mapa"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ dia: mp.dia, txt, sorpresa: !txt }) })
+      .then((x) => x.json()).catch(() => null);
+    if (!r || !r.ok) { b.disabled = false; alert("No se pudo enviar, inténtalo otra vez 🥺"); return; }
+    try { localStorage.setItem(mpLlave() + "-resp", txt); } catch {}
+    $("mp-pregunta").hidden = true; $("mp-seguir-caja").hidden = false;
+    mpPintarTexto($("mp-txt"), txt ? (mpFinal()?.ok || "Anotado en nuestro mapa 📍💙") : "Trato hecho… te voy a sorprender 😏💙");
+    $("mp-seguir").textContent = "Ver nuestro mapa 💙"; $("mp-seguir").focus();
+    [784, 988, 1175, 1568].forEach((f, k) => mpNota(f, k * .1, .5, .07, "triangle"));
+  }
+  $("mp-enviar").onclick = () => { const v = $("mp-resp").value.trim(); if (!v) { $("mp-resp").focus(); return; } mpResponder(v); };
+  $("mp-sorpresa").onclick = () => mpResponder("");
+  $("mp-otra").onclick = () => { mp.corrida++; mp.andando = false; mp.visto = 0; mp.festejado = false; mpPonerYo(0); mpEstado(); mpTitulo(); };
+  function mpTitulo() {
+    const t = $("mp-titulo"); t.innerHTML = ""; t.append(document.createTextNode(mpDia().titulo || "Donde todo empezó 🗺️"));
+    const sm = document.createElement("small"); sm.textContent = mpDia().texto || "Sigue el caminito y toca cada lugar"; t.appendChild(sm);
+  }
+
+  function abrirMapa(n, primera) {
+    mp.dia = n; mp.corrida++; mp.andando = false; mp.festejado = false;
+    $("mp-velo").hidden = false; $("mp-modal").hidden = true;
+    $("principal").inert = true;
+    document.body.style.overflow = "hidden";
+    mpTitulo(); mpArmar();
+    let visto = 0; try { visto = +localStorage.getItem(mpLlave() + "-visto") || 0; } catch {}
+    // Si lo cerró a medio camino, sigue donde iba; si ya lo terminó (o es otro dispositivo), se ve todo el mapa
+    mp.visto = primera ? 0 : visto > 0 && visto < mpN() ? visto : mpN();
+    mpPonerYo(mp.largos[mp.visto] || 0); mpEstado();
+    if (mp.visto >= mpN()) { mp.festejado = true; mpTituloFinal(); }
+    $("mp-velo").scrollTop = 0;
+    const g = document.querySelector('#mp-svg .mp-pin[data-i="' + Math.min(mp.visto, mpN() - 1) + '"]'); if (g) g.focus(); else $("mp-x").focus();
+  }
+  function cerrarMapa() {
+    mp.corrida++; clearInterval(mp.reloj);
+    $("mp-velo").hidden = true; $("mp-modal").hidden = true;
+    $("principal").inert = false;
+    document.body.style.overflow = "";
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+  $("mp-x").onclick = cerrarMapa;
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || $("mp-velo").hidden) return;
+    if (!$("mp-modal").hidden && $("mp-pregunta").hidden) { mpCerrarCarta(); return; }
+    if ($("mp-modal").hidden) cerrarMapa();
+  });
 
   /* ---------- Álbum: las fotos se revelan como polaroid; al final falta la de hoy ---------- */
   const al = { dia: 0, corrida: 0, i: 0, prog: 0, listo: false, nuevas: [], locales: [], audio: null, ultX: null, ultY: null };
@@ -5072,6 +5373,8 @@
       if (visible($("regalo"))) return "desenvolviendo el regalo del día " + d;
       if (visible($("vale"))) return "raspando el vale del día " + d;
       if (visible($("bk-velo"))) return "jugando basket en el día " + d + " 🏀";
+      if (visible($("ce-velo"))) return "viendo qué tan lejos estás en el día " + d + " 📍";
+      if (visible($("mp-velo"))) return "recorriendo nuestro mapa en el día " + d + " 🗺️";
       if (visible($("al-velo")) && !visible($("ru-velo"))) return "viendo nuestras fotos en el día " + d + " 📸";
       if (visible($("ru-velo"))) return "girando la ruleta de pelis 🍿";
       if (visible($("gr-velo"))) return "jugando a la garra en el día " + d + " 🧸";
