@@ -1,6 +1,23 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": "public",
   "functions": {
-    "api/foto.js": { "includeFiles": "privado/**" }
-  }
+    "api/index.js": { "includeFiles": "privado/**" }
+  },
+  "rewrites": [
+    { "source": "/api/dias", "destination": "/api/index?ruta=dias" },
+    { "source": "/api/entrada", "destination": "/api/index?ruta=entrada" },
+    { "source": "/api/abrir", "destination": "/api/index?ruta=abrir" },
+    { "source": "/api/foto", "destination": "/api/index?ruta=foto" },
+    { "source": "/api/deseos", "destination": "/api/index?ruta=deseos" },
+    { "source": "/api/cumplir", "destination": "/api/index?ruta=cumplir" },
+    { "source": "/api/avisos", "destination": "/api/index?ruta=avisos" },
+    { "source": "/api/avisar", "destination": "/api/index?ruta=avisar" },
+    { "source": "/api/presencia", "destination": "/api/index?ruta=presencia" },
+    { "source": "/api/pastel", "destination": "/api/index?ruta=pastel" },
+    { "source": "/api/garra", "destination": "/api/index?ruta=garra" },
+    { "source": "/api/album", "destination": "/api/index?ruta=album" },
+    { "source": "/api/mapa", "destination": "/api/index?ruta=mapa" },
+    { "source": "/api/cerca", "destination": "/api/index?ruta=cerca" }
+  ]
 }

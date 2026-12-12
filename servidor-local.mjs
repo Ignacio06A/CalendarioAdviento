@@ -3,7 +3,7 @@
 // Opcional, en un archivo .env.local (no se sube a internet):
 //   CLAVE_PRUEBA=tu-clave-secreta     -> abre http://localhost:3000/?clave=tu-clave-secreta
 //   FECHA_SIMULADA=2026-12-10T08:00:00-06:00   -> finge que es otra fecha (solo aquí)
-// Si cambias api/_dias.js, detén el servidor (Ctrl+C) y vuelve a iniciarlo.
+// Si cambias interno/_dias.js, detén el servidor (Ctrl+C) y vuelve a iniciarlo.
 // Lo abierto se guarda en memoria (se borra al reiniciar), salvo que pongas en .env.local
 // KV_REST_API_URL y KV_REST_API_TOKEN de tu base de datos de Vercel.
 import http from "node:http";
@@ -29,13 +29,16 @@ const TIPOS = {
   ".json": "application/json", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
   ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json",
 };
-const API = { "/api/dias": "./api/dias.js", "/api/foto": "./api/foto.js", "/api/abrir": "./api/abrir.js", "/api/entrada": "./api/entrada.js", "/api/deseos": "./api/deseos.js", "/api/cumplir": "./api/cumplir.js", "/api/avisos": "./api/avisos.js", "/api/avisar": "./api/avisar.js", "/api/presencia": "./api/presencia.js", "/api/pastel": "./api/pastel.js", "/api/garra": "./api/garra.js", "/api/album": "./api/album.js", "/api/mapa": "./api/mapa.js", "/api/cerca": "./api/cerca.js" };
+// En Vercel todas estas rutas las atiende una sola función (api/index.js) y
+// vercel.json les pasa ?ruta=... Aquí hacemos lo mismo para probarlo igual.
+const API = { "/api/dias": "dias", "/api/foto": "foto", "/api/abrir": "abrir", "/api/entrada": "entrada", "/api/deseos": "deseos", "/api/cumplir": "cumplir", "/api/avisos": "avisos", "/api/avisar": "avisar", "/api/presencia": "presencia", "/api/pastel": "pastel", "/api/garra": "garra", "/api/album": "album", "/api/mapa": "mapa", "/api/cerca": "cerca" };
 
 http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://localhost:" + PUERTO);
     if (API[url.pathname]) {
-      const modulo = await import(API[url.pathname]);
+      url.searchParams.set("ruta", API[url.pathname]);
+      const modulo = await import("./api/index.js");
       const manejar = modulo[req.method];
       if (!manejar) { res.writeHead(405).end(); return; }
       const partes = [];

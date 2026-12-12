@@ -1,6 +1,6 @@
 // ==========================================================
 //  Textos generales de la página (estos sí son públicos).
-//  El contenido de los 24 días está en api/_dias.js, en el
+//  El contenido de los 24 días está en interno/_dias.js, en el
 //  servidor, para que no se pueda ver antes de tiempo.
 // ==========================================================
 
