@@ -3366,19 +3366,31 @@
     $("ab-guia").innerHTML = txt + (txt === "Pon el dedo y no lo sueltes" ? "<small>12 segundos</small>" : "");
   }
   function abAudio() {
-    try { abz.audio = abz.audio || new (window.AudioContext || window.webkitAudioContext)(); abz.audio.resume(); } catch {}
+    try {
+      // En iPhone, esto hace que el latido suene aunque el teléfono esté en silencio
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+      abz.audio = abz.audio || new (window.AudioContext || window.webkitAudioContext)();
+      abz.audio.resume();
+    } catch {}
   }
-  function abGolpe(freq, cuando, dur, vol) {
+  function abGolpe(freq, cuando, dur, vol, tipo) {
     if (!abz.audio) return;
     const a = abz.audio, t = a.currentTime + cuando, o = a.createOscillator(), g = a.createGain();
-    o.type = "sine"; o.frequency.setValueAtTime(freq, t);
-    o.frequency.exponentialRampToValueAtTime(freq * .72, t + dur);
+    o.type = tipo || "sine"; o.frequency.setValueAtTime(freq, t);
+    o.frequency.exponentialRampToValueAtTime(Math.max(30, freq * .62), t + dur);
     g.gain.setValueAtTime(.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + .015);
+    g.gain.exponentialRampToValueAtTime(vol, t + .012);
     g.gain.exponentialRampToValueAtTime(.0001, t + dur);
     o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .03);
   }
-  function abLatido() { if (!abz.sonido) return; abGolpe(58, 0, .16, .045); abGolpe(44, .17, .22, .03); }
+  function abLatido() {
+    if (!abz.sonido) return;
+    // "lub-dub" con cuerpo grave y armónicos medios que sí se alcanzan a oír en el parlante del celular
+    abGolpe(190, 0, .12, .32);
+    abGolpe(380, 0, .06, .12, "triangle");
+    abGolpe(135, .17, .18, .26);
+    abGolpe(270, .17, .075, .08, "triangle");
+  }
   function abHoja(ver) { $("ab-hoja").hidden = !ver; }
 
   function abPaso(ts) {

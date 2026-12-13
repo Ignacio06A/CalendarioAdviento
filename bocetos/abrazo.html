@@ -209,25 +209,28 @@
   /* ---------- Sonido del latido ---------- */
   function despertarAudio() {
     try {
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
       audio = audio || new (window.AudioContext || window.webkitAudioContext)();
       audio.resume();
     } catch {}
   }
-  function golpe(freq, cuando, dur, vol) {
+  function golpe(freq, cuando, dur, vol, tipo) {
     if (!audio) return;
     const a = audio, t = a.currentTime + cuando;
     const o = a.createOscillator(), g = a.createGain();
-    o.type = "sine"; o.frequency.setValueAtTime(freq, t);
-    o.frequency.exponentialRampToValueAtTime(freq * .72, t + dur);
+    o.type = tipo || "sine"; o.frequency.setValueAtTime(freq, t);
+    o.frequency.exponentialRampToValueAtTime(Math.max(30, freq * .62), t + dur);
     g.gain.setValueAtTime(.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + .015);
+    g.gain.exponentialRampToValueAtTime(vol, t + .012);
     g.gain.exponentialRampToValueAtTime(.0001, t + dur);
     o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .03);
   }
   function latido(ahora) {
     if (!sonido) return;
-    golpe(58, 0, .16, .045);
-    golpe(44, .17, .22, .03);
+    golpe(190, 0, .12, .32);
+    golpe(380, 0, .06, .12, "triangle");
+    golpe(135, .17, .18, .26);
+    golpe(270, .17, .075, .08, "triangle");
   }
 
   /* ---------- Vibración ---------- */
