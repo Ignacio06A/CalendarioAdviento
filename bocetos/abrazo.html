@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b0a16">
+<title>Boceto · Día 12 · El abrazo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px 14px;
+    font-family: "Cormorant Garamond", Georgia, serif; color: #fff6e6; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 42%, #241634 0%, #120d26 46%, #07050f 100%);
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  }
+  [hidden] { display: none !important; }
+  .marco { position: relative; z-index: 2; width: min(400px, 92vw); display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .boceto {
+    margin: 0 0 6px; padding: 4px 13px; border-radius: 99px; border: 1px solid rgba(255,143,163,.35);
+    font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: #ffb3c1; opacity: .85;
+  }
+  h1 {
+    margin: 0; font: 400 clamp(2.4rem, 9vw, 3rem)/1 "Great Vibes", cursive; color: #ffd9df;
+    text-shadow: 0 0 26px rgba(255,111,145,.4);
+  }
+  .guia {
+    margin: 10px 0 0; min-height: 1.5em; font-size: 1.22rem; font-style: italic; color: #fff1f3;
+    transition: opacity .3s;
+  }
+  .guia small { display: block; margin-top: 2px; font-size: .78rem; font-style: normal; letter-spacing: .12em; text-transform: uppercase; opacity: .5; }
+
+  /* ---------- La escena ---------- */
+  .escena {
+    position: relative; width: min(310px, 86vw); aspect-ratio: 1; margin: 14px auto 4px;
+    display: grid; place-items: center; touch-action: none; cursor: pointer; outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .escena:focus-visible { outline: 2px solid rgba(255,143,163,.6); outline-offset: 8px; border-radius: 50%; }
+  .halo {
+    position: absolute; inset: -14%; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(255,111,145,.55), rgba(255,111,145,.12) 55%, transparent 72%);
+    opacity: .18; transition: opacity .2s; filter: blur(6px);
+  }
+  .anillo { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none; }
+  .anillo .fondo { fill: none; stroke: rgba(255,246,230,.1); stroke-width: 3; }
+  .anillo .progreso { fill: none; stroke: url(#degradado); stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset .08s linear; filter: drop-shadow(0 0 6px rgba(255,111,145,.55)); }
+  .ondas { position: absolute; inset: 16%; border-radius: 50%; pointer-events: none; }
+  .ondas i {
+    position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(255,143,163,.35);
+    opacity: 0; transform: scale(.7);
+  }
+  .escena.activa .ondas i { animation: onda 1.8s ease-out infinite; }
+  .ondas i:nth-child(2) { animation-delay: .6s; }
+  .ondas i:nth-child(3) { animation-delay: 1.2s; }
+  @keyframes onda { 0% { opacity: .5; transform: scale(.7); } 100% { opacity: 0; transform: scale(1.28); } }
+
+  .corazon {
+    position: relative; z-index: 2; width: 54%; aspect-ratio: 1; display: grid; place-items: center;
+    filter: drop-shadow(0 0 30px rgba(255,77,120,.6)); will-change: transform; transform-origin: 50% 55%;
+  }
+  .corazon svg { width: 100%; height: 100%; overflow: visible; }
+  .corazon .relleno { fill: url(#corazonGrad); transition: filter .25s; }
+  .corazon .brillo { fill: rgba(255,255,255,.35); }
+
+  .doce {
+    position: absolute; left: 50%; bottom: -6px; translate: -50% 0; white-space: nowrap;
+    font-size: .64rem; letter-spacing: .24em; text-transform: uppercase; color: #ffb3c1; opacity: .55;
+  }
+
+  /* ---------- Controles ---------- */
+  .barra { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+  .icono {
+    width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,246,230,.18);
+    background: rgba(255,246,230,.05); color: #fff6e6; font-size: 1rem; cursor: pointer; opacity: .7;
+    transition: opacity .2s, border-color .2s;
+  }
+  .icono:hover { opacity: 1; border-color: rgba(255,143,163,.5); }
+
+  /* ---------- La tarjeta final ---------- */
+  .hoja {
+    position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; padding: 18px;
+    background: rgba(5,3,10,.66); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    animation: fundido .3s ease;
+  }
+  @keyframes fundido { from { opacity: 0; } }
+  .tarjeta {
+    position: relative; width: min(370px, 100%); max-height: 88dvh; overflow: auto;
+    padding: 34px 26px 24px; border-radius: 20px; text-align: center; color: #3a1b22;
+    background:
+      radial-gradient(circle at 16% 10%, rgba(255,255,255,.7), transparent 40%),
+      repeating-linear-gradient(0deg, rgba(150,80,80,.03) 0 2px, transparent 2px 4px),
+      linear-gradient(165deg, #fff7f0, #f3ddcd);
+    box-shadow: 0 36px 80px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.6);
+    animation: entra .5s cubic-bezier(.2,.9,.25,1.15);
+  }
+  @keyframes entra { from { opacity: 0; transform: translateY(22px) scale(.93); } }
+  .tarjeta .sello {
+    position: absolute; top: -20px; left: 50%; translate: -50% 0; width: 52px; height: 52px;
+    display: grid; place-items: center; border-radius: 50%; font-size: 1.4rem;
+    background: radial-gradient(circle at 35% 30%, #ff8fa3, #c92a4e); color: #fff0f3;
+    box-shadow: 0 8px 20px rgba(180,30,70,.5);
+  }
+  .etiqueta { margin: 6px 0 8px; font-size: .6rem; letter-spacing: .26em; text-transform: uppercase; color: #a13b4f; }
+  .tarjeta h2 { margin: 0 0 14px; font: 400 2.5rem/1.05 "Great Vibes", cursive; color: #b02a48; }
+  .tarjeta h2 small {
+    display: block; margin-top: 7px; font: italic 500 1.04rem/1.35 "Cormorant Garamond", Georgia, serif;
+    color: #8b2f3f; letter-spacing: .01em;
+  }
+  .texto { margin: 0; font: italic 500 1.24rem/1.42 "Cormorant Garamond", Georgia, serif; }
+  .posdata { margin: 14px 0 0; font-size: 1rem; line-height: 1.4; opacity: .8; }
+  .firma { margin: 18px 0 4px; font: 500 1.22rem/1.25 "Caveat", cursive; color: #8b2f3f; }
+  .boton {
+    margin-top: 16px; padding: 10px 24px; border-radius: 99px; border: 0; cursor: pointer;
+    background: linear-gradient(180deg, #ff9db1, #c92a4e); color: #fff3f5;
+    font: 700 1rem "Cormorant Garamond", serif; box-shadow: 0 10px 22px rgba(180,30,70,.35);
+  }
+  .boton:active { transform: scale(.97); }
+  .enlace { display: block; margin: 10px auto 0; border: 0; background: none; cursor: pointer; font: 500 .95rem "Cormorant Garamond", serif; color: #6b4a52; text-decoration: underline; text-underline-offset: 3px; opacity: .7; }
+
+  #particulas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+  @media (max-height: 620px) { .escena { width: min(250px, 68vw); } h1 { font-size: 2.2rem; } .guia { font-size: 1.1rem; } }
+</style>
+</head>
+<body>
+
+<main class="marco">
+  <p class="boceto">Boceto · día 12</p>
+  <h1>Un abrazo</h1>
+  <p class="guia" id="guia" aria-live="polite">Pon el dedo y no lo sueltes<small>12 segundos</small></p>
+
+  <div class="escena" id="escena" role="button" tabindex="0" aria-label="Mantén presionado para el abrazo de 12 segundos">
+    <div class="halo" id="halo"></div>
+    <div class="ondas" aria-hidden="true"><i></i><i></i><i></i></div>
+    <svg class="anillo" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <linearGradient id="degradado" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff9db1"/><stop offset=".7" stop-color="#ff4d78"/><stop offset="1" stop-color="#ffd6a1"/>
+        </linearGradient>
+        <linearGradient id="corazonGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffc2cd"/><stop offset=".45" stop-color="#ff6f91"/><stop offset="1" stop-color="#cf2450"/>
+        </linearGradient>
+        <radialGradient id="luzCorazon" cx=".34" cy=".26" r=".82">
+          <stop offset="0" stop-color="#fff1f4" stop-opacity=".95"/>
+          <stop offset=".32" stop-color="#ffb3c1" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#ff4d78" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle class="fondo" cx="50" cy="50" r="46"/>
+      <circle class="progreso" id="anillo" cx="50" cy="50" r="46"/>
+    </svg>
+    <div class="corazon" id="corazon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path class="relleno" d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/>
+        <path fill="url(#luzCorazon)" d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="barra">
+    <button class="icono" id="sonido" type="button" aria-label="Silenciar sonido" title="Sonido">🔊</button>
+    <button class="icono" id="otra" type="button" aria-label="Empezar de nuevo" title="Empezar de nuevo">↺</button>
+  </div>
+</main>
+
+<div class="hoja" id="hoja" hidden>
+  <div class="tarjeta" role="dialog" aria-modal="true" aria-labelledby="t-final">
+    <div class="sello" aria-hidden="true">🤍</div>
+    <p class="etiqueta">Un abrazo para ti</p>
+    <h2 id="t-final">12 segundos<small>uno por cada día que falta para Navidad</small></h2>
+    <p class="texto">Ese latido no era del teléfono: era el mío. Los 12 segundos fueron la muestra; el abrazo de verdad te lo debo. Cobra cuando me veas.</p>
+    <p class="firma">Con todo mi amor,<br>Ignacio</p>
+    <button class="boton" id="repetir" type="button">Otra vez 🤍</button>
+    <button class="enlace" id="cerrar" type="button">Volver al corazón</button>
+  </div>
+</div>
+
+<canvas id="particulas" aria-hidden="true"></canvas>
+
+<script>
+  const $ = (s) => document.querySelector(s);
+  const escena = $("#escena"), corazon = $("#corazon"), halo = $("#halo"), anillo = $("#anillo"), guia = $("#guia");
+  const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const DURACION = 12000;
+  const CIRC = 2 * Math.PI * 46;
+  anillo.style.strokeDasharray = CIRC;
+  anillo.style.strokeDashoffset = CIRC;
+
+  let p = 0;              // 0..1
+  let sosteniendo = false;
+  let logrado = false;
+  let ultimo = 0;
+  let beat = -1;
+  let puedeVibrar = typeof navigator.vibrate === "function";
+  let sonido = true;
+  let audio = null;
+  let pista = "";
+
+  /* ---------- Textos de la guía ---------- */
+  function ponerGuia(txt) {
+    if (pista === txt) return;
+    pista = txt;
+    guia.innerHTML = txt + (txt === "Pon el dedo y no lo sueltes" ? "<small>12 segundos</small>" : "");
+  }
+
+  /* ---------- Sonido del latido ---------- */
+  function despertarAudio() {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      audio.resume();
+    } catch {}
+  }
+  function golpe(freq, cuando, dur, vol) {
+    if (!audio) return;
+    const a = audio, t = a.currentTime + cuando;
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(freq, t);
+    o.frequency.exponentialRampToValueAtTime(freq * .72, t + dur);
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + .015);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .03);
+  }
+  function latido(ahora) {
+    if (!sonido) return;
+    golpe(58, 0, .16, .045);
+    golpe(44, .17, .22, .03);
+  }
+
+  /* ---------- Vibración ---------- */
+  function vibrar(patron) {
+    if (puedeVibrar) { try { navigator.vibrate(patron); } catch {} }
+  }
+
+  /* ---------- Bucle principal ---------- */
+  function paso(ts) {
+    const dt = Math.min(64, ts - (ultimo || ts));
+    ultimo = ts;
+
+    if (sosteniendo && !logrado) p = Math.min(1, p + dt / DURACION);
+    else if (!sosteniendo && !logrado) p = Math.max(0, p - dt / DURACION * .55);
+
+    // pulso del corazón
+    const f = (ts / 900) % 1;
+    const pulso = Math.max(0, 1 - f * 4.2);
+    const fuerza = sosteniendo ? 1 : .55;
+    const escala = 1 + .06 * p + .075 * pulso * fuerza;
+    corazon.style.transform = "scale(" + escala.toFixed(4) + ")";
+    halo.style.opacity = (.16 + .72 * p).toFixed(3);
+
+    // anillo
+    anillo.style.strokeDashoffset = CIRC * (1 - p);
+
+    // latido: vibración + sonido una vez por pulso
+    const indice = Math.floor(ts / 900);
+    if (indice !== beat) {
+      beat = indice;
+      if (sosteniendo && !logrado) { vibrar(40); latido(ts); }
+    }
+
+    // guía
+    if (!logrado) {
+      if (sosteniendo) ponerGuia(p > .86 ? "Ya casi…" : "Así… no me sueltes");
+      else if (p > .02) ponerGuia("Me soltaste… pero aquí sigo 💙");
+      else ponerGuia("Pon el dedo y no lo sueltes");
+    }
+
+    if (p >= 1 && !logrado) terminar();
+
+    requestAnimationFrame(paso);
+  }
+
+  /* ---------- Empezar / soltar ---------- */
+  function empezar() {
+    if (logrado) reiniciar();
+    despertarAudio();
+    sosteniendo = true;
+    escena.classList.add("activa");
+    ponerGuia(p > .86 ? "Ya casi…" : "Así… no me sueltes");
+  }
+  function soltar() {
+    if (!sosteniendo) return;
+    sosteniendo = false;
+    escena.classList.remove("activa");
+    vibrar(0);
+    if (!logrado && p > .02) ponerGuia("Me soltaste… pero aquí sigo 💙");
+  }
+
+  escena.addEventListener("pointerdown", (e) => { e.preventDefault(); try { escena.setPointerCapture?.(e.pointerId); } catch {} empezar(); });
+  window.addEventListener("pointerup", soltar);
+  window.addEventListener("pointercancel", soltar);
+  window.addEventListener("blur", soltar);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) soltar(); });
+  escena.addEventListener("contextmenu", (e) => e.preventDefault());
+
+  escena.addEventListener("keydown", (e) => {
+    if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); empezar(); }
+  });
+  escena.addEventListener("keyup", (e) => {
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); soltar(); }
+  });
+
+  /* ---------- Final ---------- */
+  function terminar() {
+    logrado = true;
+    p = 1;
+    sosteniendo = false;
+    escena.classList.remove("activa");
+    vibrar([50, 70, 50, 70, 260]);
+    ponerGuia("Listo. Ese fue mi abrazo.");
+    corazon.style.transform = "scale(1.12)";
+    halo.style.opacity = .95;
+    if (!reducido) lluviaDeCorazones();
+    setTimeout(() => { $("#hoja").hidden = false; $("#repetir").focus({ preventScroll: true }); }, 850);
+  }
+
+  /* ---------- Corazones ---------- */
+  function lluviaDeCorazones() {
+    const cv = $("#particulas"), cx = cv.getContext("2d"), r = devicePixelRatio || 1;
+    const W = innerWidth, H = innerHeight;
+    cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0);
+    const ps = Array.from({ length: 34 }, () => ({
+      x: W / 2 + (Math.random() - .5) * W * .5, y: H * .5 + (Math.random() - .5) * 60,
+      vx: (Math.random() - .5) * 3.2, vy: -1.2 - Math.random() * 2.8,
+      s: 10 + Math.random() * 14, a: .5 + Math.random() * .5, rot: (Math.random() - .5) * .6,
+      vida: 0,
+    }));
+    const t0 = performance.now();
+    (function paso2(t) {
+      const k = (t - t0) / 1000;
+      cx.clearRect(0, 0, W, H);
+      for (const q of ps) {
+        q.x += q.vx + Math.sin(k * 2 + q.s) * .35; q.y += q.vy; q.vy *= .995;
+        const op = Math.max(0, q.a * (1 - k / 3.4));
+        cx.save(); cx.translate(q.x, q.y); cx.rotate(q.rot); cx.globalAlpha = op;
+        cx.font = q.s + "px serif"; cx.fillText("🤍", 0, 0); cx.restore();
+      }
+      if (k < 3.4) requestAnimationFrame(paso2); else cx.clearRect(0, 0, W, H);
+    })(t0);
+  }
+
+  /* ---------- Reiniciar / cerrar ---------- */
+  function reiniciar() {
+    p = 0; logrado = false; sosteniendo = false; pista = "";
+    $("#hoja").hidden = true;
+    escena.classList.remove("activa");
+    anillo.style.strokeDashoffset = CIRC;
+    corazon.style.transform = "scale(1)";
+    halo.style.opacity = ".18";
+    vibrar(0);
+    ponerGuia("Pon el dedo y no lo sueltes");
+  }
+  $("#repetir").onclick = reiniciar;
+  $("#cerrar").onclick = () => { $("#hoja").hidden = true; };
+  $("#otra").onclick = reiniciar;
+
+  $("#sonido").onclick = (e) => {
+    e.stopPropagation();
+    sonido = !sonido;
+    $("#sonido").textContent = sonido ? "🔊" : "🔇";
+    $("#sonido").setAttribute("aria-label", sonido ? "Silenciar sonido" : "Activar sonido");
+  };
+  $("#sonido").addEventListener("pointerdown", (e) => e.stopPropagation());
+
+  /* ---------- Arranque ---------- */
+  ponerGuia("Pon el dedo y no lo sueltes");
+  requestAnimationFrame(paso);
+</script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boceto · Día 12 · La docena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 26px 12px 40px;
+    font-family: "Cormorant Garamond", Georgia, serif; color: #fff6e6; overflow-x: hidden;
+    background: radial-gradient(ellipse at 50% 18%, #2a1f4d 0%, #120d26 55%, #07050f 100%);
+  }
+  [hidden] { display: none !important; }
+  body.con-hoja { overflow: hidden; }
+  #nieve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+  .marco { position: relative; z-index: 1; width: min(430px, 94vw); display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .boceto {
+    margin: 0 0 2px; padding: 4px 13px; border-radius: 99px; border: 1px solid rgba(242,198,109,.35);
+    font-size: .64rem; letter-spacing: .28em; text-transform: uppercase; color: #f2c66d; opacity: .8;
+  }
+  h1 {
+    margin: 0; font: 400 clamp(2.5rem, 10vw, 3.3rem)/1 "Great Vibes", cursive; color: #f2c66d;
+    text-shadow: 0 0 22px rgba(242,198,109,.38), 0 2px 0 rgba(0,0,0,.35);
+  }
+  .sub { margin: 0; font-size: 1.16rem; line-height: 1.35; max-width: 330px; }
+  .sub b { color: #f2c66d; font-weight: 700; }
+  .progreso {
+    margin: 0; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; opacity: .58;
+    min-height: 1.2em; transition: color .4s, opacity .4s;
+  }
+  .progreso.listo { color: #f2c66d; opacity: .95; }
+
+  /* ---------- Rejilla de ventanitas ---------- */
+  .rejilla { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 4px; }
+  .ventana {
+    position: relative; aspect-ratio: 1 / 1.12; padding: 0; overflow: hidden; cursor: pointer; color: inherit;
+    border-radius: 14px; border: 1px solid rgba(242,198,109,.28);
+    background: linear-gradient(160deg, rgba(255,255,255,.085), rgba(255,255,255,.022));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 12px 22px rgba(0,0,0,.34);
+    transition: transform .18s ease, box-shadow .25s, border-color .25s, opacity .3s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ventana:hover { transform: translateY(-3px); border-color: rgba(242,198,109,.6); }
+  .ventana:active { transform: scale(.955); }
+  .ventana:focus-visible { outline: 2px solid #f2c66d; outline-offset: 3px; }
+  .ventana::before, .ventana::after {
+    content: ""; position: absolute; background: linear-gradient(180deg, #f7d98f, #c8962f); opacity: .78;
+    transition: opacity .35s, transform .35s;
+  }
+  .ventana::before { top: -12%; bottom: -12%; left: 50%; width: 14px; margin-left: -7px; }
+  .ventana::after { left: -12%; right: -12%; top: 50%; height: 14px; margin-top: -7px; }
+  .sello {
+    position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2;
+    width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 34% 28%, #2b2049, #120d26 72%);
+    border: 1px solid rgba(242,198,109,.55);
+    box-shadow: 0 0 0 3px rgba(18,13,38,.92), 0 6px 14px rgba(0,0,0,.45);
+    font: 700 1.14rem/1 "Cormorant Garamond", serif; color: #f2c66d;
+    transition: background .35s, color .35s, border-color .35s, transform .35s, box-shadow .35s;
+  }
+  .ventana.abierta { opacity: .74; }
+  .ventana.abierta::before, .ventana.abierta::after { opacity: .14; }
+  .ventana.abierta .sello {
+    background: rgba(127,209,168,.14); border-color: rgba(127,209,168,.62); color: #9cf0c4;
+    transform: scale(.94);
+  }
+  .temblor { animation: temblor .38s ease; }
+  @keyframes temblor { 20% { transform: translateX(-4px); } 40% { transform: translateX(4px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+
+  /* ---------- La 12: dorada ---------- */
+  .ventana.oro {
+    border-color: rgba(242,198,109,.7);
+    background: linear-gradient(150deg, rgba(242,198,109,.22), rgba(200,150,47,.055) 60%);
+  }
+  .oro::before, .oro::after { background: linear-gradient(180deg, #fff1c4, #e0b055); opacity: .95; }
+  .oro .sello {
+    background: radial-gradient(circle at 34% 28%, #6d4b13, #3a2405 72%);
+    border-color: #ffe3a3; color: #fff0c0; font-size: 1.02rem;
+  }
+  .oro.listo { animation: brilla 2.6s ease-in-out infinite; }
+  .oro.listo .sello { box-shadow: 0 0 0 3px rgba(58,36,5,.92), 0 0 22px rgba(255,214,120,.8); }
+  @keyframes brilla {
+    50% { box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 0 30px rgba(242,198,109,.42); border-color: #ffe3a3; }
+  }
+  .candado {
+    position: absolute; left: 0; right: 0; bottom: 7px; z-index: 2;
+    font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; color: #f2c66d; opacity: .82;
+  }
+  .oro.listo .candado { animation: late .9s ease-in-out infinite; }
+  @keyframes late { 50% { opacity: .35; } }
+
+  .nota { margin: 2px 0 0; font-size: .98rem; font-style: italic; opacity: .72; max-width: 320px; }
+  .boton {
+    padding: 11px 24px; border-radius: 99px; border: 0; cursor: pointer;
+    background: linear-gradient(180deg, #f6d27a, #c8962f); color: #3a2405;
+    font: 700 1.05rem "Cormorant Garamond", serif; box-shadow: 0 10px 24px rgba(200,150,47,.38);
+    transition: transform .15s;
+  }
+  .boton:active { transform: scale(.96); }
+  .boton.suave { background: transparent; color: #fff6e6; box-shadow: none; border: 1px solid rgba(255,255,255,.22); font-size: .95rem; padding: 8px 18px; opacity: .8; }
+  .boton.suave:hover { opacity: 1; border-color: rgba(242,198,109,.5); }
+
+  /* ---------- La hoja con el mensaje ---------- */
+  .hoja {
+    position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; padding: 18px;
+    background: rgba(6,4,14,.72); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+    animation: fundido .25s ease;
+  }
+  @keyframes fundido { from { opacity: 0; } }
+  .tarjeta {
+    position: relative; width: min(380px, 100%); max-height: 86vh; overflow: auto;
+    padding: 32px 24px 22px; border-radius: 18px; border: 1px solid rgba(255,255,255,.5);
+    background:
+      radial-gradient(circle at 12% 6%, rgba(255,255,255,.55), transparent 36%),
+      repeating-linear-gradient(0deg, rgba(150,110,60,.032) 0 2px, transparent 2px 4px),
+      linear-gradient(165deg, #fdf7e8, #ecd9b6);
+    color: #3a2405; text-align: center;
+    box-shadow: 0 34px 70px rgba(0,0,0,.62);
+    animation: entra .45s cubic-bezier(.2,.9,.25,1.15);
+  }
+  @keyframes entra { from { opacity: 0; transform: translateY(20px) scale(.94); } }
+  .etiqueta { margin: 0 0 10px; font-size: .6rem; letter-spacing: .24em; text-transform: uppercase; color: #8b2f4f; opacity: .9; }
+  .numero { margin: -2px 0 6px; font: 700 .68rem/1 "Cormorant Garamond", serif; letter-spacing: .22em; color: #8a6420; opacity: .7; }
+  .cita { margin: 0; font: italic 500 1.42rem/1.4 "Cormorant Garamond", Georgia, serif; }
+  .astro { display: block; margin: 18px 0 12px; color: #c8962f; font-size: .9rem; }
+  .pie { margin: 0; font: 500 1.1rem/1 "Caveat", cursive; color: #8b2f4f; opacity: .9; }
+  .enlace {
+    margin-top: 18px; border: 0; background: none; cursor: pointer; padding: 6px 10px;
+    font: 500 1rem "Cormorant Garamond", serif; color: #6b5426; text-decoration: underline; text-underline-offset: 4px; opacity: .8;
+  }
+  .enlace:hover { opacity: 1; }
+
+  /* ---------- El vale ---------- */
+  .tarjeta.vale { border: 2px solid rgba(200,150,47,.55); padding-top: 30px; }
+  .tarjeta.vale::after {
+    content: ""; position: absolute; inset: 7px; border-radius: 12px; border: 1px dashed rgba(200,150,47,.4); pointer-events: none;
+  }
+  .vale-titulo { margin: 4px 0 10px; font: 400 2.15rem/1.1 "Great Vibes", cursive; color: #a13b2a; }
+  .estampa {
+    display: inline-block; margin: 0 auto 10px; padding: 4px 12px; border-radius: 99px;
+    border: 1px dashed rgba(161,59,42,.55); color: #a13b2a;
+    font-size: .55rem; letter-spacing: .18em; text-transform: uppercase; rotate: -3deg;
+  }
+  .vale-txt { margin: 8px 2px 0; font-size: 1.06rem; line-height: 1.45; }
+  .firma { margin: 16px 0 4px; font: 500 1.2rem/1.2 "Caveat", cursive; }
+  .tarjeta .boton { margin-top: 14px; }
+
+  .aviso {
+    position: fixed; left: 50%; bottom: 20px; translate: -50% 0; z-index: 9;
+    padding: 9px 16px; border-radius: 99px; border: 1px solid rgba(242,198,109,.4);
+    background: rgba(18,13,38,.96); color: #fff6e6; font-size: .95rem; white-space: nowrap;
+    box-shadow: 0 12px 26px rgba(0,0,0,.55); opacity: 0; pointer-events: none;
+    transition: opacity .22s;
+  }
+  .aviso.visible { opacity: 1; }
+
+  #confeti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 7; }
+  @media (max-width: 360px) { .sello { width: 38px; height: 38px; } }
+</style>
+</head>
+<body>
+<canvas id="nieve" aria-hidden="true"></canvas>
+
+<main class="marco">
+  <p class="boceto">Boceto · día 12</p>
+  <h1>La docena</h1>
+  <p class="sub">Quedan <b>12 días</b> para Navidad.<br>Así que te hice una docena de cositas.</p>
+  <p class="progreso" id="progreso" aria-live="polite">0 de 11 abiertas</p>
+
+  <div class="rejilla" id="rejilla"></div>
+
+  <p class="nota">Toca cada ventanita 💙<br>La número 12 se abre cuando estén las otras once.</p>
+  <button class="boton suave" id="reiniciar" type="button">Volver a empezar</button>
+</main>
+
+<div class="hoja" id="hoja" hidden>
+  <div class="tarjeta" id="tarjeta" role="dialog" aria-modal="true" aria-labelledby="hoja-titulo"></div>
+</div>
+
+<div class="aviso" id="aviso" role="status"></div>
+<canvas id="confeti" aria-hidden="true"></canvas>
+
+<script>
+  const $ = (s) => document.querySelector(s);
+  const LLAVE = "adviento-docena-boceto";
+  const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Textos de ejemplo: se cambian aquí (o se los paso a _dias.js cuando lo aprobemos).
+  const COSAS = [
+    "Tu risa cuando algo te da pena y te tapas la cara con las manos.",
+    "Cómo me abrazas cuando nos vemos después de días… y no me sueltas.",
+    "Que me escribes solo para contarme algo que viste y te acordaste de mí.",
+    "Tu carita de enojada, que a mí me da ternura en vez de miedo.",
+    "8 de julio de 2022: el día que dijiste que sí y me cambiaste la vida.",
+    "Que crees en mí incluso cuando yo dejo de creer.",
+    "Los audios largos que solo yo tengo el privilegio de escuchar.",
+    "Que te ríes de tus propios chistes antes de terminarlos.",
+    "Las fotos que me mandas sin avisar, solo porque sí.",
+    "Que contigo hasta lo aburrido se vuelve un buen recuerdo.",
+    "Que después de todo este tiempo, todavía me pongo nervioso por un beso tuyo.",
+  ];
+  const VALE = {
+    titulo: "Una docena de besos",
+    txt: "Uno por cada día que falta para Navidad. Se cobran todos juntos o de a poquito, como tú quieras 😏",
+    firma: "Con amor, tu novio",
+  };
+
+  let abiertas = new Set();
+  try {
+    const g = JSON.parse(localStorage.getItem(LLAVE) || "[]");
+    abiertas = new Set(g.filter((n) => Number.isInteger(n) && n >= 1 && n <= 11));
+  } catch {}
+
+  const guardar = () => { try { localStorage.setItem(LLAVE, JSON.stringify([...abiertas])); } catch {} };
+  const rejilla = $("#rejilla"), progreso = $("#progreso");
+
+  function pintar() {
+    rejilla.innerHTML = "";
+    for (let n = 1; n <= 12; n++) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "ventana";
+      b.dataset.n = n;
+      const hecha = n < 12 && abiertas.has(n);
+      if (hecha) b.classList.add("abierta");
+      if (n === 12) {
+        b.classList.add("oro");
+        if (abiertas.size >= 11) b.classList.add("listo");
+        b.setAttribute("aria-label", "Ventanita 12, la docena");
+      } else {
+        b.setAttribute("aria-label", "Ventanita " + n + (hecha ? ", ya abierta" : ""));
+      }
+      const sello = document.createElement("span");
+      sello.className = "sello";
+      sello.textContent = hecha ? "✓" : n;
+      b.append(sello);
+      if (n === 12) {
+        const c = document.createElement("span");
+        c.className = "candado";
+        c.textContent = abiertas.size >= 11 ? "ábreme ✨" : "faltan " + (11 - abiertas.size);
+        b.append(c);
+      }
+      rejilla.append(b);
+    }
+    const listo = abiertas.size >= 11;
+    progreso.textContent = listo ? "¡ya puedes abrir la 12! ✨" : abiertas.size + " de 11 abiertas";
+    progreso.classList.toggle("listo", listo);
+  }
+
+  /* ---------- Sonidito ---------- */
+  let audio = null;
+  function nota(fr, t0 = 0, dur = .5, vol = .06) {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      audio.resume();
+      const a = audio, t = a.currentTime + t0, o = a.createOscillator(), g = a.createGain();
+      o.type = "sine"; o.frequency.value = fr;
+      g.gain.setValueAtTime(.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + .02);
+      g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .05);
+    } catch {}
+  }
+
+  /* ---------- Abrir una ventanita ---------- */
+  let ultimoFoco = null;
+
+  function mostrarHoja(n) {
+    const t = $("#tarjeta");
+    if (n === 12) {
+      t.className = "tarjeta vale";
+      t.innerHTML =
+        '<p class="etiqueta">La última ventanita</p>' +
+        '<p class="vale-titulo" id="hoja-titulo">' + VALE.titulo + "</p>" +
+        '<p class="estampa">Válido · cuando tú quieras</p>' +
+        '<p class="vale-txt">' + VALE.txt + "</p>" +
+        '<p class="firma">' + VALE.firma + "</p>" +
+        '<button class="boton" type="button" data-cerrar>Me la quedo 💙</button>';
+    } else {
+      t.className = "tarjeta";
+      t.innerHTML =
+        '<p class="etiqueta">Una cosa que amo de ti</p>' +
+        '<p class="numero">N.º ' + String(n).padStart(2, "0") + "</p>" +
+        '<p class="cita" id="hoja-titulo">“' + COSAS[n - 1] + '”</p>' +
+        '<span class="astro" aria-hidden="true">✦</span>' +
+        '<p class="pie">12 · 12 · 2026</p>' +
+        '<button class="enlace" type="button" data-cerrar>Cerrar</button>';
+    }
+    $("#hoja").hidden = false;
+    document.body.classList.add("con-hoja");
+    t.querySelector("[data-cerrar]").focus({ preventScroll: true });
+  }
+
+  function cerrarHoja() {
+    $("#hoja").hidden = true;
+    document.body.classList.remove("con-hoja");
+    if (ultimoFoco) { ultimoFoco.focus({ preventScroll: true }); ultimoFoco = null; }
+  }
+
+  function abrir(n, boton) {
+    ultimoFoco = boton || null;
+    if (n === 12 && abiertas.size < 11) {
+      boton.classList.remove("temblor"); void boton.offsetWidth; boton.classList.add("temblor");
+      avisar("Faltan " + (11 - abiertas.size) + (11 - abiertas.size === 1 ? " ventanita 💙" : " ventanitas 💙"));
+      nota(300, 0, .12, .04);
+      return;
+    }
+    if (n < 12) {
+      const nueva = !abiertas.has(n);
+      abiertas.add(n); guardar(); pintar();
+      if (nueva) nota(660 + n * 22, 0, .35, .05);
+    } else {
+      nota(784, 0, .5); nota(988, .12, .5); nota(1175, .24, .7);
+      lanzarConfeti();
+    }
+    mostrarHoja(n);
+  }
+
+  rejilla.addEventListener("click", (e) => {
+    const b = e.target.closest(".ventana");
+    if (b) abrir(Number(b.dataset.n), b);
+  });
+
+  $("#hoja").addEventListener("click", (e) => {
+    if (e.target === $("#hoja") || e.target.closest("[data-cerrar]")) cerrarHoja();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#hoja").hidden) cerrarHoja(); });
+
+  /* ---------- Aviso ---------- */
+  let tAviso;
+  function avisar(texto) {
+    const a = $("#aviso");
+    a.textContent = texto; a.classList.add("visible");
+    clearTimeout(tAviso);
+    tAviso = setTimeout(() => a.classList.remove("visible"), 2200);
+  }
+
+  /* ---------- Confeti ---------- */
+  function lanzarConfeti() {
+    if (reducido) return;
+    const cv = $("#confeti"), cx = cv.getContext("2d"), r = devicePixelRatio || 1;
+    const W = innerWidth, H = innerHeight;
+    cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0);
+    const cols = ["#f2c66d", "#ff6f91", "#5b95ff", "#fff6e6", "#ff9ff3", "#7fd1a8"];
+    const ps = Array.from({ length: 150 }, () => ({
+      x: W / 2 + (Math.random() - .5) * W * .25, y: H * .42,
+      vx: (Math.random() - .5) * 13, vy: -Math.random() * 13 - 4,
+      s: 4 + Math.random() * 5, c: cols[Math.random() * cols.length | 0],
+      rot: Math.random() * 6, vr: (Math.random() - .5) * .3,
+      corazon: Math.random() < .25,
+    }));
+    const t0 = performance.now();
+    (function paso(t) {
+      cx.clearRect(0, 0, W, H);
+      for (const p of ps) {
+        p.vy += .26; p.x += p.vx; p.y += p.vy; p.vx *= .992; p.rot += p.vr;
+        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.fillStyle = p.c;
+        if (p.corazon) { cx.font = (p.s * 3) + "px serif"; cx.fillText("💗", 0, 0); }
+        else cx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .62);
+        cx.restore();
+      }
+      if (t - t0 < 4200) requestAnimationFrame(paso); else cx.clearRect(0, 0, W, H);
+    })(t0);
+  }
+
+  /* ---------- Nieve ---------- */
+  (function nieve() {
+    const cv = $("#nieve");
+    if (reducido) return;
+    const cx = cv.getContext("2d"), r = devicePixelRatio || 1;
+    let W, H, copos = [];
+    function medir() {
+      W = cv.width = innerWidth * r; H = cv.height = innerHeight * r;
+      cx.setTransform(r, 0, 0, r, 0, 0);
+      copos = Array.from({ length: 46 }, () => ({
+        x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+        r: .8 + Math.random() * 2.2, v: .25 + Math.random() * .7,
+        d: Math.random() * Math.PI * 2,
+      }));
+    }
+    medir();
+    addEventListener("resize", medir);
+    (function paso(t) {
+      cx.clearRect(0, 0, innerWidth, innerHeight);
+      for (const c of copos) {
+        c.y += c.v; c.x += Math.sin(t / 2600 + c.d) * .35;
+        if (c.y > innerHeight + 4) { c.y = -4; c.x = Math.random() * innerWidth; }
+        cx.beginPath(); cx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        cx.fillStyle = "rgba(255,246,230," + (.25 + c.r / 5) + ")"; cx.fill();
+      }
+      requestAnimationFrame(paso);
+    })(0);
+  })();
+
+  /* ---------- Reiniciar ---------- */
+  $("#reiniciar").onclick = () => {
+    abiertas.clear(); guardar(); pintar(); cerrarHoja();
+    avisar("Otra vez desde el principio 💙");
+    nota(520, 0, .3, .05);
+  };
+
+  pintar();
+</script>
+</body>
+</html>

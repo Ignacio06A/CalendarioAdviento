@@ -109,7 +109,11 @@ export const DIAS = [
     ruleta: true },
   // Día 11: qué tan lejos estamos. Con la ubicación de los dos celulares se ven dos corazoncitos que se acercan (cerca.html).
   { tipo: "cerca", titulo: "¿Qué tan lejos estamos?", texto: "Hoy nos vemos… mira cómo me voy acercando 💙" },
-  { tipo: "fisico",  titulo: "Foto impresa", texto: "Busca el paquete número 12. Pista: dentro de un libro.", pausado: true },
+  // Día 12: un abrazo de 12 segundos. La pantalla late, el teléfono vibra y al final sale la tarjeta.
+  { tipo: "abrazo", titulo: "Un abrazo", texto: "Pon el dedo y no lo sueltes",
+    finalTitulo: "12 segundos", finalSub: "uno por cada día que falta para Navidad",
+    finalTexto: "Ese latido no era del teléfono: era el mío. Los 12 segundos fueron la muestra; el abrazo de verdad te lo debo. Cobra cuando me veas.",
+    finalFirma: "Con todo mi amor, Ignacio" },
   { tipo: "vale",    titulo: "Vale por un desayuno en la cama", texto: "Elige el fin de semana que quieras.", pausado: true },
   { tipo: "digital", titulo: "Un video para ti", texto: "Grabé esto pensando en ti. (Sube tu video como 'no listado' y pega el enlace.)", enlace: "https://youtube.com/", boton: "Ver video", pausado: true },
   { tipo: "fisico",  titulo: "Algo para mimarte", texto: "Busca el paquete número 15. Pista: en el baño.", pausado: true },

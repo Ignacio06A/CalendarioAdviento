@@ -1283,6 +1283,62 @@
   .campana-ayuda button { display:block; margin:6px auto 0; padding:6px 14px; border-radius:99px; border:0; background:rgba(255,255,255,.12); color:#fff; font:700 .95rem "Cormorant Garamond", serif; cursor:pointer; }
   @media (prefers-reduced-motion: reduce) { .campana { animation:none; } }
 
+  /* ---------- Un abrazo: doce segundos de latido ---------- */
+  .ab-velo { position:fixed; inset:0; z-index:56; overflow-y:auto; overscroll-behavior:contain; padding:52px 14px 40px;
+    display:grid; place-items:center; animation:fundido .4s;
+    background:radial-gradient(ellipse at 50% 42%, #241634 0%, #120d26 46%, #07050f 100%);
+    font-family:"Cormorant Garamond", Georgia, serif; color:#fff6e6;
+    -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  .ab-velo[hidden], .ab-velo [hidden] { display:none !important; }
+  .ab-x { position:fixed; top:12px; right:14px; z-index:3; width:42px; height:42px; border:0; border-radius:50%; background:rgba(255,255,255,.12); color:#fff; font-size:1.6rem; line-height:1; cursor:pointer; }
+  .ab-x:focus-visible, .ab-velo button:focus-visible, .ab-escena:focus-visible { outline:3px solid var(--oro2); outline-offset:3px; }
+  .ab-marco { position:relative; z-index:2; width:min(400px, 92vw); margin:auto; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .ab-marco h2 { margin:0; font:400 clamp(2.4rem, 9vw, 3rem)/1 "Great Vibes", cursive; color:#ffd9df; text-shadow:0 0 26px rgba(255,111,145,.4); }
+  .ab-guia { margin:10px 0 0; min-height:1.5em; font-size:1.22rem; font-style:italic; color:#fff1f3; }
+  .ab-guia small { display:block; margin-top:2px; font-size:.78rem; font-style:normal; letter-spacing:.12em; text-transform:uppercase; opacity:.5; }
+  .ab-escena { position:relative; width:min(310px, 86vw); aspect-ratio:1; margin:14px auto 4px; display:grid; place-items:center;
+    touch-action:none; cursor:pointer; outline:none; -webkit-tap-highlight-color:transparent; }
+  .ab-halo { position:absolute; inset:-14%; border-radius:50%; pointer-events:none;
+    background:radial-gradient(closest-side, rgba(255,111,145,.55), rgba(255,111,145,.12) 55%, transparent 72%);
+    opacity:.18; transition:opacity .2s; filter:blur(6px); }
+  .ab-anillo { position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); pointer-events:none; }
+  .ab-anillo .ab-fondo { fill:none; stroke:rgba(255,246,230,.1); stroke-width:3; }
+  .ab-anillo .ab-progreso { fill:none; stroke:url(#ab-degradado); stroke-width:4; stroke-linecap:round; transition:stroke-dashoffset .08s linear; filter:drop-shadow(0 0 6px rgba(255,111,145,.55)); }
+  .ab-ondas { position:absolute; inset:16%; border-radius:50%; pointer-events:none; }
+  .ab-ondas i { position:absolute; inset:0; border-radius:50%; border:1px solid rgba(255,143,163,.35); opacity:0; transform:scale(.7); }
+  .ab-escena.ab-activa .ab-ondas i { animation:ab-onda 1.8s ease-out infinite; }
+  .ab-ondas i:nth-child(2) { animation-delay:.6s; }
+  .ab-ondas i:nth-child(3) { animation-delay:1.2s; }
+  @keyframes ab-onda { 0% { opacity:.5; transform:scale(.7); } 100% { opacity:0; transform:scale(1.28); } }
+  .ab-corazon { position:relative; z-index:2; width:54%; aspect-ratio:1; display:grid; place-items:center; filter:drop-shadow(0 0 30px rgba(255,77,120,.6)); will-change:transform; transform-origin:50% 55%; }
+  .ab-corazon svg { width:100%; height:100%; overflow:visible; }
+  .ab-corazon .ab-relleno { fill:url(#ab-corazonGrad); }
+  .ab-barra { display:flex; align-items:center; gap:10px; margin-top:6px; }
+  .ab-icono { width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,246,230,.18); background:rgba(255,246,230,.05); color:#fff6e6; font-size:1rem; cursor:pointer; opacity:.7; transition:opacity .2s, border-color .2s; }
+  .ab-icono:hover { opacity:1; border-color:rgba(255,143,163,.5); }
+  .ab-hoja { position:fixed; inset:0; z-index:6; display:grid; place-items:center; padding:18px; background:rgba(5,3,10,.66);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); animation:ab-fundido .3s ease; }
+  @keyframes ab-fundido { from { opacity:0; } }
+  .ab-tarjeta { position:relative; width:min(370px, 100%); max-height:88dvh; border-radius:20px; text-align:center; color:#3a1b22;
+    background:radial-gradient(circle at 16% 10%, rgba(255,255,255,.7), transparent 40%),
+      repeating-linear-gradient(0deg, rgba(150,80,80,.03) 0 2px, transparent 2px 4px),
+      linear-gradient(165deg, #fff7f0, #f3ddcd);
+    box-shadow:0 36px 80px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.6); animation:ab-entra .5s cubic-bezier(.2,.9,.25,1.15); }
+  .ab-carta { max-height:88dvh; overflow:auto; padding:34px 26px 24px; border-radius:20px; }
+  @keyframes ab-entra { from { opacity:0; transform:translateY(22px) scale(.93); } }
+  .ab-sello { position:absolute; top:-20px; left:50%; translate:-50% 0; width:52px; height:52px; display:grid; place-items:center; border-radius:50%; font-size:1.4rem;
+    background:radial-gradient(circle at 35% 30%, #ff8fa3, #c92a4e); color:#fff0f3; box-shadow:0 8px 20px rgba(180,30,70,.5); }
+  .ab-etiqueta { margin:6px 0 8px; font-size:.6rem; letter-spacing:.26em; text-transform:uppercase; color:#a13b4f; }
+  .ab-tarjeta h2 { margin:0 0 14px; font:400 2.5rem/1.05 "Great Vibes", cursive; color:#b02a48; }
+  .ab-tarjeta h2 small { display:block; margin-top:7px; font:italic 500 1.04rem/1.35 "Cormorant Garamond", Georgia, serif; color:#8b2f3f; letter-spacing:.01em; }
+  .ab-texto { margin:0; font:italic 500 1.24rem/1.42 "Cormorant Garamond", Georgia, serif; }
+  .ab-firma { margin:18px 0 4px; font:500 1.22rem/1.25 "Caveat", cursive; color:#8b2f3f; }
+  .ab-boton { margin-top:16px; padding:10px 24px; border-radius:99px; border:0; cursor:pointer; background:linear-gradient(180deg, #ff9db1, #c92a4e); color:#fff3f5; font:700 1rem "Cormorant Garamond", serif; box-shadow:0 10px 22px rgba(180,30,70,.35); }
+  .ab-boton:active { transform:scale(.97); }
+  .ab-enlace { display:block; margin:10px auto 0; border:0; background:none; cursor:pointer; font:500 .95rem "Cormorant Garamond", serif; color:#6b4a52; text-decoration:underline; text-underline-offset:3px; opacity:.7; }
+  #ab-particulas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:5; }
+  @media (max-height:620px) { .ab-escena { width:min(250px, 68vw); } .ab-marco h2 { font-size:2.2rem; } .ab-guia { font-size:1.1rem; } }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; }
   }
@@ -1545,6 +1601,58 @@
 <div class="ce-velo" id="ce-velo" role="dialog" aria-modal="true" aria-label="Qué tan lejos estamos" hidden>
   <button class="ce-x" id="ce-x" aria-label="Cerrar">×</button>
   <iframe id="ce-marco" title="Qué tan lejos estamos" allow="geolocation; screen-wake-lock"></iframe>
+</div>
+<div class="ab-velo" id="ab-velo" role="dialog" aria-modal="true" aria-label="Un abrazo para ti" hidden>
+  <button class="ab-x" id="ab-x" aria-label="Cerrar">×</button>
+  <main class="ab-marco">
+    <h2>Un abrazo</h2>
+    <p class="ab-guia" id="ab-guia" aria-live="polite">Pon el dedo y no lo sueltes<small>12 segundos</small></p>
+    <div class="ab-escena" id="ab-escena" role="button" tabindex="0" aria-label="Mantén presionado para el abrazo de 12 segundos">
+      <div class="ab-halo" id="ab-halo"></div>
+      <div class="ab-ondas" aria-hidden="true"><i></i><i></i><i></i></div>
+      <svg class="ab-anillo" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="ab-degradado" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff9db1"/><stop offset=".7" stop-color="#ff4d78"/><stop offset="1" stop-color="#ffd6a1"/>
+          </linearGradient>
+          <linearGradient id="ab-corazonGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffc2cd"/><stop offset=".45" stop-color="#ff6f91"/><stop offset="1" stop-color="#cf2450"/>
+          </linearGradient>
+          <radialGradient id="ab-luzCorazon" cx=".34" cy=".26" r=".82">
+            <stop offset="0" stop-color="#fff1f4" stop-opacity=".95"/>
+            <stop offset=".32" stop-color="#ffb3c1" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#ff4d78" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle class="ab-fondo" cx="50" cy="50" r="46"/>
+        <circle class="ab-progreso" id="ab-anillo" cx="50" cy="50" r="46"/>
+      </svg>
+      <div class="ab-corazon" id="ab-corazon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path class="ab-relleno" d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/>
+          <path fill="url(#ab-luzCorazon)" d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="ab-barra">
+      <button class="ab-icono" id="ab-sonido" type="button" aria-label="Silenciar sonido" title="Sonido">🔊</button>
+      <button class="ab-icono" id="ab-otra" type="button" aria-label="Empezar de nuevo" title="Empezar de nuevo">↺</button>
+    </div>
+  </main>
+  <div class="ab-hoja" id="ab-hoja" hidden>
+    <div class="ab-tarjeta" role="dialog" aria-modal="true" aria-labelledby="ab-t-final">
+      <div class="ab-sello" aria-hidden="true">🤍</div>
+      <div class="ab-carta">
+        <p class="ab-etiqueta">Un abrazo para ti</p>
+        <h2 id="ab-t-final">12 segundos<small>uno por cada día que falta para Navidad</small></h2>
+        <p class="ab-texto" id="ab-texto"></p>
+        <p class="ab-firma" id="ab-firma"></p>
+        <button class="ab-boton" id="ab-repetir" type="button">Otra vez 🤍</button>
+        <button class="ab-enlace" id="ab-cerrar" type="button">Volver al corazón</button>
+      </div>
+    </div>
+  </div>
+  <canvas id="ab-particulas" aria-hidden="true"></canvas>
 </div>
 <div class="mp-velo" id="mp-velo" role="dialog" aria-modal="true" aria-label="Nuestro mapa" hidden>
   <button class="mp-x" id="mp-x" aria-label="Cerrar">×</button>
@@ -1832,6 +1940,9 @@
       '<circle cx="12" cy="13" r="8"/><path d="M12 5v16M4 13h16M6.3 7.3l11.4 11.4M17.7 7.3 6.3 18.7"/><path d="M10 2h4l-2 3z"/>') },
     cerca: { etiqueta: "Qué tan lejos estamos", icono: svg(
       '<path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/>') },
+    abrazo: { etiqueta: "Un abrazo para ti", icono: svg(
+      '<path d="M12 20.6s-6.6-4.2-6.6-9.1a3.8 3.8 0 0 1 6.6-2.5 3.8 3.8 0 0 1 6.6 2.5c0 4.9-6.6 9.1-6.6 9.1z"/>' +
+      '<path d="M7.2 12.4h2.1l1.1-2 1.6 4.1 1.2-2.1h2.8"/>') },
     mapa: { etiqueta: "Nuestros lugares", icono: svg(
       '<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/>') },
     album: { etiqueta: "Nuestros recuerdos", icono: svg(
@@ -2056,6 +2167,7 @@
       else if (tipo === "album") abrirAlbum(n, primera);
       else if (tipo === "mapa") abrirMapa(n, primera);
       else if (tipo === "cerca") abrirCerca(n);
+      else if (tipo === "abrazo") abrirAbrazo(n);
       else if (primera && tipo === "fisico") desenvolver(n);
       else if (primera && tipo === "vale") rascar(n);
       else mostrar(n, !yaAbierta);
@@ -3239,6 +3351,208 @@
   }
   $("ce-x").onclick = cerrarCerca;
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("ce-velo").hidden) cerrarCerca(); });
+
+  /* ---------- Un abrazo: doce segundos de latido ---------- */
+  const abz = { dia: 0, p: 0, sosteniendo: false, logrado: false, ultimo: 0, beat: -1, raf: 0, audio: null, sonido: true, pista: "" };
+  const AB_DURACION = 12000;
+  const AB_CIRC = 2 * Math.PI * 46;
+  const abLlave = () => "adviento-abrazo-" + abz.dia;
+
+  function abGuia(txt) {
+    if (abz.pista === txt) return;
+    abz.pista = txt;
+    $("ab-guia").innerHTML = txt + (txt === "Pon el dedo y no lo sueltes" ? "<small>12 segundos</small>" : "");
+  }
+  function abAudio() {
+    try { abz.audio = abz.audio || new (window.AudioContext || window.webkitAudioContext)(); abz.audio.resume(); } catch {}
+  }
+  function abGolpe(freq, cuando, dur, vol) {
+    if (!abz.audio) return;
+    const a = abz.audio, t = a.currentTime + cuando, o = a.createOscillator(), g = a.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(freq, t);
+    o.frequency.exponentialRampToValueAtTime(freq * .72, t + dur);
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + .015);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .03);
+  }
+  function abLatido() { if (!abz.sonido) return; abGolpe(58, 0, .16, .045); abGolpe(44, .17, .22, .03); }
+  function abHoja(ver) { $("ab-hoja").hidden = !ver; }
+
+  function abPaso(ts) {
+    if ($("ab-velo").hidden) { abz.raf = 0; return; }
+    const dt = Math.min(64, ts - (abz.ultimo || ts));
+    abz.ultimo = ts;
+
+    if (abz.sosteniendo && !abz.logrado) abz.p = Math.min(1, abz.p + dt / AB_DURACION);
+    else if (!abz.sosteniendo && !abz.logrado) abz.p = Math.max(0, abz.p - dt / AB_DURACION * .55);
+
+    // El corazón late aunque no lo estés tocando; al sostenerlo late más fuerte
+    const f = (ts / 900) % 1, pulso = Math.max(0, 1 - f * 4.2), fuerza = abz.sosteniendo ? 1 : .55;
+    $("ab-corazon").style.transform = "scale(" + (1 + .06 * abz.p + .075 * pulso * fuerza).toFixed(4) + ")";
+    $("ab-halo").style.opacity = (.16 + .72 * abz.p).toFixed(3);
+    $("ab-anillo").style.strokeDashoffset = AB_CIRC * (1 - abz.p);
+
+    // Vibración y sonido: una vez por latido, solo mientras lo sostiene
+    const indice = Math.floor(ts / 900);
+    if (indice !== abz.beat) {
+      abz.beat = indice;
+      if (abz.sosteniendo && !abz.logrado) { vibrar(40); abLatido(); }
+    }
+
+    if (!abz.logrado) {
+      if (abz.sosteniendo) abGuia(abz.p > .86 ? "Ya casi…" : "Así… no me sueltes");
+      else if (abz.p > .02) abGuia("Me soltaste… pero aquí sigo 💙");
+      else abGuia("Pon el dedo y no lo sueltes");
+    }
+
+    if (abz.p >= 1 && !abz.logrado) abTerminar();
+    abz.raf = requestAnimationFrame(abPaso);
+  }
+
+  function abEmpezar() {
+    if (abz.logrado) abReiniciar();
+    abAudio();
+    abz.sosteniendo = true;
+    $("ab-escena").classList.add("ab-activa");
+    abGuia(abz.p > .86 ? "Ya casi…" : "Así… no me sueltes");
+  }
+  function abSoltar() {
+    if (!abz.sosteniendo) return;
+    abz.sosteniendo = false;
+    $("ab-escena").classList.remove("ab-activa");
+    vibrar(0);
+    if (!abz.logrado && abz.p > .02) abGuia("Me soltaste… pero aquí sigo 💙");
+  }
+
+  function abTerminar() {
+    abz.logrado = true;
+    abz.p = 1;
+    abz.sosteniendo = false;
+    $("ab-escena").classList.remove("ab-activa");
+    vibrar([50, 70, 50, 70, 260]);
+    abGuia("Listo. Ese fue mi abrazo.");
+    $("ab-anillo").style.strokeDashoffset = 0;
+    $("ab-corazon").style.transform = "scale(1.12)";
+    $("ab-halo").style.opacity = ".95";
+    try { localStorage.setItem(abLlave(), "1"); } catch {}
+    if (!reducido) abCorazones();
+    setTimeout(() => {
+      if ($("ab-velo").hidden || !abz.logrado) return;
+      abHoja(true);
+      $("ab-repetir").focus({ preventScroll: true });
+    }, 850);
+  }
+
+  function abCorazones() {
+    const cv = $("ab-particulas"), cx = cv.getContext("2d"), r = devicePixelRatio || 1;
+    const W = innerWidth, H = innerHeight;
+    cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0);
+    const ps = Array.from({ length: 34 }, () => ({
+      x: W / 2 + (Math.random() - .5) * W * .5, y: H * .5 + (Math.random() - .5) * 60,
+      vx: (Math.random() - .5) * 3.2, vy: -1.2 - Math.random() * 2.8,
+      s: 10 + Math.random() * 14, a: .5 + Math.random() * .5, rot: (Math.random() - .5) * .6,
+    }));
+    const t0 = performance.now();
+    (function paso2(t) {
+      const k = (t - t0) / 1000;
+      cx.clearRect(0, 0, W, H);
+      for (const q of ps) {
+        q.x += q.vx + Math.sin(k * 2 + q.s) * .35; q.y += q.vy; q.vy *= .995;
+        const op = Math.max(0, q.a * (1 - k / 3.4));
+        cx.save(); cx.translate(q.x, q.y); cx.rotate(q.rot); cx.globalAlpha = op;
+        cx.font = q.s + "px serif"; cx.fillText("🤍", 0, 0); cx.restore();
+      }
+      if (k < 3.4 && !$("ab-velo").hidden) requestAnimationFrame(paso2); else cx.clearRect(0, 0, W, H);
+    })(t0);
+  }
+
+  function abReiniciar() {
+    abz.p = 0; abz.logrado = false; abz.sosteniendo = false; abz.pista = ""; abz.beat = -1;
+    abHoja(false);
+    $("ab-escena").classList.remove("ab-activa");
+    $("ab-anillo").style.strokeDashoffset = AB_CIRC;
+    $("ab-corazon").style.transform = "scale(1)";
+    $("ab-halo").style.opacity = ".18";
+    vibrar(0);
+    abGuia("Pon el dedo y no lo sueltes");
+    $("ab-escena").focus({ preventScroll: true });
+  }
+
+  function abrirAbrazo(n) {
+    const d = DATOS[n] || {};
+    abz.dia = n;
+    const titulo = $("ab-t-final");
+    titulo.textContent = d.finalTitulo || "12 segundos";
+    if (d.finalSub) { const s = document.createElement("small"); s.textContent = d.finalSub; titulo.append(s); }
+    $("ab-texto").textContent = d.finalTexto || "";
+    const firma = String(d.finalFirma || "Con todo mi amor, Ignacio"), coma = firma.indexOf(",");
+    const f = $("ab-firma");
+    f.textContent = "";
+    if (coma > -1) { f.append(firma.slice(0, coma + 1)); f.append(document.createElement("br")); f.append(firma.slice(coma + 1).trim()); }
+    else f.textContent = firma;
+
+    $("ab-velo").hidden = false;
+    $("principal").inert = true;
+    document.body.style.overflow = "hidden";
+    cancelAnimationFrame(abz.raf);
+    let hecho = false; try { hecho = localStorage.getItem(abLlave()) === "1"; } catch {}
+    if (hecho) {
+      // Ya lo vivió: al volver a abrirlo encuentra su tarjeta, y puede empezar otra vez
+      abz.logrado = true; abz.p = 1; abz.sosteniendo = false; abz.pista = "";
+      $("ab-anillo").style.strokeDashoffset = 0;
+      $("ab-corazon").style.transform = "scale(1.12)";
+      $("ab-halo").style.opacity = ".95";
+      abGuia("Listo. Ese fue mi abrazo.");
+      abHoja(true);
+      $("ab-repetir").focus({ preventScroll: true });
+    } else {
+      abReiniciar();
+    }
+    abz.ultimo = 0; abz.beat = -1;
+    abz.raf = requestAnimationFrame(abPaso);
+  }
+
+  function cerrarAbrazo() {
+    cancelAnimationFrame(abz.raf); abz.raf = 0;
+    abz.sosteniendo = false;
+    vibrar(0);
+    $("ab-escena").classList.remove("ab-activa");
+    abHoja(false);
+    $("ab-velo").hidden = true;
+    $("principal").inert = false;
+    document.body.style.overflow = "";
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+
+  $("ab-x").onclick = cerrarAbrazo;
+  $("ab-cerrar").onclick = () => { abHoja(false); $("ab-escena").focus({ preventScroll: true }); };
+  $("ab-repetir").onclick = abReiniciar;
+  $("ab-otra").onclick = abReiniciar;
+  $("ab-escena").addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    try { $("ab-escena").setPointerCapture?.(e.pointerId); } catch {}
+    abEmpezar();
+  });
+  window.addEventListener("pointerup", abSoltar);
+  window.addEventListener("pointercancel", abSoltar);
+  window.addEventListener("blur", abSoltar);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) abSoltar(); });
+  $("ab-escena").addEventListener("contextmenu", (e) => e.preventDefault());
+  $("ab-escena").addEventListener("keydown", (e) => {
+    if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); abEmpezar(); }
+  });
+  $("ab-escena").addEventListener("keyup", (e) => {
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); abSoltar(); }
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("ab-velo").hidden) cerrarAbrazo(); });
+  $("ab-sonido").onclick = (e) => {
+    e.stopPropagation();
+    abz.sonido = !abz.sonido;
+    $("ab-sonido").textContent = abz.sonido ? "🔊" : "🔇";
+    $("ab-sonido").setAttribute("aria-label", abz.sonido ? "Silenciar sonido" : "Activar sonido");
+  };
+  $("ab-sonido").addEventListener("pointerdown", (e) => e.stopPropagation());
 
   /* ---------- Mapa de nuestros lugares: un corazoncito recorre el camino y en cada lugar sale un recuerdo ---------- */
   const mp = { dia: 0, corrida: 0, visto: 0, pts: [], largos: [], total: 0, andando: false, reloj: 0, audio: null, abierto: -1 };
@@ -5374,6 +5688,7 @@
       if (visible($("vale"))) return "raspando el vale del día " + d;
       if (visible($("bk-velo"))) return "jugando basket en el día " + d + " 🏀";
       if (visible($("ce-velo"))) return "viendo qué tan lejos estás en el día " + d + " 📍";
+      if (visible($("ab-velo"))) return "dándote un abrazo de 12 segundos en el día " + d + " 🤍";
       if (visible($("mp-velo"))) return "recorriendo nuestro mapa en el día " + d + " 🗺️";
       if (visible($("al-velo")) && !visible($("ru-velo"))) return "viendo nuestras fotos en el día " + d + " 📸";
       if (visible($("ru-velo"))) return "girando la ruleta de pelis 🍿";
