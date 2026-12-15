@@ -1430,64 +1430,112 @@
     text-decoration:underline; text-underline-offset:4px;
   }
 
-  /* Capítulo 1: CRT + terminal */
-  .dd-crt {
-    position:relative; overflow:hidden; min-height:290px; margin:14px 0 10px; border-radius:14px;
-    border:1px solid rgba(120,170,255,.35);
-    background:linear-gradient(180deg, rgba(8,16,38,.94), rgba(3,7,20,.98));
-    box-shadow:0 0 0 1px rgba(0,0,0,.65), 0 0 40px rgba(60,120,255,.16), inset 0 0 70px rgba(0,0,0,.75);
+  /* Capítulo 1: intro de cine + póster */
+  .dd-cine {
+    position:relative; overflow:hidden; width:100%; height:min(66dvh, 540px); min-height:380px;
+    margin:12px 0 0; border-radius:16px; border:1px solid rgba(120,170,255,.28);
+    background:radial-gradient(ellipse at 50% 45%, #0b1638 0%, #03050f 62%, #000 100%);
+    box-shadow:0 0 0 1px rgba(0,0,0,.7), 0 24px 70px rgba(0,0,0,.6), inset 0 0 80px rgba(0,0,0,.8);
+    isolation:isolate;
   }
-  #dd-nieve { position:absolute; inset:0; width:100%; height:100%; opacity:.085; mix-blend-mode:screen; }
-  .dd-scan {
-    position:absolute; inset:0; pointer-events:none; z-index:2;
-    background:repeating-linear-gradient(0deg, rgba(150,190,255,.07) 0 1px, transparent 1px 4px);
+  .dd-cine::before, .dd-cine::after {
+    content:""; position:absolute; left:0; right:0; z-index:4; height:7%; background:#000; pointer-events:none;
   }
-  .dd-scan::after {
-    content:""; position:absolute; left:0; right:0; height:34%; top:-40%;
-    background:linear-gradient(180deg, transparent, rgba(130,180,255,.09), transparent);
-    animation:ddBarrido 5.5s linear infinite;
+  .dd-cine::before { top:0; } .dd-cine::after { bottom:0; }
+  .dd-cine canvas { position:absolute; inset:0; width:100%; height:100%; opacity:.9; }
+  .dd-cine-grano {
+    position:absolute; inset:0; z-index:2; pointer-events:none; opacity:.16; mix-blend-mode:screen;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,.08) 0 1px, transparent 1px 3px);
+    animation:ddGrano 1.2s steps(3) infinite;
   }
-  @keyframes ddBarrido { to { top:110%; } }
-  .dd-term {
-    position:relative; z-index:3; margin:0; padding:22px 18px; min-height:290px;
-    font-family:"Courier Prime", monospace; font-size:clamp(.72rem, 2.7vw, .84rem); line-height:1.72;
-    color:#d7e4ff; text-shadow:0 0 10px rgba(90,150,255,.25);
+  @keyframes ddGrano { 50% { opacity:.09; transform:translateY(1px); } }
+  @keyframes ddGira { to { transform:rotate(1turn); } }
+  @keyframes ddGiraCentro { to { transform:translate(-50%,-50%) rotate(1turn); } }
+  .dd-cine-anillo {
+    position:absolute; left:50%; top:50%; width:min(74vw, 330px); aspect-ratio:1; transform:translate(-50%,-50%);
+    border-radius:50%; opacity:.5; z-index:1; animation:ddGiraCentro 26s linear infinite;
+    background:conic-gradient(from 0deg, transparent 0 12%, #5b95ff 22%, #f2c66d 34%, transparent 44% 56%, #ff6a3d 66%, #f2c66d 76%, #5b95ff 84%, transparent 94%);
+    -webkit-mask:radial-gradient(circle, transparent 52%, #000 53%, #000 55%, transparent 56%);
+    mask:radial-gradient(circle, transparent 52%, #000 53%, #000 55%, transparent 56%);
+    filter:drop-shadow(0 0 18px rgba(242,198,109,.4));
   }
-  .dd-term p { margin:0 0 3px; opacity:0; transform:translateY(4px); transition:opacity .3s, transform .3s; }
-  .dd-term p.on { opacity:1; transform:none; }
-  .dd-term p.dd-dim { color:rgba(180,200,235,.5); }
-  .dd-term p.dd-oro { color:var(--oro); }
-  .dd-term p.dd-rojo { color:#ff7180; }
-  .dd-barra { height:6px; margin:10px 0 0; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden; }
+  .dd-cine-escena {
+    position:absolute; inset:0; z-index:3; display:grid; place-items:center; padding:16% 9%; text-align:center;
+  }
+  .dd-cine-card {
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    padding:16% 9%; opacity:0; transform:translateY(12px) scale(.98); transition:opacity .55s ease, transform .55s ease;
+  }
+  .dd-cine-card.on { opacity:1; transform:none; }
+  .dd-cine-card.sale { opacity:0; transform:translateY(-8px) scale(1.03); }
+  .dd-cine-kicker { margin:0; font:700 .52rem/1.4 "Courier Prime", monospace; letter-spacing:.34em; text-transform:uppercase; color:#8ab4ff; text-shadow:0 0 12px rgba(90,150,255,.6); }
+  .dd-cine-txt { margin:0; max-width:16em; font:italic 500 clamp(1.15rem, 5vw, 1.65rem)/1.3 "Cormorant Garamond", Georgia, serif; color:#eaf1ff; text-shadow:0 2px 24px rgba(0,0,0,.8); }
+  .dd-cine-titulo {
+    margin:0; font:700 clamp(2.1rem, 10vw, 3.6rem)/.92 "Cormorant Garamond", Georgia, serif; text-transform:uppercase;
+    letter-spacing:.08em; color:#fff6e6; text-shadow:0 0 18px rgba(242,198,109,.35), 0 0 60px rgba(91,149,255,.45);
+  }
+  .dd-cine-titulo small { display:block; margin-top:8px; font:700 .58rem/1.4 "Courier Prime", monospace; letter-spacing:.4em; color:var(--oro); }
+  .dd-cine-fecha { margin:0; font:700 clamp(1rem, 4vw, 1.35rem)/1.3 "Courier Prime", monospace; letter-spacing:.08em; color:var(--oro); text-transform:uppercase; }
+  .dd-cine-cuenta { margin:2px 0 0; font:700 clamp(1.4rem, 7vw, 2.2rem)/1 "Courier Prime", monospace; letter-spacing:.06em; color:#fff6e6; text-shadow:0 0 22px rgba(242,198,109,.4); }
+  .dd-cine-cuenta small { display:block; margin-bottom:7px; font-size:.5rem; letter-spacing:.24em; color:rgba(160,190,255,.75); }
+  .dd-cine-leader { position:absolute; inset:0; z-index:3; display:grid; place-items:center; opacity:0; transition:opacity .25s; pointer-events:none; }
+  .dd-cine-leader.on { opacity:1; }
+  .dd-cine-leader::before {
+    content:""; position:absolute; left:50%; top:50%; translate:-50% -50%; width:min(62vw, 250px); aspect-ratio:1; border-radius:50%;
+    background:conic-gradient(from 0deg, transparent 0 312deg, rgba(255,255,255,.55) 350deg, transparent 360deg);
+    -webkit-mask:radial-gradient(circle, transparent 57%, #000 58%, #000 61%, transparent 62%);
+    mask:radial-gradient(circle, transparent 57%, #000 58%, #000 61%, transparent 62%);
+    animation:ddGira 2.6s linear infinite;
+    filter:drop-shadow(0 0 10px rgba(255,255,255,.35));
+  }
+  .dd-cine-leader b { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font:700 clamp(3rem, 16vw, 6rem)/1 "Courier Prime", monospace; color:#fff; text-shadow:0 0 26px rgba(255,255,255,.5); }
+  .dd-cine-leader span { position:absolute; left:0; right:0; bottom:14%; text-align:center; font:700 .5rem "Courier Prime", monospace; letter-spacing:.3em; color:rgba(255,255,255,.65); }
+  .dd-cine-saltar {
+    position:absolute; right:12px; bottom:calc(7% + 10px); z-index:5; padding:6px 12px; border-radius:99px;
+    border:1px solid rgba(160,190,255,.35); background:rgba(4,8,20,.55); color:rgba(220,232,255,.75);
+    font:700 .55rem "Courier Prime", monospace; letter-spacing:.14em; text-transform:uppercase; cursor:pointer;
+  }
+  .dd-cine-saltar:focus-visible { outline:3px solid var(--oro2); outline-offset:3px; }
+  .dd-cine-prog { position:absolute; left:0; right:0; bottom:0; z-index:5; height:2px; background:rgba(255,255,255,.12); }
+  .dd-cine-prog i { display:block; width:0; height:100%; background:linear-gradient(90deg, #5b95ff, #f2c66d); transition:width .6s linear; }
+
+  .dd-poster {
+    position:relative; overflow:hidden; margin:14px 0; padding:30px 20px 24px; border-radius:16px; text-align:center;
+    border:1px solid rgba(242,198,109,.45);
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(70,110,255,.32), transparent 65%),
+      radial-gradient(ellipse at 50% 100%, rgba(226,54,74,.16), transparent 65%),
+      linear-gradient(180deg, #08102a, #04060f);
+    box-shadow:0 24px 70px rgba(0,0,0,.6), inset 0 0 60px rgba(0,0,0,.5);
+  }
+  .dd-poster::before {
+    content:""; position:absolute; inset:0; opacity:.5; pointer-events:none;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 4px);
+  }
+  .dd-poster-sello { position:relative; margin:0; font:700 .5rem/1.4 "Courier Prime", monospace; letter-spacing:.32em; color:var(--oro); }
+  .dd-poster-titulo {
+    position:relative; margin:10px 0 4px; font:700 clamp(2.3rem, 11vw, 3.8rem)/.86 "Cormorant Garamond", Georgia, serif;
+    text-transform:uppercase; letter-spacing:.05em; color:#fff6e6;
+    text-shadow:0 0 20px rgba(242,198,109,.3), 0 0 70px rgba(91,149,255,.45);
+  }
+  .dd-poster-sub { position:relative; margin:8px 0 0; font:italic 500 1.02rem/1.4 "Cormorant Garamond", Georgia, serif; color:rgba(225,235,255,.8); }
+  .dd-poster-fecha { position:relative; margin:14px 0 4px; font:700 clamp(1rem, 4.6vw, 1.3rem)/1.3 "Courier Prime", monospace; letter-spacing:.08em; color:var(--oro); text-transform:uppercase; }
+  .dd-poster-cuenta { position:relative; display:grid; place-items:center; gap:4px; margin:8px 0 0; }
+  .dd-poster-cuenta span { font:700 .5rem/1 "Courier Prime", monospace; letter-spacing:.22em; color:rgba(160,190,255,.7); }
+  .dd-poster-cuenta b { font:700 clamp(1.45rem, 7.5vw, 2.2rem)/1 "Courier Prime", monospace; letter-spacing:.05em; color:#fff6e6; text-shadow:0 0 24px rgba(242,198,109,.4); }
+  .dd-poster-nota { position:relative; margin:12px 0 0; font:italic 500 .9rem/1.4 "Cormorant Garamond", Georgia, serif; color:rgba(205,220,255,.6); }
+  .dd-poster .dd-acciones { position:relative; justify-content:center; }
+
+  .dd-scanline {
+    position:absolute; left:0; right:0; height:30%; top:-35%; z-index:2; pointer-events:none;
+    background:linear-gradient(180deg, transparent, rgba(130,180,255,.08), transparent); animation:ddBarrido 4.8s linear infinite;
+  }
+  @keyframes ddBarrido { to { top:110%; } }  .dd-barra { height:6px; margin:10px 0 0; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden; }
   .dd-barra i {
     display:block; width:0; height:100%; border-radius:99px;
     background:linear-gradient(90deg, #3d6bff, #8ab4ff 70%, #f2c66d);
     box-shadow:0 0 12px rgba(90,150,255,.6); transition:width .4s ease;
   }
-  .dd-radar {
-    position:relative; width:186px; aspect-ratio:1; margin:20px auto 8px; border-radius:50%;
-    border:1px solid rgba(120,170,255,.4);
-    background:
-      radial-gradient(circle, rgba(40,90,200,.22), transparent 68%),
-      repeating-radial-gradient(circle, transparent 0 22px, rgba(120,170,255,.16) 22px 23px);
-    box-shadow:0 0 34px rgba(60,120,255,.22), inset 0 0 30px rgba(40,90,200,.2);
-  }
-  .dd-radar::before {
-    content:""; position:absolute; inset:0; border-radius:50%;
-    background:conic-gradient(from 0deg, transparent 0 300deg, rgba(120,180,255,.32) 350deg, transparent 360deg);
-    animation:ddGira 3.4s linear infinite;
-  }
-  .dd-radar::after {
-    content:""; position:absolute; left:50%; top:50%; width:100%; height:1px; background:rgba(120,170,255,.2);
-    transform-origin:left; transform:translateY(-50%) rotate(-90deg);
-    box-shadow:0 0 0 0 transparent;
-  }
-  @keyframes ddGira { to { transform:rotate(1turn); } }
-  .dd-blip {
-    position:absolute; left:64%; top:38%; width:9px; height:9px; border-radius:50%; background:#ff5b6e;
-    box-shadow:0 0 14px #ff5b6e, 0 0 30px rgba(255,91,110,.6); animation:ddPing 2s ease-out infinite;
-  }
-  @keyframes ddPing { 0%, 100% { transform:scale(.7); opacity:.7; } 50% { transform:scale(1.35); opacity:1; } }
   .dd-contador {
     display:grid; place-items:center; gap:4px; margin:6px 0 14px;
     font-family:"Courier Prime", monospace;
@@ -1555,6 +1603,16 @@
   .dd-cred-id { font-family:"Courier Prime", monospace; font-size:.48rem; letter-spacing:.1em; color:var(--oro); }
   .dd-barras { display:flex; align-items:flex-end; gap:2px; height:30px; }
   .dd-barras i { display:block; width:2px; background:#dfe8ff; opacity:.85; }
+  .dd-stats { display:grid; gap:7px; width:min(440px,100%); margin:14px auto 2px; }
+  .dd-stat { display:grid; grid-template-columns:72px 1fr 28px; align-items:center; gap:8px; font-family:"Courier Prime", monospace; }
+  .dd-stat span { font-size:.47rem; letter-spacing:.12em; color:rgba(160,190,255,.8); text-transform:uppercase; }
+  .dd-stat i { display:block; height:6px; border-radius:99px; background:rgba(255,255,255,.1); overflow:hidden; }
+  .dd-stat i::after {
+    content:""; display:block; width:var(--v); height:100%; border-radius:99px;
+    background:linear-gradient(90deg, var(--c, #5b95ff), var(--oro)); animation:ddStat .9s cubic-bezier(.2,.8,.3,1) both;
+  }
+  .dd-stat b { font-size:.58rem; text-align:right; color:#eaf0ff; }
+  @keyframes ddStat { from { width:0; } }
 
   /* Capítulo 3: guantelete */
   .dd-ring { position:relative; width:min(320px, 84vw); aspect-ratio:1; margin:16px auto 6px; }
@@ -1607,6 +1665,26 @@
   .dd-gema-item span { color:var(--c); font-size:.8rem; }
   .dd-gema-item b { display:block; margin-top:2px; font:700 .5rem/1 "Courier Prime", monospace; letter-spacing:.12em; text-transform:uppercase; }
   .dd-gema-item p { margin:4px 0 0; font:500 .92rem/1.25 "Cormorant Garamond", Georgia, serif; opacity:.85; }
+
+  .dd-vale {
+    position:relative; overflow:hidden; width:min(440px,100%); margin:16px auto; padding:22px 20px 18px;
+    border-radius:16px; color:#1a1630; text-align:center;
+    background:
+      radial-gradient(circle at 18% 8%, rgba(255,255,255,.8), transparent 40%),
+      linear-gradient(155deg, #fff9ea, #f6e8c8 58%, #efdcb4);
+    box-shadow:0 24px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(242,198,109,.85), inset 0 0 0 1px rgba(255,255,255,.7);
+    animation:ddValeEntra .7s cubic-bezier(.2,1.2,.3,1);
+  }
+  .dd-vale::before { content:""; position:absolute; inset:9px; border:1px dashed rgba(23,19,42,.18); border-radius:10px; pointer-events:none; }
+  @keyframes ddValeEntra { from { opacity:0; transform:scale(.86) rotate(-2deg); } }
+  .dd-vale-emoji { font-size:2.6rem; line-height:1; filter:drop-shadow(0 6px 10px rgba(0,0,0,.25)); }
+  .dd-vale-tag { margin:6px 0 2px; font:700 .5rem/1 "Courier Prime", monospace; letter-spacing:.22em; color:#a4243a; text-transform:uppercase; }
+  .dd-vale h3 { margin:4px 0 6px; font:700 clamp(1.5rem, 6vw, 2rem)/1 "Cormorant Garamond", Georgia, serif; text-transform:uppercase; letter-spacing:.02em; }
+  .dd-vale p { margin:4px 0; font:500 1.02rem/1.35 "Cormorant Garamond", Georgia, serif; color:#4a3a22; }
+  .dd-vale-incluye { font-style:italic; }
+  .dd-vale-codigo { margin-top:12px; padding-top:10px; border-top:1px dashed rgba(23,19,42,.22); font:700 .56rem/1.3 "Courier Prime", monospace; letter-spacing:.14em; color:#8a6a2f; }
+  .dd-vale-barras { display:flex; align-items:flex-end; justify-content:center; gap:2px; height:34px; margin:8px auto 0; }
+  .dd-vale-barras i { display:block; background:#1a1630; opacity:.8; }
 
   /* Capítulo 4: el día, el sobre y el tiquete */
   .dd-cuenta {
@@ -1706,6 +1784,13 @@
     filter:drop-shadow(0 0 26px rgba(242,198,109,.65));
   }
   .dd-portal p { margin:0; font-family:"Courier Prime", monospace; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:rgba(220,232,255,.8); animation:ddParpadea 1.4s ease-in-out infinite; }
+  .dd-portal-titulo { display:grid; gap:7px; text-align:center; animation:ddPortalTitulo .7s cubic-bezier(.2,1.4,.3,1) both; }
+  .dd-portal-titulo b {
+    font:700 clamp(1.9rem, 9vw, 3.2rem)/.92 "Cormorant Garamond", Georgia, serif; text-transform:uppercase;
+    letter-spacing:.04em; color:#fff6e6; text-shadow:0 0 30px rgba(242,198,109,.55), 0 0 80px rgba(91,149,255,.55);
+  }
+  .dd-portal-titulo span { font:700 .58rem "Courier Prime", monospace; letter-spacing:.26em; color:var(--oro); }
+  @keyframes ddPortalTitulo { from { opacity:0; transform:scale(.6); } }
   .dd-flash { position:fixed; inset:0; z-index:12; pointer-events:none; background:#fff; opacity:0; }
   .dd-flash.on { animation:ddFlash .55s ease-out; }
   @keyframes ddFlash { 0% { opacity:0; } 10% { opacity:.95; } 100% { opacity:0; } }
@@ -4011,22 +4096,28 @@
   const DD_HEROES = {
     bruja: { nombre: "La Bruja Escarlata", emoji: "🔮", color: "#ff5c8a",
       desc: "Caos, drama y un amor que reescribe realidades. Cuando te propones algo, el universo se acomoda.",
-      poder: "Reescribir la realidad cuando algo no te parece justo." },
+      poder: "Reescribir la realidad cuando algo no te parece justo.",
+      stats: [["Fuerza", 78], ["Agilidad", 72], ["Ingenio", 90], ["Corazón", 100]] },
     viuda: { nombre: "La Viuda Negra", emoji: "🕷️", color: "#ff5c6e",
       desc: "La persona más lista del cuarto y la que nadie ve venir. Estratega, letal y con un plan B (y C).",
-      poder: "Leer a cualquiera en tres segundos y desaparecer sin hacer ruido." },
+      poder: "Leer a cualquiera en tres segundos y desaparecer sin hacer ruido.",
+      stats: [["Fuerza", 70], ["Agilidad", 95], ["Ingenio", 98], ["Corazón", 92]] },
     capitana: { nombre: "La Capitana Marvel", emoji: "⭐", color: "#ffc93c",
       desc: "Poder cósmico y cero paciencia para lo que no es justo. Brillas aunque no quieras, y eso no se entrena.",
-      poder: "Encender todo lo que tocas, literal y metafóricamente." },
+      poder: "Encender todo lo que tocas, literal y metafóricamente.",
+      stats: [["Fuerza", 98], ["Agilidad", 90], ["Ingenio", 80], ["Corazón", 95]] },
     avispa: { nombre: "La Avispa", emoji: "🐝", color: "#5b95ff",
       desc: "Pequeña, rápida y siempre un paso adelante. La que sostiene al equipo cuando todos corren.",
-      poder: "Ver la salida donde todos ven pared." },
+      poder: "Ver la salida donde todos ven pared.",
+      stats: [["Fuerza", 75], ["Agilidad", 92], ["Ingenio", 88], ["Corazón", 96]] },
     gamora: { nombre: "Gamora", emoji: "🗡️", color: "#5ee0a0",
       desc: "La más peligrosa de la galaxia y, aun así, la que más ama. Fuerza y ternura en la misma persona.",
-      poder: "Pelear por los tuyos hasta el último aliento." },
+      poder: "Pelear por los tuyos hasta el último aliento.",
+      stats: [["Fuerza", 95], ["Agilidad", 88], ["Ingenio", 85], ["Corazón", 99]] },
     okoye: { nombre: "Okoye", emoji: "🛡️", color: "#b48bff",
       desc: "Reina guerrera. Lealtad, inteligencia y una lanza que no perdona. No necesitas trono para mandar.",
-      poder: "Mantener la calma y la puntería cuando todo explota." },
+      poder: "Mantener la calma y la puntería cuando todo explota.",
+      stats: [["Fuerza", 94], ["Agilidad", 86], ["Ingenio", 96], ["Corazón", 97]] },
   };
 
   const DD_PREGUNTAS = [
@@ -4110,96 +4201,135 @@
     return (d ? d + "d " : "") + hh + ":" + mm + ":" + ss;
   }
 
-  function ddNieve() {
-    const cv = $("dd-nieve"); if (!cv || reducido) return;
+  function ddEstrellas() {
+    const cv = $("dd-estrellas"); if (!cv || reducido) return;
     const cx = cv.getContext("2d");
-    const rect = cv.getBoundingClientRect();
-    const W = Math.max(120, Math.round(rect.width / 2)), H = Math.max(100, Math.round(rect.height / 2));
-    cv.width = W; cv.height = H;
-    const img = cx.createImageData(W, H);
+    const r = devicePixelRatio || 1, W = Math.max(1, cv.clientWidth), H = Math.max(1, cv.clientHeight);
+    cv.width = Math.round(W * r); cv.height = Math.round(H * r);
+    cx.setTransform(r, 0, 0, r, 0, 0);
+    const estrellas = Array.from({ length: 120 }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      z: .35 + Math.random() * .65, p: Math.random() * Math.PI * 2,
+      v: .12 + Math.random() * .38, s: .4 + Math.random() * 1.5,
+    }));
     const id = dd.run;
     let t = 0;
     const paso = (ts) => {
-      if (id !== dd.run || cv !== $("dd-nieve")) { dd.raf = 0; return; }
-      if (ts - t > 80) {
+      if (id !== dd.run || cv !== $("dd-estrellas")) { dd.raf = 0; return; }
+      if (ts - t > 40) {
         t = ts;
-        const d = img.data;
-        for (let i = 0; i < d.length; i += 4) {
-          const v = Math.random() * 255;
-          d[i] = v * .55; d[i + 1] = v * .72; d[i + 2] = v; d[i + 3] = 255;
+        cx.clearRect(0, 0, W, H);
+        for (const s of estrellas) {
+          s.y += s.v * s.z; s.p += .035;
+          if (s.y > H + 2) { s.y = -2; s.x = Math.random() * W; }
+          cx.globalAlpha = (.3 + Math.abs(Math.sin(s.p)) * .6) * s.z;
+          cx.fillStyle = s.z > .82 ? "#fff6e6" : "#9fc0ff";
+          cx.beginPath(); cx.arc(s.x, s.y, s.s, 0, Math.PI * 2); cx.fill();
         }
-        cx.putImageData(img, 0, 0);
+        cx.globalAlpha = 1;
       }
       dd.raf = requestAnimationFrame(paso);
     };
     dd.raf = requestAnimationFrame(paso);
   }
 
-  /* --- Capítulo 1: transmisión interceptada --- */
-  function ddParte1(forzar) {
-    const d = ddDia();
-    const aceptada = !forzar && ddLeer("mision") === "1";
-    const id = ddPintar(`
-      <p class="dd-kicker">CAPÍTULO 01 / 04 · SEÑAL ENTRANTE</p>
-      <h2 class="dd-h2">Transmisión interceptada</h2>
-      <p class="dd-sub">Una señal llegó desde muy lejos. Y es para ti.</p>
-      <div class="dd-crt">
-        <canvas id="dd-nieve" aria-hidden="true"></canvas>
-        <div class="dd-scan" aria-hidden="true"></div>
-        <div class="dd-term" id="dd-term" role="log" aria-live="polite"></div>
-      </div>
-      <div class="dd-barra"><i id="dd-prog"></i></div>
-      <div id="dd-p1-final" hidden>
-        <div class="dd-radar" aria-hidden="true"><span class="dd-blip"></span></div>
-        <p class="dd-contador"><span>REPORTE EN</span><b id="dd-contador">—</b></p>
-        <div class="dd-sello">OPERACIÓN<br>DOOMSDAY</div>
-        <div class="dd-acciones" id="dd-p1-acciones"></div>
-      </div>
-    `);
-    ddNieve();
-    setTimeout(() => { const b = $("dd-prog"); if (b) b.style.width = "100%"; }, 240);
+  /* --- Capítulo 1: intro de cine + póster --- */
+  const DD_CINE = [
+    { k: "S.H.I.E.L.D. · ARCHIVO 013", t: "En un multiverso muy, muy cercano…", dur: 1700 },
+    { k: "HACE 12 DÍAS", t: "una agente recibió una señal.", dur: 1700 },
+    { k: "", t: "No era una amenaza.", dur: 1500 },
+    { k: "", t: "Era una invitación.", dur: 1600 },
+    { k: "PRÓXIMAMENTE", t: "OPERACIÓN DOOMSDAY", titulo: true, dur: 2800 },
+    { k: "MIÉRCOLES 16 · 1:00 P.M.", t: "Vamos al cine.", dur: 2400 },
+  ];
 
-    const lineas = [
-      ["> Estableciendo canal seguro…", "dd-dim"],
-      ["> Señal detectada: origen desconocido.", "dd-dim"],
-      ["> Descifrando… 100%", "dd-oro"],
-      ["> AGENTE: " + String(d.agente || "mi niña hermosa").toUpperCase(), "dd-oro"],
-      ["> AMENAZA: 🍿 CRÍTICO", "dd-rojo"],
-      ["> El multiverso tiene una emergencia.", ""],
-      ["> Y esta vez la emergencia es una cita.", ""],
-      ["> Tienes 72 horas para reportarte.", ""],
-      ["> Trae tu mejor traje de héroe.", "dd-oro"],
-    ];
-    const term = $("dd-term");
-    let i = 0;
-    function siguiente() {
-      if (id !== dd.run) return;
-      if (i >= lineas.length) { ddP1Final(aceptada); return; }
-      const [txt, cls] = lineas[i++];
-      const p = document.createElement("p");
-      if (cls) p.className = cls;
-      term.appendChild(p);
-      term.scrollTop = term.scrollHeight;
-      p.classList.add("on");
-      if (reducido || aceptada) { p.textContent = txt; setTimeout(siguiente, 150); return; }
-      let j = 0;
-      (function tic() {
-        if (id !== dd.run) return;
-        p.textContent = txt.slice(0, ++j);
-        if (j % 6 === 0) ddTono(1500 + Math.random() * 500, .012, .01, "square");
-        if (j < txt.length) setTimeout(tic, 17);
-        else setTimeout(siguiente, 280);
-      })();
-    }
-    siguiente();
+  function ddParte1(forzar) {
+    const aceptada = !forzar && ddLeer("mision") === "1";
+    if (aceptada) { ddP1Briefing(true); return; }
+    const id = ddPintar(`
+      <p class="dd-kicker">CAPÍTULO 01 / 04 · LA INVITACIÓN</p>
+      <h2 class="dd-h2">Operación Doomsday</h2>
+      <p class="dd-sub">Una señal llegó desde muy lejos. Y es para ti.</p>
+      <div class="dd-cine" id="dd-cine">
+        <canvas id="dd-estrellas" aria-hidden="true"></canvas>
+        <div class="dd-cine-grano" aria-hidden="true"></div>
+        <div class="dd-cine-anillo" aria-hidden="true"></div>
+        <div class="dd-cine-escena" id="dd-cine-escena" aria-live="polite"></div>
+        <div class="dd-cine-leader" id="dd-cine-leader"><b id="dd-leader-num">3</b><span>S.H.I.E.L.D. · ARCHIVO 013</span></div>
+        <button class="dd-cine-saltar" id="dd-saltar" type="button">Saltar intro »</button>
+        <div class="dd-cine-prog" aria-hidden="true"><i id="dd-cine-prog"></i></div>
+      </div>
+      <p class="dd-nota">La película empieza en el día 16. El nombre sigue clasificado.</p>
+    `);
+    ddEstrellas();
+    if (reducido) { ddP1Briefing(false); return; }
+    ddCine(id);
   }
 
-  function ddP1Final(aceptada) {
+  async function ddCine(id) {
+    const escena = $("dd-cine-escena"), leader = $("dd-cine-leader"), num = $("dd-leader-num");
+    const prog = $("dd-cine-prog");
+    if (!escena || !leader || !num) return;
+    const salir = () => { if (id === dd.run) ddP1Briefing(false); };
+    const saltar = $("dd-saltar");
+    if (saltar) saltar.onclick = () => { ddTono(660, .08, .04, "triangle"); salir(); };
+
+    leader.classList.add("on");
+    for (let n = 3; n >= 1; n--) {
+      if (id !== dd.run) return;
+      num.textContent = n;
+      ddTono(n === 1 ? 1200 : 880, .08, .04, "square");
+      await new Promise((r) => setTimeout(r, 800));
+    }
+    if (id !== dd.run) return;
+    $("dd-flash").classList.add("on");
+    ddTono(90, .35, .09, "sine", 40);
+    setTimeout(() => $("dd-flash").classList.remove("on"), 500);
+    await new Promise((r) => setTimeout(r, 400));
+    if (id !== dd.run) return;
+    leader.classList.remove("on");
+
+    for (let i = 0; i < DD_CINE.length; i++) {
+      if (id !== dd.run) return;
+      const e = DD_CINE[i];
+      const card = document.createElement("div");
+      card.className = "dd-cine-card";
+      card.innerHTML = (e.k ? `<p class="dd-cine-kicker">${e.k}</p>` : "") +
+        (e.titulo ? `<p class="dd-cine-titulo">${e.t}</p>` : `<p class="dd-cine-txt">${e.t}</p>`);
+      escena.appendChild(card);
+      if (prog) prog.style.width = ((i + 1) / DD_CINE.length * 100) + "%";
+      requestAnimationFrame(() => card.classList.add("on"));
+      ddTono(e.titulo ? 196 : 520 + i * 40, e.titulo ? .5 : .1, e.titulo ? .06 : .025, e.titulo ? "sawtooth" : "sine");
+      await new Promise((r) => setTimeout(r, e.dur));
+      if (id !== dd.run) return;
+      card.classList.add("sale");
+      setTimeout(() => card.remove(), 600);
+      await new Promise((r) => setTimeout(r, 260));
+    }
+    if (id !== dd.run) return;
+    ddP1Briefing(false);
+  }
+
+  function ddP1Briefing(aceptada) {
     const d = ddDia();
-    const caja = $("dd-p1-final");
-    if (!caja) return;
-    caja.hidden = false;
     const objetivo = new Date(d.objetivo || "2026-12-16T13:00:00-06:00");
+    $("dd-flash").classList.remove("on");
+    ddPintar(`
+      <p class="dd-kicker">CAPÍTULO 01 / 04 · LA INVITACIÓN</p>
+      <div class="dd-poster">
+        <p class="dd-poster-sello">S.H.I.E.L.D. PRESENTA</p>
+        <h2 class="dd-poster-titulo">Operación<br>Doomsday</h2>
+        <p class="dd-poster-sub">Una misión. Dos entradas. Cero spoilers.</p>
+        <p class="dd-poster-fecha">Miércoles 16 · 1:00 p.m.</p>
+        <div class="dd-poster-cuenta">
+          <span>${aceptada ? "LA FUNCIÓN EMPIEZA EN" : "CUENTA REGRESIVA PARA LA FUNCIÓN"}</span>
+          <b id="dd-contador">—</b>
+        </div>
+        <p class="dd-poster-nota">Vamos al cine. El nombre de la película sigue clasificado hasta el día 16.</p>
+      </div>
+      <div class="dd-acciones" id="dd-p1-acciones"></div>
+      <p class="dd-nota" id="dd-p1-nota"></p>
+    `);
     const pintar = () => {
       const el = $("dd-contador");
       if (el) el.textContent = ddCuenta(objetivo - Date.now());
@@ -4210,11 +4340,16 @@
     if (!acc) return;
     if (aceptada) {
       acc.innerHTML = '<div class="dd-sello dd-sello-ok">MISIÓN ACEPTADA</div>' +
-        '<p class="dd-nota">El capítulo 2 se abre mañana a medianoche. No le digas a nadie. (A tu mamá sí, ella es de confianza.)</p>' +
-        '<button class="dd-btn" id="dd-cerrar-p1" type="button">Cerrar transmisión</button>' +
-        '<button class="dd-enlace" id="dd-repetir-p1" type="button">Repetir transmisión</button>';
+        '<button class="dd-btn" id="dd-cerrar-p1" type="button">Cerrar y seguir la misión</button>' +
+        '<button class="dd-enlace" id="dd-repetir-p1" type="button">Ver la intro otra vez</button>';
       $("dd-cerrar-p1").onclick = cerrarDoomsday;
       $("dd-repetir-p1").onclick = () => ddParte1(true);
+      const hoy = new Date().getDate();
+      $("dd-p1-nota").textContent = hoy >= 15
+        ? "Los capítulos 2 y 3 ya están abiertos. Ábrelos hoy mismo: el 14 es el entrenamiento y el 15 tu recompensa."
+        : hoy >= 14
+          ? "El capítulo 2 ya está abierto. El capítulo 3 se abre el 15."
+          : "El capítulo 2 se abre el 14.";
     } else {
       acc.innerHTML = '<button class="dd-btn dd-btn-gran" id="dd-aceptar" type="button">Aceptar la misión</button>';
       $("dd-aceptar").onclick = () => {
@@ -4222,7 +4357,7 @@
         ddTono(440, .14, .06, "sawtooth", 880);
         vibrar([30, 40, 60]);
         if (!reducido) confeti();
-        ddP1Final(true);
+        ddP1Briefing(true);
       };
     }
   }
@@ -4324,13 +4459,19 @@
           <div class="dd-barras" id="dd-barras" aria-hidden="true"></div>
         </div>
       </div>
+      <div class="dd-stats" aria-label="Perfil de combate">
+        ${H.stats.map(([etq, val]) => `<div class="dd-stat"><span>${etq}</span><i style="--v:${val}%;--c:${H.color}"></i><b>${val}</b></div>`).join("")}
+      </div>
       <div class="dd-acciones">
         <button class="dd-btn" id="dd-guardar-cred" type="button">Guardar credencial 📸</button>
         <button class="dd-btn sec" id="dd-repetir-test" type="button">Repetir el test</button>
       </div>
-      <p class="dd-nota">Tu misión empieza mañana. Pista: lleva el estómago vacío y el corazón contento.</p>
+      <p class="dd-nota" id="dd-cred-nota"></p>
     `);
     ddBarras();
+    $("dd-cred-nota").textContent = new Date().getDate() >= 15
+      ? "El capítulo 3 ya está abierto. La prueba final y tu recompensa te esperan en el día 15."
+      : "Tu misión empieza mañana. Pista: lleva el estómago vacío y el corazón contento.";
     $("dd-guardar-cred").onclick = () => ddDescargarCredencial(H, agente);
     $("dd-repetir-test").onclick = () => {
       try { localStorage.removeItem(ddLlave("heroe")); } catch {}
@@ -4518,30 +4659,87 @@
   }
 
   function ddFinalGuantelete(guardado) {
+    const d = ddDia(), v = d.vale || {};
+    const agente = String(d.agente || "mi niña hermosa").toUpperCase();
     ddPintar(`
-      <p class="dd-kicker">CAPÍTULO 03 / 04 · MISIÓN CONFIRMADA</p>
-      <h2 class="dd-h2">⚡ SNAP</h2>
-      <p class="dd-sub">${guardado ? "Ya lo lograste una vez. El multiverso sigue a salvo." : "Seis gemas, una agente. El universo no tenía oportunidad."}</p>
-      <div class="dd-final">
-        <p class="dd-final-tag">PRÓXIMA MISIÓN</p>
-        <p class="dd-final-fecha">Miércoles 16<br><b>1:00 p.m.</b></p>
-        <p>Te paso a recoger con tiempo. Trae tu traje de héroe (o tu outfit favorito, tú decides).</p>
-        <p class="dd-final-secreto">El resto sigue clasificado. Se revela cuando se abra el día 16. 🤫</p>
+      <p class="dd-kicker">CAPÍTULO 03 / 04 · RECOMPENSA DESBLOQUEADA</p>
+      <h2 class="dd-h2">${guardado ? "Tu vale sigue aquí" : "¡Vale ganado!"}</h2>
+      <p class="dd-sub">${guardado ? "La prueba ya está superada. El premio te espera." : "Seis gemas, una agente. Y una hamburguesa esperando por ti."}</p>
+      <div class="dd-vale" id="dd-vale">
+        <div class="dd-vale-emoji" aria-hidden="true">🍔</div>
+        <p class="dd-vale-tag">Vale de recompensa · Operación Doomsday</p>
+        <h3>${v.titulo || "Hamburguesa Doomsday"}</h3>
+        <p>${v.detalle || "Válido el miércoles 16 de diciembre, antes de la función."}</p>
+        <p class="dd-vale-incluye">${v.incluye || "Incluye papas y bebida. Canjeable con Ignacio."}</p>
+        <p class="dd-vale-codigo">CÓDIGO ${v.codigo || "DD-0316-BURGER"}<br>AGENTE: ${agente}</p>
+        <div class="dd-vale-barras" id="dd-vale-barras" aria-hidden="true"></div>
+      </div>
+      <p class="dd-nota">Mañana, 16, a la 1:00 p.m. Trae hambre. El resto se revela cuando abras el día 16.</p>
+      <div class="dd-acciones">
+        <button class="dd-btn" id="dd-guardar-vale" type="button">Guardar vale 🍔</button>
+        <button class="dd-btn sec" id="dd-cerrar-gp" type="button">Cerrar</button>
+        <button class="dd-enlace" id="dd-repetir-gp" type="button">Jugar otra vez</button>
       </div>
       <div class="dd-gemas-lista">
         ${DD_GEMAS.map((g) => `<div class="dd-gema-item"><span style="--c:${g.c}">◆</span><b>${g.n}</b><p>${g.msg}</p></div>`).join("")}
       </div>
-      <div class="dd-acciones">
-        <button class="dd-btn" id="dd-cerrar-gp" type="button">Cerrar y esperar la señal</button>
-        <button class="dd-enlace" id="dd-repetir-gp" type="button">Jugar otra vez</button>
-      </div>
     `);
+    const bc = $("dd-vale-barras");
+    if (bc) for (let i = 0; i < 34; i++) {
+      const b = document.createElement("i");
+      b.style.width = Math.random() < .5 ? "2px" : "4px";
+      b.style.height = (38 + Math.random() * 62) + "%";
+      bc.appendChild(b);
+    }
+    $("dd-guardar-vale").onclick = () => ddDescargarVale(d);
     $("dd-cerrar-gp").onclick = cerrarDoomsday;
     $("dd-repetir-gp").onclick = () => {
       try { localStorage.removeItem(ddLlave("guantelete")); } catch {}
       ddParte3();
     };
     if (!guardado) { ddTono(523, .3, .06, "triangle"); }
+  }
+
+  function ddDescargarVale(d) {
+    const v = d.vale || {}, agente = String(d.agente || "mi niña hermosa").toUpperCase();
+    const c = document.createElement("canvas"); c.width = 1080; c.height = 720;
+    const x = c.getContext("2d");
+    const g = x.createLinearGradient(0, 0, 0, 720);
+    g.addColorStop(0, "#fffaf0"); g.addColorStop(.55, "#f7e9c9"); g.addColorStop(1, "#efdcb4");
+    x.fillStyle = g; x.fillRect(0, 0, 1080, 720);
+    x.strokeStyle = "#b8862f"; x.lineWidth = 8; x.strokeRect(28, 28, 1024, 664);
+    x.strokeStyle = "rgba(23,19,42,.28)"; x.lineWidth = 2; x.setLineDash([12, 10]);
+    x.strokeRect(52, 52, 976, 616); x.setLineDash([]);
+    x.textAlign = "center";
+    x.fillStyle = "#a4243a"; x.font = "700 22px 'Courier Prime', monospace";
+    x.fillText("S.H.I.E.L.D. · VALE DE RECOMPENSA · OPERACIÓN DOOMSDAY", 540, 122);
+    x.font = "120px system-ui, sans-serif"; x.fillText("🍔", 540, 274);
+    x.fillStyle = "#1a1630"; x.font = "700 62px 'Cormorant Garamond', Georgia, serif";
+    x.fillText("HAMBURGUESA DOOMSDAY", 540, 374);
+    x.fillStyle = "#4a3a22"; x.font = "500 28px 'Cormorant Garamond', Georgia, serif";
+    x.fillText(v.detalle || "Válido el miércoles 16 de diciembre, antes de la función.", 540, 426);
+    x.font = "italic 500 26px 'Cormorant Garamond', Georgia, serif";
+    x.fillText(v.incluye || "Incluye papas y bebida. Canjeable con Ignacio.", 540, 468);
+    x.fillStyle = "#8a6a2f"; x.font = "700 22px 'Courier Prime', monospace";
+    x.fillText("CÓDIGO " + (v.codigo || "DD-0316-BURGER"), 540, 540);
+    x.fillText("AGENTE: " + agente, 540, 576);
+    let bx = 312;
+    for (let i = 0; i < 42; i++) {
+      const w = Math.random() < .5 ? 3 : 6, h = 26 + Math.random() * 44;
+      x.fillStyle = "rgba(23,19,42,.82)";
+      x.fillRect(bx, 660 - h, w, h);
+      bx += w + 4;
+    }
+    x.textAlign = "left";
+    const bajar = (href, revocar) => {
+      const a = document.createElement("a");
+      a.href = href; a.download = "vale-hamburguesa-doomsday.png";
+      document.body.appendChild(a); a.click(); a.remove();
+      if (revocar) setTimeout(() => URL.revokeObjectURL(href), 4000);
+    };
+    if (c.toBlob) c.toBlob((b) => { if (b) bajar(URL.createObjectURL(b), true); }, "image/png");
+    else bajar(c.toDataURL("image/png"), false);
+    ddTono(980, .1, .05, "triangle");
   }
 
   /* --- Capítulo 4: el día de la función --- */
@@ -4580,12 +4778,21 @@
 
   function ddPortal(f) {
     const id = dd.run;
+    $("dd-portal").innerHTML = '<div class="dd-portal-anillo" aria-hidden="true"></div><p>Abriendo portal…</p>';
     $("dd-portal").hidden = false;
     ddTono(120, 1.2, .06, "sine", 900);
     ddTono(240, 1.4, .04, "triangle", 1400);
     setTimeout(() => {
       if (id !== dd.run) return;
+      $("dd-portal").innerHTML = '<div class="dd-portal-titulo"><b>Avengers:<br>Doomsday</b><span>2 entradas · miércoles 16 · 1:00 p.m.</span></div>';
+      ddTono(90, .5, .1, "sine", 40);
+      vibrar([40, 40, 90]);
+    }, reducido ? 200 : 1150);
+    setTimeout(() => {
+      if (id !== dd.run) return;
       $("dd-portal").hidden = true;
+      $("dd-flash").classList.add("on");
+      setTimeout(() => $("dd-flash").classList.remove("on"), 500);
       ddGuardar("ticket", "1");
       const sobre = $("dd-sobre"); if (sobre) sobre.hidden = true;
       const zona = $("dd-ticket-final");
@@ -4593,7 +4800,7 @@
       ddTicket(f, false);
       if (!reducido) confeti();
       vibrar([30, 50, 80]);
-    }, reducido ? 250 : 1750);
+    }, reducido ? 450 : 2850);
   }
 
   function ddTicket(f, guardado) {
@@ -4626,7 +4833,7 @@
       </div>
       <div class="dd-checklist">
         <p class="dd-kicker">CHECKLIST DE MISIÓN</p>
-        ${[["Celular cargado", "📱"], ["Suéter (el cine es un congelador)", "🧥"], ["Elegir snack", "🍿"], ["Llegar 15 min antes", "⏰"], ["Pacto de no spoilers", "🤫"]].map(([t, e], i) => `
+        ${[["Celular cargado", "📱"], ["Suéter (el cine es un congelador)", "🧥"], ["Elegir snack", "🍿"], ["Canjear vale Doomsday", "🍔"], ["Llegar 15 min antes", "⏰"], ["Pacto de no spoilers", "🤫"]].map(([t, e], i) => `
           <button class="dd-check" data-c="${i}" type="button"><span>${e}</span><b>${t}</b><i>✓</i></button>`).join("")}
       </div>
       <div class="dd-acciones">
@@ -4708,7 +4915,7 @@
     dd.sono = true;
     $("dd-sonido").textContent = "🔊";
     $("dd-sonido").setAttribute("aria-label", "Silenciar sonido");
-    $("dd-canal").textContent = ["SEÑAL ENTRANTE", "RECLUTAMIENTO", "ENTRENAMIENTO", "DÍA DE LA FUNCIÓN"][dd.parte - 1] || "CANAL SEGURO";
+    $("dd-canal").textContent = ["LA INVITACIÓN", "RECLUTAMIENTO", "LA RECOMPENSA", "DÍA DE LA FUNCIÓN"][dd.parte - 1] || "CANAL SEGURO";
     $("dd-velo").hidden = false;
     $("principal").inert = true;
     document.body.style.overflow = "hidden";

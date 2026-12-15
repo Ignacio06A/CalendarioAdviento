@@ -117,15 +117,21 @@ export const DIAS = [
     finalTitulo: "12 segundos", finalSub: "uno por cada día que falta para Navidad",
     finalTexto: "Ese latido no era del teléfono: era el mío. Los 12 segundos fueron la muestra; el abrazo de verdad te lo debo. Cobra cuando me veas.",
     finalFirma: "Con todo mi amor, Ignacio" },
-  // Día 13 · Operación Doomsday, capítulo 1: una transmisión interceptada abre la saga.
-  { tipo: "doomsday", parte: 1, titulo: "Transmisión interceptada", texto: "Una señal llegó desde muy lejos. Y es para ti.",
+  // Día 13 · Operación Doomsday, capítulo 1: una intro de cine revela la invitación y deja una cuenta regresiva.
+  { tipo: "doomsday", parte: 1, titulo: "La invitación", texto: "Una señal, una invitación y una cuenta regresiva.",
     agente: "mi niña hermosa", objetivo: "2026-12-16T13:00:00-06:00" },
   // Día 14 · capítulo 2: test de reclutamiento + credencial de agente.
   { tipo: "doomsday", parte: 2, titulo: "Protocolo Vengador", texto: "Cinco preguntas para saber qué heroína llevas dentro.",
     agente: "mi niña hermosa" },
-  // Día 15 · capítulo 3: el guantelete. Repite la secuencia de las gemas y confirma la misión.
-  { tipo: "doomsday", parte: 3, titulo: "El guantelete", texto: "Seis gemas, una secuencia. El miércoles depende de tu memoria.",
-    agente: "mi niña hermosa", objetivo: "2026-12-16T13:00:00-06:00" },
+  // Día 15 · capítulo 3: el guantelete. Gana la prueba final y se lleva un vale por una hamburguesa Doomsday.
+  { tipo: "doomsday", parte: 3, titulo: "La prueba final", texto: "Seis gemas, una secuencia y una hamburguesa en juego.",
+    agente: "mi niña hermosa", objetivo: "2026-12-16T13:00:00-06:00",
+    vale: {
+      titulo: "Hamburguesa Doomsday",
+      detalle: "Válido el miércoles 16 de diciembre, antes de la función.",
+      incluye: "Incluye papas y bebida. Canjeable con Ignacio.",
+      codigo: "DD-0316-BURGER",
+    } },
   // Día 16 · capítulo 4: el día de la función. Tiquete, cuenta regresiva, checklist y carta.
   { tipo: "doomsday", parte: 4, titulo: "El día de la función", texto: "Hoy se abre el portal. Y esta vez no hay plan B: hay palomitas.",
     agente: "mi niña hermosa",
@@ -139,7 +145,7 @@ export const DIAS = [
       titulo: "Para mi niña hermosa",
       parrafos: [
         "Hoy no te voy a dar un discurso épico. Bueno, sí, pero corto.",
-        "Desde que empezó diciembre te he estado guardando esta sorpresa: un calendario, una transmisión, un test, un guantelete… todo para llegar a este momento, verte sentada a mi lado con palomitas, esperando que empiece la película.",
+        "Desde que empezó diciembre te he estado guardando esta sorpresa: un calendario, una transmisión, un test, un guantelete, una hamburguesa… todo para llegar a este momento, verte sentada a mi lado con palomitas, esperando que empiece la película.",
         "El universo se va a salvar otra vez (eso espero). Pero mi misión favorita sigue siendo hacerte feliz: en esta realidad, en las otras y en todas las que inventemos.",
         "Gracias por ser mi persona favorita, mi niña hermosa. Ahora silencio, que empieza lo bueno.",
       ],
