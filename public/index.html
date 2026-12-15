@@ -1339,6 +1339,412 @@
   #ab-particulas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:5; }
   @media (max-height:620px) { .ab-escena { width:min(250px, 68vw); } .ab-marco h2 { font-size:2.2rem; } .ab-guia { font-size:1.1rem; } }
 
+  /* ---------- Operación Doomsday: la saga de los días 13 a 16 ---------- */
+  .dd-velo {
+    position:fixed; inset:0; z-index:57; overflow-y:auto; overscroll-behavior:contain;
+    padding:0 14px calc(36px + env(safe-area-inset-bottom));
+    color:#f4f7ff; font-family:"Cormorant Garamond", Georgia, serif;
+    background:
+      linear-gradient(rgba(90,130,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(90,130,255,.05) 1px, transparent 1px),
+      radial-gradient(ellipse 90% 55% at 50% -12%, rgba(70,110,255,.28), transparent 65%),
+      radial-gradient(ellipse 65% 50% at 105% 105%, rgba(226,54,74,.18), transparent 70%),
+      linear-gradient(180deg, #04060f, #0a1024 55%, #05070f);
+    background-size:46px 46px, 46px 46px, auto, auto, auto;
+    animation:ddEntra .45s ease both;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .dd-velo[hidden], .dd-velo [hidden] { display:none !important; }
+  .dd-velo::before {
+    content:""; position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.45; mix-blend-mode:overlay;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 3px);
+  }
+  .dd-velo::after {
+    content:""; position:fixed; inset:0; z-index:1; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 45%, transparent 52%, rgba(0,0,0,.7));
+  }
+  @keyframes ddEntra { from { opacity:0; } }
+
+  .dd-hud {
+    position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:10px;
+    width:min(620px,100%); margin:0 auto; padding:14px 52px 12px 2px;
+    font-family:"Courier Prime", monospace; font-size:.56rem; letter-spacing:.14em; text-transform:uppercase;
+    color:rgba(160,190,255,.72);
+    background:linear-gradient(180deg, rgba(4,7,18,.99) 0 72%, rgba(4,7,18,.9) 86%, rgba(4,7,18,0));
+    -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px);
+    pointer-events:none;
+  }
+  .dd-hud-izq { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dd-hud b { color:#9fc0ff; font-weight:700; }
+  .dd-hud-der { display:flex; align-items:center; gap:7px; white-space:nowrap; }
+  .dd-hud-der i { width:6px; height:6px; border-radius:50%; background:#5ee0a0; box-shadow:0 0 8px #5ee0a0; animation:ddParpadea 1.8s ease-in-out infinite; }
+  @keyframes ddParpadea { 50% { opacity:.25; } }
+  .dd-sonido {
+    pointer-events:auto; width:28px; height:28px; display:grid; place-items:center; border-radius:50%;
+    border:1px solid rgba(140,180,255,.25); background:rgba(255,255,255,.05); color:#eaf1ff;
+    font-size:.85rem; line-height:1; cursor:pointer;
+  }
+  .dd-sonido:focus-visible, .dd-x:focus-visible, .dd-btn:focus-visible, .dd-op:focus-visible,
+  .dd-check:focus-visible, .dd-gema:focus-visible, .dd-enlace:focus-visible, .dd-carta button:focus-visible {
+    outline:3px solid var(--oro2); outline-offset:3px;
+  }
+  .dd-x {
+    position:fixed; top:10px; right:12px; z-index:7; width:40px; height:40px; border:0; border-radius:50%;
+    background:rgba(255,255,255,.1); color:#fff; font-size:1.55rem; line-height:1; cursor:pointer;
+  }
+  .dd-main { position:relative; z-index:2; width:min(620px,100%); margin:0 auto; padding:4px 0 18px; }
+  .dd-main:focus, .dd-main:focus-visible { outline:none; }
+
+  .dd-kicker {
+    margin:0 0 6px; font-family:"Courier Prime", monospace; font-size:.55rem; line-height:1.4;
+    letter-spacing:.22em; text-transform:uppercase; color:#8ab4ff;
+  }
+  .dd-h2 {
+    margin:0 0 6px; font:700 clamp(1.7rem, 6vw, 2.6rem)/1 "Cormorant Garamond", Georgia, serif;
+    text-transform:uppercase; letter-spacing:.05em; text-shadow:0 0 30px rgba(90,140,255,.28);
+  }
+  .dd-h2-grande { font-size:clamp(1.9rem, 7vw, 3rem); }
+  .dd-sub { margin:0 0 16px; font:italic 500 clamp(1rem, 3.6vw, 1.14rem)/1.4 "Cormorant Garamond", Georgia, serif; color:rgba(225,235,255,.8); }
+  .dd-nota { margin:14px 0 0; font:italic 500 .96rem/1.4 "Cormorant Garamond", Georgia, serif; color:rgba(205,220,255,.62); }
+  .dd-desc { margin:0 0 10px; font:500 1.14rem/1.45 "Cormorant Garamond", Georgia, serif; }
+  .dd-poder { margin:0 0 16px; font:500 1rem/1.4 "Cormorant Garamond", Georgia, serif; color:rgba(225,235,255,.8); }
+  .dd-poder b { color:var(--oro); }
+
+  /* Botones */
+  .dd-acciones { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:16px; }
+  .dd-btn {
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 24px; border:0; border-radius:99px;
+    cursor:pointer; font:700 1rem/1.1 "Cormorant Garamond", Georgia, serif; letter-spacing:.03em;
+    color:#0a0f22; background:linear-gradient(180deg, #ffe1a1, #f2c66d 55%, #d9a33f);
+    box-shadow:0 10px 26px rgba(242,198,109,.28), inset 0 1px 0 rgba(255,255,255,.7);
+    transition:transform .15s, box-shadow .15s;
+  }
+  .dd-btn:hover { transform:translateY(-2px); box-shadow:0 14px 32px rgba(242,198,109,.36), inset 0 1px 0 rgba(255,255,255,.7); }
+  .dd-btn:active { transform:scale(.98); }
+  .dd-btn.sec { color:#dce8ff; background:transparent; border:1px solid rgba(140,180,255,.45); box-shadow:none; }
+  .dd-btn.sec:hover { background:rgba(91,149,255,.12); }
+  .dd-btn-gran { width:100%; padding:15px 26px; font-size:1.1rem; }
+  .dd-enlace {
+    display:inline-block; margin:6px 0 0; padding:6px 2px; border:0; background:none; cursor:pointer;
+    font:500 .95rem "Cormorant Garamond", Georgia, serif; color:rgba(210,225,255,.72);
+    text-decoration:underline; text-underline-offset:4px;
+  }
+
+  /* Capítulo 1: CRT + terminal */
+  .dd-crt {
+    position:relative; overflow:hidden; min-height:290px; margin:14px 0 10px; border-radius:14px;
+    border:1px solid rgba(120,170,255,.35);
+    background:linear-gradient(180deg, rgba(8,16,38,.94), rgba(3,7,20,.98));
+    box-shadow:0 0 0 1px rgba(0,0,0,.65), 0 0 40px rgba(60,120,255,.16), inset 0 0 70px rgba(0,0,0,.75);
+  }
+  #dd-nieve { position:absolute; inset:0; width:100%; height:100%; opacity:.085; mix-blend-mode:screen; }
+  .dd-scan {
+    position:absolute; inset:0; pointer-events:none; z-index:2;
+    background:repeating-linear-gradient(0deg, rgba(150,190,255,.07) 0 1px, transparent 1px 4px);
+  }
+  .dd-scan::after {
+    content:""; position:absolute; left:0; right:0; height:34%; top:-40%;
+    background:linear-gradient(180deg, transparent, rgba(130,180,255,.09), transparent);
+    animation:ddBarrido 5.5s linear infinite;
+  }
+  @keyframes ddBarrido { to { top:110%; } }
+  .dd-term {
+    position:relative; z-index:3; margin:0; padding:22px 18px; min-height:290px;
+    font-family:"Courier Prime", monospace; font-size:clamp(.72rem, 2.7vw, .84rem); line-height:1.72;
+    color:#d7e4ff; text-shadow:0 0 10px rgba(90,150,255,.25);
+  }
+  .dd-term p { margin:0 0 3px; opacity:0; transform:translateY(4px); transition:opacity .3s, transform .3s; }
+  .dd-term p.on { opacity:1; transform:none; }
+  .dd-term p.dd-dim { color:rgba(180,200,235,.5); }
+  .dd-term p.dd-oro { color:var(--oro); }
+  .dd-term p.dd-rojo { color:#ff7180; }
+  .dd-barra { height:6px; margin:10px 0 0; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden; }
+  .dd-barra i {
+    display:block; width:0; height:100%; border-radius:99px;
+    background:linear-gradient(90deg, #3d6bff, #8ab4ff 70%, #f2c66d);
+    box-shadow:0 0 12px rgba(90,150,255,.6); transition:width .4s ease;
+  }
+  .dd-radar {
+    position:relative; width:186px; aspect-ratio:1; margin:20px auto 8px; border-radius:50%;
+    border:1px solid rgba(120,170,255,.4);
+    background:
+      radial-gradient(circle, rgba(40,90,200,.22), transparent 68%),
+      repeating-radial-gradient(circle, transparent 0 22px, rgba(120,170,255,.16) 22px 23px);
+    box-shadow:0 0 34px rgba(60,120,255,.22), inset 0 0 30px rgba(40,90,200,.2);
+  }
+  .dd-radar::before {
+    content:""; position:absolute; inset:0; border-radius:50%;
+    background:conic-gradient(from 0deg, transparent 0 300deg, rgba(120,180,255,.32) 350deg, transparent 360deg);
+    animation:ddGira 3.4s linear infinite;
+  }
+  .dd-radar::after {
+    content:""; position:absolute; left:50%; top:50%; width:100%; height:1px; background:rgba(120,170,255,.2);
+    transform-origin:left; transform:translateY(-50%) rotate(-90deg);
+    box-shadow:0 0 0 0 transparent;
+  }
+  @keyframes ddGira { to { transform:rotate(1turn); } }
+  .dd-blip {
+    position:absolute; left:64%; top:38%; width:9px; height:9px; border-radius:50%; background:#ff5b6e;
+    box-shadow:0 0 14px #ff5b6e, 0 0 30px rgba(255,91,110,.6); animation:ddPing 2s ease-out infinite;
+  }
+  @keyframes ddPing { 0%, 100% { transform:scale(.7); opacity:.7; } 50% { transform:scale(1.35); opacity:1; } }
+  .dd-contador {
+    display:grid; place-items:center; gap:4px; margin:6px 0 14px;
+    font-family:"Courier Prime", monospace;
+  }
+  .dd-contador span { font-size:.53rem; letter-spacing:.22em; color:rgba(160,190,255,.65); }
+  .dd-contador b { font-size:clamp(1.3rem, 6vw, 1.8rem); letter-spacing:.06em; color:var(--oro); text-shadow:0 0 20px rgba(242,198,109,.35); }
+  .dd-sello {
+    display:block; width:max-content; margin:14px auto; padding:9px 18px; border:3px double #ff5568;
+    font:700 .72rem/1.2 "Courier Prime", monospace; letter-spacing:.18em; text-align:center;
+    color:#ff5568; transform:rotate(-4deg); text-shadow:0 0 12px rgba(255,60,90,.5);
+    box-shadow:inset 0 0 0 1px rgba(255,85,104,.2), 0 0 22px rgba(255,60,90,.12);
+  }
+  .dd-sello-ok { border-color:#5ee0a0; color:#5ee0a0; text-shadow:0 0 12px rgba(94,224,160,.55); transform:rotate(-2deg); }
+
+  /* Capítulo 2: test + credencial */
+  .dd-quiz { margin-top:12px; }
+  .dd-q-num { margin:0; font-family:"Courier Prime", monospace; font-size:.54rem; letter-spacing:.2em; color:#8ab4ff; }
+  .dd-q h3 { margin:6px 0 14px; font:600 clamp(1.15rem, 4.2vw, 1.4rem)/1.25 "Cormorant Garamond", Georgia, serif; }
+  .dd-ops { display:grid; gap:8px; }
+  .dd-op {
+    display:flex; align-items:flex-start; gap:10px; width:100%; padding:12px 14px; border-radius:12px;
+    border:1px solid rgba(120,170,255,.25); background:rgba(255,255,255,.04); color:#eef3ff;
+    font:500 1.02rem/1.32 "Cormorant Garamond", Georgia, serif; text-align:left; cursor:pointer;
+    transition:background .18s, border-color .18s, transform .18s;
+  }
+  .dd-op span {
+    flex:0 0 22px; display:grid; place-items:center; width:22px; height:22px; border-radius:50%;
+    border:1px solid rgba(120,170,255,.4); font:700 .58rem/1 "Courier Prime", monospace; color:#9fc0ff;
+  }
+  .dd-op:hover { background:rgba(91,149,255,.14); border-color:rgba(120,170,255,.6); transform:translateX(3px); }
+  .dd-op-ok { background:rgba(94,224,160,.16) !important; border-color:#5ee0a0 !important; }
+  .dd-paso { display:flex; align-items:center; gap:10px; margin-top:14px; }
+  .dd-paso .dd-barra { flex:1; margin:0; }
+  .dd-paso span { font-family:"Courier Prime", monospace; font-size:.54rem; letter-spacing:.12em; color:rgba(200,215,255,.7); white-space:nowrap; }
+
+  .dd-resultado-tag { margin:0; font-family:"Courier Prime", monospace; font-size:.56rem; letter-spacing:.2em; text-transform:uppercase; color:var(--oro); }
+  .dd-cred {
+    position:relative; width:min(440px,100%); margin:16px auto; padding:18px 18px 14px; border-radius:16px;
+    background:linear-gradient(150deg, #12224e, #0a1330 60%, #101c40);
+    border:1px solid rgba(242,198,109,.5);
+    box-shadow:0 24px 60px rgba(0,0,0,.6), inset 0 0 44px rgba(60,110,255,.12);
+    color:#eaf0ff; overflow:hidden;
+  }
+  .dd-cred::before, .dd-cred::after {
+    content:""; position:absolute; width:34px; height:34px; border:2px solid rgba(242,198,109,.55); pointer-events:none;
+  }
+  .dd-cred::before { left:7px; top:7px; border-right:0; border-bottom:0; }
+  .dd-cred::after { right:7px; bottom:7px; border-left:0; border-top:0; }
+  .dd-cred-top { display:flex; justify-content:space-between; gap:8px; font-family:"Courier Prime", monospace; font-size:.5rem; letter-spacing:.14em; color:var(--oro); }
+  .dd-cred-cuerpo { display:flex; align-items:center; gap:14px; margin:14px 0 10px; }
+  .dd-cred-avatar {
+    flex:0 0 74px; width:74px; height:74px; display:grid; place-items:center; border-radius:50%;
+    font-size:2rem; background:radial-gradient(circle, rgba(255,255,255,.1), rgba(255,255,255,.02));
+    border:2px solid var(--c, var(--oro)); box-shadow:0 0 22px var(--c, var(--oro));
+  }
+  .dd-cred-datos { min-width:0; }
+  .dd-cred-datos small { display:block; font-family:"Courier Prime", monospace; font-size:.47rem; letter-spacing:.16em; color:rgba(160,190,255,.7); }
+  .dd-cred-nombre { margin:1px 0 6px; font:700 1.16rem/1.1 "Cormorant Garamond", Georgia, serif; text-transform:uppercase; letter-spacing:.03em; }
+  .dd-cred-alias { margin:1px 0 6px; font:700 .98rem/1.1 "Cormorant Garamond", Georgia, serif; color:var(--oro); }
+  .dd-cred-datos p:last-child { margin:1px 0 0; font:700 .72rem/1.2 "Courier Prime", monospace; letter-spacing:.06em; }
+  .dd-cred-linea { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 10px; padding:9px 0; border-top:1px solid rgba(242,198,109,.22); border-bottom:1px solid rgba(242,198,109,.22); }
+  .dd-cred-linea span { font-family:"Courier Prime", monospace; font-size:.46rem; letter-spacing:.14em; color:rgba(160,190,255,.7); }
+  .dd-cred-linea b { font:600 .94rem/1.2 "Cormorant Garamond", Georgia, serif; }
+  .dd-cred-pie { display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin-top:10px; }
+  .dd-cred-id { font-family:"Courier Prime", monospace; font-size:.48rem; letter-spacing:.1em; color:var(--oro); }
+  .dd-barras { display:flex; align-items:flex-end; gap:2px; height:30px; }
+  .dd-barras i { display:block; width:2px; background:#dfe8ff; opacity:.85; }
+
+  /* Capítulo 3: guantelete */
+  .dd-ring { position:relative; width:min(320px, 84vw); aspect-ratio:1; margin:16px auto 6px; }
+  .dd-ring.dd-tiembla { animation:ddTiembla .4s ease; }
+  @keyframes ddTiembla { 0%,100% { transform:translateX(0); } 20% { transform:translateX(-8px); } 40% { transform:translateX(8px); } 60% { transform:translateX(-5px); } 80% { transform:translateX(5px); } }
+  .dd-ring-centro {
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:grid; place-items:center; gap:2px;
+    width:45%; aspect-ratio:1; border-radius:50%; border:1px dashed rgba(242,198,109,.4);
+    background:radial-gradient(circle, rgba(242,198,109,.18), transparent 70%);
+  }
+  .dd-ring-centro span { font-size:clamp(2rem, 8vw, 2.8rem); filter:drop-shadow(0 0 16px rgba(242,198,109,.6)); }
+  .dd-ring-centro small { font:700 .48rem/1 "Courier Prime", monospace; letter-spacing:.16em; color:rgba(242,198,109,.8); }
+  .dd-gema {
+    position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%);
+    width:clamp(48px, 15vw, 62px); height:clamp(48px, 15vw, 62px); border:0; border-radius:50%;
+    background:transparent; display:grid; place-items:center; cursor:pointer; padding:0;
+  }
+  .dd-gema-luz {
+    position:absolute; inset:0; border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, #fff 0%, var(--c) 33%, #05070f 100%);
+    box-shadow:0 0 0 2px rgba(255,255,255,.09), 0 8px 18px rgba(0,0,0,.55), inset 0 0 12px rgba(255,255,255,.35);
+    transition:transform .16s, box-shadow .16s, filter .16s;
+  }
+  .dd-gema b {
+    position:relative; z-index:2; font:700 clamp(.4rem, 1.7vw, .52rem)/1 "Courier Prime", monospace;
+    letter-spacing:.05em; color:#fff; text-transform:uppercase; text-shadow:0 1px 3px rgba(0,0,0,.85);
+  }
+  .dd-gema.on .dd-gema-luz {
+    transform:scale(1.22); filter:brightness(1.75);
+    box-shadow:0 0 0 3px rgba(255,255,255,.55), 0 0 26px var(--c), 0 0 54px var(--c);
+  }
+  .dd-comentario {
+    min-height:3.4em; margin:8px 0 0; padding:12px 14px; border-radius:10px;
+    background:rgba(6,12,28,.72); border:1px solid rgba(120,170,255,.2);
+    font-family:"Courier Prime", monospace; font-size:.76rem; line-height:1.55; color:#cfdcff;
+  }
+  .dd-final {
+    margin:16px 0; padding:18px; border-radius:14px; text-align:center;
+    border:1px solid rgba(94,224,160,.42);
+    background:linear-gradient(160deg, rgba(94,224,160,.1), rgba(10,20,40,.42));
+    box-shadow:inset 0 0 40px rgba(94,224,160,.06);
+  }
+  .dd-final-tag { margin:0; font-family:"Courier Prime", monospace; font-size:.54rem; letter-spacing:.2em; color:#5ee0a0; }
+  .dd-final-fecha { margin:8px 0; font:700 clamp(1.35rem, 5.4vw, 1.9rem)/1.1 "Cormorant Garamond", Georgia, serif; text-transform:uppercase; }
+  .dd-final-fecha b { color:var(--oro); }
+  .dd-final p { margin:6px 0; font:500 1.02rem/1.4 "Cormorant Garamond", Georgia, serif; }
+  .dd-final-secreto { font-style:italic; color:rgba(210,225,255,.62) !important; }
+  .dd-gemas-lista { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:14px 0; }
+  .dd-gema-item { padding:10px 11px; border-radius:10px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); }
+  .dd-gema-item span { color:var(--c); font-size:.8rem; }
+  .dd-gema-item b { display:block; margin-top:2px; font:700 .5rem/1 "Courier Prime", monospace; letter-spacing:.12em; text-transform:uppercase; }
+  .dd-gema-item p { margin:4px 0 0; font:500 .92rem/1.25 "Cormorant Garamond", Georgia, serif; opacity:.85; }
+
+  /* Capítulo 4: el día, el sobre y el tiquete */
+  .dd-cuenta {
+    display:grid; place-items:center; gap:5px; margin:14px 0 18px; padding:14px;
+    border-radius:12px; border:1px solid rgba(242,198,109,.35); background:rgba(242,198,109,.06);
+  }
+  .dd-cuenta span { font-family:"Courier Prime", monospace; font-size:.53rem; letter-spacing:.2em; color:rgba(242,198,109,.8); }
+  .dd-cuenta b {
+    font-family:"Courier Prime", monospace; font-size:clamp(1.7rem, 8vw, 2.7rem); letter-spacing:.04em;
+    color:#fff6e6; text-shadow:0 0 26px rgba(242,198,109,.35);
+  }
+  .dd-sobre {
+    position:relative; width:min(330px, 92%); margin:22px auto; padding:32px 22px 24px; border-radius:10px;
+    text-align:center; color:#1a1630;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(255,255,255,.55), transparent 45%),
+      linear-gradient(160deg, #f8e9c9, #e9d1a2);
+    box-shadow:0 24px 54px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.6);
+    transform:rotate(-1.4deg);
+  }
+  .dd-sobre::before { content:""; position:absolute; inset:10px; border:2px dashed rgba(120,80,30,.35); border-radius:6px; pointer-events:none; }
+  .dd-sobre-sello {
+    position:absolute; top:-12px; left:50%; transform:translateX(-50%) rotate(-4deg); padding:4px 11px;
+    background:#a4243a; color:#ffe9c2; font:700 .52rem/1 "Courier Prime", monospace; letter-spacing:.16em;
+    box-shadow:0 4px 12px rgba(110,16,34,.35);
+  }
+  .dd-sobre-titulo { margin:0; font:700 1.2rem/1.1 "Cormorant Garamond", Georgia, serif; text-transform:uppercase; letter-spacing:.05em; }
+  .dd-sobre-txt { margin:8px 0 15px; font:italic 500 .96rem/1.35 "Cormorant Garamond", Georgia, serif; color:#5b4a2a; }
+  .dd-sobre .dd-btn { color:#f2c66d; background:#1a1630; box-shadow:0 10px 22px rgba(26,22,48,.35); }
+
+  .dd-ticket {
+    position:relative; display:grid; grid-template-columns:1fr 118px; width:100%; margin:16px 0; border-radius:14px;
+    overflow:hidden; color:#17132a;
+    background:
+      radial-gradient(circle at 18% 8%, rgba(255,255,255,.8), transparent 38%),
+      linear-gradient(155deg, #fff9ea 0%, #f6e8c8 58%, #efdcb4 100%);
+    box-shadow:0 28px 70px rgba(0,0,0,.66), 0 0 0 1px rgba(242,198,109,.85), inset 0 0 0 1px rgba(255,255,255,.7);
+    transform:rotate(-.5deg); animation:ddTicketEntra .8s cubic-bezier(.2,1,.3,1);
+  }
+  .dd-ticket::before { content:""; position:absolute; inset:8px; border:1px dashed rgba(23,19,42,.16); border-radius:9px; pointer-events:none; }
+  @keyframes ddTicketEntra { from { opacity:0; transform:translateY(36px) rotate(3deg) scale(.92); } }
+  .dd-ticket-cuerpo { padding:20px 18px 16px; }
+  .dd-ticket-marvel { font:700 .5rem/1 "Courier Prime", monospace; letter-spacing:.2em; color:#a4243a; }
+  .dd-ticket-cuerpo h3 { margin:6px 0 2px; font:700 clamp(1.45rem, 5.2vw, 2.05rem)/.95 "Cormorant Garamond", Georgia, serif; text-transform:uppercase; letter-spacing:.01em; }
+  .dd-ticket-cine { margin:0 0 12px; font:700 .66rem/1.35 "Courier Prime", monospace; letter-spacing:.09em; color:#6b5a3a; text-transform:uppercase; }
+  .dd-ticket-grid {
+    display:grid; grid-template-columns:1.4fr .8fr .5fr .8fr; gap:8px; padding:10px 0;
+    border-top:1px solid rgba(23,19,42,.18); border-bottom:1px solid rgba(23,19,42,.18);
+  }
+  .dd-ticket-grid small, .dd-ticket-invitados small {
+    display:block; font:700 .46rem/1.2 "Courier Prime", monospace; letter-spacing:.11em; color:#8a6a2f; text-transform:uppercase;
+  }
+  .dd-ticket-grid b { display:block; margin-top:3px; font:700 .8rem/1.15 "Cormorant Garamond", Georgia, serif; }
+  .dd-ticket-invitados { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .dd-ticket-invitados b { display:block; font:700 .98rem/1.1 "Cormorant Garamond", Georgia, serif; text-transform:uppercase; letter-spacing:.02em; }
+  .dd-ticket-nota { margin:10px 0 0; font:italic 600 .76rem/1.3 "Cormorant Garamond", Georgia, serif; color:#6b5a3a; }
+  .dd-ticket-talon {
+    position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    padding:14px 7px; border-left:2px dashed rgba(255,255,255,.45);
+    background:linear-gradient(180deg, #17132a, #241a44); color:#f2c66d;
+  }
+  .dd-ticket-talon::before, .dd-ticket-talon::after {
+    content:""; position:absolute; left:-9px; width:16px; height:16px; border-radius:50%; background:#05070f;
+  }
+  .dd-ticket-talon::before { top:-8px; }
+  .dd-ticket-talon::after { bottom:-8px; }
+  .dd-ticket-talon > span { writing-mode:vertical-rl; font:700 .54rem/1 "Courier Prime", monospace; letter-spacing:.2em; }
+  .dd-ticket-barras { display:flex; align-items:flex-end; gap:2px; height:56px; }
+  .dd-ticket-barras i { display:block; background:#f2c66d; }
+  .dd-ticket-talon b { font:700 .55rem/1 "Courier Prime", monospace; }
+  .dd-ticket-talon small { font:700 .42rem/1.2 "Courier Prime", monospace; opacity:.7; text-align:center; }
+
+  .dd-checklist { margin-top:16px; }
+  .dd-check {
+    display:flex; align-items:center; gap:10px; width:100%; margin:6px 0; padding:10px 12px; border-radius:10px;
+    border:1px solid rgba(120,170,255,.2); background:rgba(255,255,255,.035); color:#eaf0ff;
+    font:500 .98rem/1.2 "Cormorant Garamond", Georgia, serif; text-align:left; cursor:pointer;
+    transition:background .18s, border-color .18s;
+  }
+  .dd-check > span { font-size:1.05rem; }
+  .dd-check i { margin-left:auto; font-style:normal; color:#5ee0a0; opacity:0; transition:opacity .2s; }
+  .dd-check.hecho { border-color:rgba(94,224,160,.5); background:rgba(94,224,160,.08); }
+  .dd-check.hecho b { text-decoration:line-through; opacity:.6; }
+  .dd-check.hecho i { opacity:1; }
+
+  .dd-portal {
+    position:fixed; inset:0; z-index:10; display:grid; place-items:center; gap:18px;
+    background:radial-gradient(circle at 50% 50%, rgba(20,40,90,.96), #02040c 72%);
+  }
+  .dd-portal[hidden] { display:none !important; }
+  .dd-portal-anillo {
+    width:min(280px, 70vw); aspect-ratio:1; border-radius:50%;
+    background:conic-gradient(from 0deg, transparent 0 8%, #5b95ff 18%, #f2c66d 34%, #ff6a3d 48%, #f2c66d 62%, #5b95ff 78%, transparent 88%);
+    -webkit-mask:radial-gradient(circle, transparent 45%, #000 46%, #000 61%, transparent 62%);
+    mask:radial-gradient(circle, transparent 45%, #000 46%, #000 61%, transparent 62%);
+    animation:ddGira 1.15s linear infinite;
+    filter:drop-shadow(0 0 26px rgba(242,198,109,.65));
+  }
+  .dd-portal p { margin:0; font-family:"Courier Prime", monospace; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:rgba(220,232,255,.8); animation:ddParpadea 1.4s ease-in-out infinite; }
+  .dd-flash { position:fixed; inset:0; z-index:12; pointer-events:none; background:#fff; opacity:0; }
+  .dd-flash.on { animation:ddFlash .55s ease-out; }
+  @keyframes ddFlash { 0% { opacity:0; } 10% { opacity:.95; } 100% { opacity:0; } }
+
+  .dd-carta-velo {
+    position:fixed; inset:0; z-index:9; display:grid; place-items:center; padding:18px;
+    background:rgba(2,4,12,.8); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); animation:ddEntra .3s;
+  }
+  .dd-carta-velo[hidden] { display:none !important; }
+  .dd-carta {
+    position:relative; width:min(420px,100%); max-height:88dvh; overflow:auto; padding:32px 24px 24px; border-radius:12px;
+    color:#3a2418; outline:2px solid rgba(242,198,109,.7); outline-offset:-10px;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(242,198,109,.2), transparent 40%),
+      #fff7e6;
+    box-shadow:0 30px 80px rgba(0,0,0,.72), inset 0 0 0 1px rgba(255,255,255,.6);
+    animation:ddCartaEntra .5s cubic-bezier(.2,1,.3,1);
+  }
+  @keyframes ddCartaEntra { from { opacity:0; transform:translateY(22px) rotate(-2deg) scale(.94); } }
+  .dd-carta-x { position:absolute; top:8px; right:10px; border:0; background:none; font-size:1.5rem; line-height:1; color:#8a6a4a; cursor:pointer; }
+  .dd-carta-tag { margin:0 0 8px; font:700 .5rem/1 "Courier Prime", monospace; letter-spacing:.18em; color:#a4243a; }
+  .dd-carta h2 { margin:0 0 12px; font:400 2.2rem/1.05 "Great Vibes", cursive; color:#a4243a; }
+  .dd-carta p { margin:0 0 12px; font:500 1.08rem/1.46 "Cormorant Garamond", Georgia, serif; }
+  .dd-carta-firma { white-space:pre-line; font:500 1.28rem/1.2 "Caveat", cursive !important; color:#8a2a3a; }
+  .dd-carta .dd-btn { margin-top:6px; }
+
+  @media (max-width:460px) {
+    .dd-hud-pref { display:none; }
+    .dd-ticket { grid-template-columns:1fr 92px; }
+    .dd-ticket-cuerpo { padding:16px 12px 12px; }
+    .dd-ticket-grid { grid-template-columns:1fr 1fr; }
+    .dd-ticket-invitados { grid-template-columns:1fr; }
+    .dd-ticket-talon { padding:12px 5px; }
+  }
+  @media (max-width:380px) {
+    .dd-gemas-lista { grid-template-columns:1fr; }
+    .dd-hud { font-size:.5rem; letter-spacing:.08em; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; }
   }
@@ -1892,6 +2298,32 @@
   <p class="regalo-pista" id="vale-pista"></p>
   <button class="boton" id="vale-guardar" hidden>Guardar mi vale</button>
 </div>
+<div class="dd-velo" id="dd-velo" role="dialog" aria-modal="true" aria-labelledby="dd-canal" hidden>
+  <div class="dd-hud">
+    <span class="dd-hud-izq"><span class="dd-hud-pref">S.H.I.E.L.D. // </span><b id="dd-canal">CANAL SEGURO</b></span>
+    <span class="dd-hud-der">
+      <button class="dd-sonido" id="dd-sonido" type="button" aria-label="Silenciar sonido" title="Sonido">🔊</button>
+      <i aria-hidden="true"></i> EN LÍNEA
+    </span>
+  </div>
+  <button class="dd-x" id="dd-x" type="button" aria-label="Cerrar">×</button>
+  <div class="dd-main" id="dd-main" role="document" tabindex="-1"></div>
+  <div class="dd-portal" id="dd-portal" hidden>
+    <div class="dd-portal-anillo" aria-hidden="true"></div>
+    <p>Abriendo portal…</p>
+  </div>
+  <div class="dd-flash" id="dd-flash" aria-hidden="true"></div>
+  <div class="dd-carta-velo" id="dd-carta-velo" hidden>
+    <div class="dd-carta" role="document" aria-labelledby="dd-carta-titulo" tabindex="-1">
+      <button class="dd-carta-x" id="dd-carta-x" type="button" aria-label="Cerrar carta">×</button>
+      <p class="dd-carta-tag">EXPEDIENTE PERSONAL · SOLO PARA TI</p>
+      <h2 id="dd-carta-titulo"></h2>
+      <div id="dd-carta-texto"></div>
+      <p class="dd-carta-firma" id="dd-carta-firma"></p>
+      <button class="dd-btn" id="dd-carta-ok" type="button">Volver al tiquete</button>
+    </div>
+  </div>
+</div>
 <div class="aviso" id="aviso" role="status" hidden></div>
 <canvas id="confeti" aria-hidden="true"></canvas>
 <canvas id="viaje" aria-hidden="true"></canvas>
@@ -1943,6 +2375,9 @@
     abrazo: { etiqueta: "Un abrazo para ti", icono: svg(
       '<path d="M12 20.6s-6.6-4.2-6.6-9.1a3.8 3.8 0 0 1 6.6-2.5 3.8 3.8 0 0 1 6.6 2.5c0 4.9-6.6 9.1-6.6 9.1z"/>' +
       '<path d="M7.2 12.4h2.1l1.1-2 1.6 4.1 1.2-2.1h2.8"/>') },
+    doomsday: { etiqueta: "Misión secreta", icono: svg(
+      '<path d="M12 2.8 4.6 5.7v5.6c0 4.6 3.2 8 7.4 9.9 4.2-1.9 7.4-5.3 7.4-9.9V5.7z"/>' +
+      '<path d="M8.3 15.2 12 7.2l3.7 8M9.7 12.4h4.6"/>') },
     mapa: { etiqueta: "Nuestros lugares", icono: svg(
       '<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/>') },
     album: { etiqueta: "Nuestros recuerdos", icono: svg(
@@ -2156,6 +2591,8 @@
     // Los regalos físicos se desenvuelven la primera vez que se abren
     // ...y los vales se raspan
     const tipo = DATOS[n].tipo, primera = !yaAbierta && !reducido;
+    // El audio de Doomsday se desbloquea con este toque (si no, iOS lo bloquea)
+    if (tipo === "doomsday") ddAudioListo();
     setTimeout(() => {
       if (tipo === "sticker") abrirSticker(n, primera);
       else if (tipo === "tiquete") abrirTiquete(n, primera);
@@ -2168,6 +2605,7 @@
       else if (tipo === "mapa") abrirMapa(n, primera);
       else if (tipo === "cerca") abrirCerca(n);
       else if (tipo === "abrazo") abrirAbrazo(n);
+      else if (tipo === "doomsday") abrirDoomsday(n);
       else if (primera && tipo === "fisico") desenvolver(n);
       else if (primera && tipo === "vale") rascar(n);
       else mostrar(n, !yaAbierta);
@@ -3568,6 +4006,748 @@
     $("ab-sonido").setAttribute("aria-label", abz.sonido ? "Silenciar sonido" : "Activar sonido");
   };
   $("ab-sonido").addEventListener("pointerdown", (e) => e.stopPropagation());
+
+  /* ---------- Operación Doomsday: la saga de los días 13 a 16 ---------- */
+  const DD_HEROES = {
+    bruja: { nombre: "La Bruja Escarlata", emoji: "🔮", color: "#ff5c8a",
+      desc: "Caos, drama y un amor que reescribe realidades. Cuando te propones algo, el universo se acomoda.",
+      poder: "Reescribir la realidad cuando algo no te parece justo." },
+    viuda: { nombre: "La Viuda Negra", emoji: "🕷️", color: "#ff5c6e",
+      desc: "La persona más lista del cuarto y la que nadie ve venir. Estratega, letal y con un plan B (y C).",
+      poder: "Leer a cualquiera en tres segundos y desaparecer sin hacer ruido." },
+    capitana: { nombre: "La Capitana Marvel", emoji: "⭐", color: "#ffc93c",
+      desc: "Poder cósmico y cero paciencia para lo que no es justo. Brillas aunque no quieras, y eso no se entrena.",
+      poder: "Encender todo lo que tocas, literal y metafóricamente." },
+    avispa: { nombre: "La Avispa", emoji: "🐝", color: "#5b95ff",
+      desc: "Pequeña, rápida y siempre un paso adelante. La que sostiene al equipo cuando todos corren.",
+      poder: "Ver la salida donde todos ven pared." },
+    gamora: { nombre: "Gamora", emoji: "🗡️", color: "#5ee0a0",
+      desc: "La más peligrosa de la galaxia y, aun así, la que más ama. Fuerza y ternura en la misma persona.",
+      poder: "Pelear por los tuyos hasta el último aliento." },
+    okoye: { nombre: "Okoye", emoji: "🛡️", color: "#b48bff",
+      desc: "Reina guerrera. Lealtad, inteligencia y una lanza que no perdona. No necesitas trono para mandar.",
+      poder: "Mantener la calma y la puntería cuando todo explota." },
+  };
+
+  const DD_PREGUNTAS = [
+    { p: "El multiverso se está cayendo y solo tú puedes arreglarlo. ¿Qué haces primero?",
+      op: [["Armo un plan de 47 pasos con plan B incluido.", "viuda"],
+        ["Grito “¡NO!” y la realidad se reacomoda.", "bruja"],
+        ["Voy directo a pegarle al que lo causó.", "capitana"]] },
+    { p: "Tu cita ideal en medio del apocalipsis:",
+      op: [["Pizza fría en la azotea viendo el portal.", "avispa"],
+        ["Bailar mientras todo se cae.", "gamora"],
+        ["Planear la contraofensiva con mapa y chinchetas.", "okoye"]] },
+    { p: "¿Cuál es tu superpoder real?",
+      op: [["Leer a las personas en tres segundos.", "viuda"],
+        ["Hacer que todos se sientan en casa.", "avispa"],
+        ["Pelear por los que quiero aunque esté cansada.", "okoye"]] },
+    { p: "Si pudieras quedarte con una gema del infinito, elegirías:",
+      op: [["Tiempo, para tener más mañanas contigo.", "gamora"],
+        ["Mente, para no olvidar ni un detalle.", "bruja"],
+        ["Realidad, para que el mundo sea más justo.", "capitana"]] },
+    { p: "Tu frase antes de entrar a la batalla final:",
+      op: [["“Ya perdí demasiado. Hoy no.”", "gamora"],
+        ["“Respiren. Tengo un plan.”", "viuda"],
+        ["“Esto es por mi gente.”", "okoye"]] },
+  ];
+
+  const DD_GEMAS = [
+    { n: "Espacio", c: "#4a7dff", msg: "Donde sea que estés, ese es mi lugar favorito." },
+    { n: "Mente", c: "#ffd23f", msg: "No dejo de pensar en ti. Ni cuando debería." },
+    { n: "Realidad", c: "#e63946", msg: "Mi realidad favorita es esta, contigo." },
+    { n: "Poder", c: "#9b5de5", msg: "Me sobran fuerzas cuando se trata de ti." },
+    { n: "Tiempo", c: "#2ec4b6", msg: "El tiempo contigo pasa volando. Quiero más." },
+    { n: "Alma", c: "#ff9f1c", msg: "Te llevaste mi alma. Literalmente." },
+  ];
+
+  const dd = {
+    dia: 0, parte: 0, run: 0, raf: 0, reloj: 0, sono: true, ctx: null,
+    quiz: null, gp: null,
+  };
+  const ddDia = () => DATOS[dd.dia] || {};
+  const ddLlave = (sufijo) => "adviento-doomsday-" + dd.dia + "-" + sufijo;
+  const ddLeer = (sufijo) => { try { return localStorage.getItem(ddLlave(sufijo)); } catch { return null; } };
+  const ddGuardar = (sufijo, valor) => { try { localStorage.setItem(ddLlave(sufijo), String(valor)); } catch {} };
+
+  function ddAudioListo() {
+    try {
+      dd.ctx = dd.ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (dd.ctx.state === "suspended") dd.ctx.resume();
+    } catch {}
+  }
+  function ddTono(f, dur = .09, vol = .045, tipo = "square", fin = 0) {
+    if (!dd.sono) return;
+    ddAudioListo();
+    const c = dd.ctx; if (!c) return;
+    try {
+      const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = tipo;
+      o.frequency.setValueAtTime(f, t);
+      if (fin) o.frequency.exponentialRampToValueAtTime(Math.max(20, fin), t + dur);
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(g).connect(c.destination);
+      o.start(t); o.stop(t + dur + .03);
+    } catch {}
+  }
+
+  function ddPintar(html) {
+    clearInterval(dd.reloj); dd.reloj = 0;
+    cancelAnimationFrame(dd.raf); dd.raf = 0;
+    const id = ++dd.run;
+    $("dd-main").innerHTML = html;
+    $("dd-velo").scrollTop = 0;
+    return id;
+  }
+
+  function ddCuenta(ms) {
+    if (ms <= 0) return "00:00:00";
+    const s = Math.floor(ms / 1000), d = Math.floor(s / 86400);
+    const hh = String(Math.floor(s / 3600) % 24).padStart(2, "0");
+    const mm = String(Math.floor(s / 60) % 60).padStart(2, "0");
+    const ss = String(s % 60).padStart(2, "0");
+    return (d ? d + "d " : "") + hh + ":" + mm + ":" + ss;
+  }
+
+  function ddNieve() {
+    const cv = $("dd-nieve"); if (!cv || reducido) return;
+    const cx = cv.getContext("2d");
+    const rect = cv.getBoundingClientRect();
+    const W = Math.max(120, Math.round(rect.width / 2)), H = Math.max(100, Math.round(rect.height / 2));
+    cv.width = W; cv.height = H;
+    const img = cx.createImageData(W, H);
+    const id = dd.run;
+    let t = 0;
+    const paso = (ts) => {
+      if (id !== dd.run || cv !== $("dd-nieve")) { dd.raf = 0; return; }
+      if (ts - t > 80) {
+        t = ts;
+        const d = img.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const v = Math.random() * 255;
+          d[i] = v * .55; d[i + 1] = v * .72; d[i + 2] = v; d[i + 3] = 255;
+        }
+        cx.putImageData(img, 0, 0);
+      }
+      dd.raf = requestAnimationFrame(paso);
+    };
+    dd.raf = requestAnimationFrame(paso);
+  }
+
+  /* --- Capítulo 1: transmisión interceptada --- */
+  function ddParte1(forzar) {
+    const d = ddDia();
+    const aceptada = !forzar && ddLeer("mision") === "1";
+    const id = ddPintar(`
+      <p class="dd-kicker">CAPÍTULO 01 / 04 · SEÑAL ENTRANTE</p>
+      <h2 class="dd-h2">Transmisión interceptada</h2>
+      <p class="dd-sub">Una señal llegó desde muy lejos. Y es para ti.</p>
+      <div class="dd-crt">
+        <canvas id="dd-nieve" aria-hidden="true"></canvas>
+        <div class="dd-scan" aria-hidden="true"></div>
+        <div class="dd-term" id="dd-term" role="log" aria-live="polite"></div>
+      </div>
+      <div class="dd-barra"><i id="dd-prog"></i></div>
+      <div id="dd-p1-final" hidden>
+        <div class="dd-radar" aria-hidden="true"><span class="dd-blip"></span></div>
+        <p class="dd-contador"><span>REPORTE EN</span><b id="dd-contador">—</b></p>
+        <div class="dd-sello">OPERACIÓN<br>DOOMSDAY</div>
+        <div class="dd-acciones" id="dd-p1-acciones"></div>
+      </div>
+    `);
+    ddNieve();
+    setTimeout(() => { const b = $("dd-prog"); if (b) b.style.width = "100%"; }, 240);
+
+    const lineas = [
+      ["> Estableciendo canal seguro…", "dd-dim"],
+      ["> Señal detectada: origen desconocido.", "dd-dim"],
+      ["> Descifrando… 100%", "dd-oro"],
+      ["> AGENTE: " + String(d.agente || "mi niña hermosa").toUpperCase(), "dd-oro"],
+      ["> AMENAZA: 🍿 CRÍTICO", "dd-rojo"],
+      ["> El multiverso tiene una emergencia.", ""],
+      ["> Y esta vez la emergencia es una cita.", ""],
+      ["> Tienes 72 horas para reportarte.", ""],
+      ["> Trae tu mejor traje de héroe.", "dd-oro"],
+    ];
+    const term = $("dd-term");
+    let i = 0;
+    function siguiente() {
+      if (id !== dd.run) return;
+      if (i >= lineas.length) { ddP1Final(aceptada); return; }
+      const [txt, cls] = lineas[i++];
+      const p = document.createElement("p");
+      if (cls) p.className = cls;
+      term.appendChild(p);
+      term.scrollTop = term.scrollHeight;
+      p.classList.add("on");
+      if (reducido || aceptada) { p.textContent = txt; setTimeout(siguiente, 150); return; }
+      let j = 0;
+      (function tic() {
+        if (id !== dd.run) return;
+        p.textContent = txt.slice(0, ++j);
+        if (j % 6 === 0) ddTono(1500 + Math.random() * 500, .012, .01, "square");
+        if (j < txt.length) setTimeout(tic, 17);
+        else setTimeout(siguiente, 280);
+      })();
+    }
+    siguiente();
+  }
+
+  function ddP1Final(aceptada) {
+    const d = ddDia();
+    const caja = $("dd-p1-final");
+    if (!caja) return;
+    caja.hidden = false;
+    const objetivo = new Date(d.objetivo || "2026-12-16T13:00:00-06:00");
+    const pintar = () => {
+      const el = $("dd-contador");
+      if (el) el.textContent = ddCuenta(objetivo - Date.now());
+    };
+    pintar(); clearInterval(dd.reloj); dd.reloj = setInterval(pintar, 1000);
+
+    const acc = $("dd-p1-acciones");
+    if (!acc) return;
+    if (aceptada) {
+      acc.innerHTML = '<div class="dd-sello dd-sello-ok">MISIÓN ACEPTADA</div>' +
+        '<p class="dd-nota">El capítulo 2 se abre mañana a medianoche. No le digas a nadie. (A tu mamá sí, ella es de confianza.)</p>' +
+        '<button class="dd-btn" id="dd-cerrar-p1" type="button">Cerrar transmisión</button>' +
+        '<button class="dd-enlace" id="dd-repetir-p1" type="button">Repetir transmisión</button>';
+      $("dd-cerrar-p1").onclick = cerrarDoomsday;
+      $("dd-repetir-p1").onclick = () => ddParte1(true);
+    } else {
+      acc.innerHTML = '<button class="dd-btn dd-btn-gran" id="dd-aceptar" type="button">Aceptar la misión</button>';
+      $("dd-aceptar").onclick = () => {
+        ddGuardar("mision", "1");
+        ddTono(440, .14, .06, "sawtooth", 880);
+        vibrar([30, 40, 60]);
+        if (!reducido) confeti();
+        ddP1Final(true);
+      };
+    }
+  }
+
+  /* --- Capítulo 2: test + credencial --- */
+  function ddParte2() {
+    const guardado = ddLeer("heroe");
+    if (guardado && DD_HEROES[guardado]) { ddCredencial(guardado, false); return; }
+    dd.quiz = { i: 0, puntos: {}, ultimo: {}, eligiendo: false };
+    ddPintar(`
+      <p class="dd-kicker">CAPÍTULO 02 / 04 · RECLUTAMIENTO</p>
+      <h2 class="dd-h2">Protocolo Vengador</h2>
+      <p class="dd-sub">Cinco preguntas. Sin trampa. El multiverso depende de tu honestidad.</p>
+      <div class="dd-quiz" id="dd-quiz"></div>
+      <div class="dd-paso"><div class="dd-barra"><i id="dd-prog"></i></div><span id="dd-paso">1 / 5</span></div>
+    `);
+    ddPregunta();
+  }
+
+  function ddPregunta() {
+    const q = DD_PREGUNTAS[dd.quiz.i];
+    $("dd-paso").textContent = (dd.quiz.i + 1) + " / " + DD_PREGUNTAS.length;
+    $("dd-prog").style.width = (dd.quiz.i / DD_PREGUNTAS.length * 100) + "%";
+    $("dd-quiz").innerHTML = `
+      <div class="dd-q">
+        <p class="dd-q-num">PREGUNTA ${String(dd.quiz.i + 1).padStart(2, "0")}</p>
+        <h3>${q.p}</h3>
+        <div class="dd-ops">
+          ${q.op.map(([txt], k) => `<button class="dd-op" data-op="${k}" type="button"><span>${"ABC"[k]}</span><b>${txt}</b></button>`).join("")}
+        </div>
+      </div>`;
+    $("dd-quiz").querySelectorAll(".dd-op").forEach((b) => { b.onclick = () => ddResponder(+b.dataset.op); });
+  }
+
+  function ddResponder(k) {
+    if (!dd.quiz || dd.quiz.eligiendo) return;
+    dd.quiz.eligiendo = true;
+    const q = DD_PREGUNTAS[dd.quiz.i], heroe = q.op[k][1];
+    dd.quiz.puntos[heroe] = (dd.quiz.puntos[heroe] || 0) + 1;
+    dd.quiz.ultimo[heroe] = dd.quiz.i;
+    const b = $("dd-quiz").querySelector('[data-op="' + k + '"]');
+    if (b) b.classList.add("dd-op-ok");
+    ddTono(660, .07, .05, "triangle");
+    setTimeout(() => {
+      if (!dd.quiz) return;
+      dd.quiz.eligiendo = false;
+      dd.quiz.i++;
+      if (dd.quiz.i >= DD_PREGUNTAS.length) ddResultado();
+      else ddPregunta();
+    }, reducido ? 120 : 430);
+  }
+
+  function ddResultado() {
+    let mejor = "viuda", max = -1, ult = -1;
+    for (const [h, p] of Object.entries(dd.quiz.puntos)) {
+      if (p > max || (p === max && dd.quiz.ultimo[h] > ult)) { mejor = h; max = p; ult = dd.quiz.ultimo[h]; }
+    }
+    if (!DD_HEROES[mejor]) mejor = "viuda";
+    ddGuardar("heroe", mejor);
+    ddCredencial(mejor, true);
+  }
+
+  function ddBarras() {
+    const c = $("dd-barras"); if (!c) return;
+    c.innerHTML = "";
+    for (let i = 0; i < 38; i++) {
+      const b = document.createElement("i");
+      b.style.height = (32 + Math.random() * 68) + "%";
+      b.style.width = Math.random() < .5 ? "2px" : "3px";
+      c.appendChild(b);
+    }
+  }
+
+  function ddCredencial(h, nuevo) {
+    const H = DD_HEROES[h], d = ddDia();
+    const agente = d.agente || "mi niña hermosa";
+    ddPintar(`
+      <p class="dd-kicker">CAPÍTULO 02 / 04 · RESULTADO</p>
+      <p class="dd-resultado-tag">El multiverso ha hablado:</p>
+      <h2 class="dd-h2 dd-h2-grande">${H.emoji} Eres ${H.nombre}</h2>
+      <p class="dd-desc">${H.desc}</p>
+      <p class="dd-poder"><b>Superpoder:</b> ${H.poder}</p>
+      <div class="dd-cred" id="dd-cred">
+        <div class="dd-cred-top"><span>S.H.I.E.L.D.</span><span>CREDENCIAL DE AGENTE</span></div>
+        <div class="dd-cred-cuerpo">
+          <div class="dd-cred-avatar" style="--c:${H.color}">${H.emoji}</div>
+          <div class="dd-cred-datos">
+            <small>AGENTE</small>
+            <p class="dd-cred-nombre">${agente}</p>
+            <small>ALIAS</small>
+            <p class="dd-cred-alias">${H.nombre}</p>
+            <small>NIVEL</small>
+            <p>07 · DIOSA DEL MULTIVERSO</p>
+          </div>
+        </div>
+        <div class="dd-cred-linea"><span>AUTORIZADA PARA</span><b>Salvar el universo y a Ignacio</b></div>
+        <div class="dd-cred-pie">
+          <span class="dd-cred-id">ID DD-0316-1300-J11</span>
+          <div class="dd-barras" id="dd-barras" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="dd-acciones">
+        <button class="dd-btn" id="dd-guardar-cred" type="button">Guardar credencial 📸</button>
+        <button class="dd-btn sec" id="dd-repetir-test" type="button">Repetir el test</button>
+      </div>
+      <p class="dd-nota">Tu misión empieza mañana. Pista: lleva el estómago vacío y el corazón contento.</p>
+    `);
+    ddBarras();
+    $("dd-guardar-cred").onclick = () => ddDescargarCredencial(H, agente);
+    $("dd-repetir-test").onclick = () => {
+      try { localStorage.removeItem(ddLlave("heroe")); } catch {}
+      ddParte2();
+    };
+    if (nuevo) { if (!reducido) confeti(); ddTono(880, .12, .05, "triangle", 1320); vibrar([20, 30, 40]); }
+  }
+
+  function ddDescargarCredencial(H, agente) {
+    const c = document.createElement("canvas"); c.width = 1080; c.height = 660;
+    const x = c.getContext("2d");
+    const g = x.createLinearGradient(0, 0, 1080, 660);
+    g.addColorStop(0, "#12224e"); g.addColorStop(.6, "#0a1330"); g.addColorStop(1, "#101c40");
+    x.fillStyle = g; x.fillRect(0, 0, 1080, 660);
+    const rg = x.createRadialGradient(900, 90, 10, 900, 90, 540);
+    rg.addColorStop(0, "rgba(91,149,255,.3)"); rg.addColorStop(1, "rgba(91,149,255,0)");
+    x.fillStyle = rg; x.fillRect(0, 0, 1080, 660);
+    x.strokeStyle = "rgba(242,198,109,.8)"; x.lineWidth = 4; x.strokeRect(28, 28, 1024, 604);
+    x.strokeStyle = "rgba(242,198,109,.25)"; x.lineWidth = 1; x.strokeRect(44, 44, 992, 572);
+    x.fillStyle = "#f2c66d"; x.font = "700 22px 'Courier Prime', monospace";
+    x.fillText("S.H.I.E.L.D.", 80, 108);
+    x.textAlign = "right"; x.fillText("CREDENCIAL DE AGENTE", 1000, 108); x.textAlign = "left";
+    x.beginPath(); x.arc(180, 300, 86, 0, Math.PI * 2);
+    x.fillStyle = "rgba(255,255,255,.06)"; x.fill();
+    x.strokeStyle = H.color; x.lineWidth = 4; x.stroke();
+    x.font = "92px system-ui, sans-serif"; x.textAlign = "center"; x.fillText(H.emoji, 180, 334); x.textAlign = "left";
+    x.fillStyle = "rgba(180,200,255,.78)"; x.font = "700 20px 'Courier Prime', monospace";
+    x.fillText("AGENTE", 320, 208);
+    x.fillStyle = "#f4f7ff"; x.font = "700 54px 'Cormorant Garamond', Georgia, serif";
+    x.fillText(agente.toUpperCase(), 320, 266);
+    x.fillStyle = "rgba(180,200,255,.78)"; x.font = "700 20px 'Courier Prime', monospace";
+    x.fillText("ALIAS", 320, 328);
+    x.fillStyle = H.color; x.font = "700 40px 'Cormorant Garamond', Georgia, serif";
+    x.fillText(H.nombre, 320, 378);
+    x.fillStyle = "rgba(180,200,255,.78)"; x.font = "700 20px 'Courier Prime', monospace";
+    x.fillText("NIVEL", 320, 438);
+    x.fillStyle = "#f4f7ff"; x.font = "700 30px 'Cormorant Garamond', Georgia, serif";
+    x.fillText("07 · DIOSA DEL MULTIVERSO", 320, 480);
+    x.fillStyle = "rgba(242,198,109,.5)"; x.fillRect(80, 520, 920, 2);
+    x.fillStyle = "#f2c66d"; x.font = "700 20px 'Courier Prime', monospace";
+    x.fillText("AUTORIZADA PARA", 80, 558);
+    x.fillStyle = "#f4f7ff"; x.font = "600 28px 'Cormorant Garamond', Georgia, serif";
+    x.fillText("Salvar el universo y a Ignacio", 80, 598);
+    x.textAlign = "right"; x.fillStyle = "#f2c66d"; x.font = "700 20px 'Courier Prime', monospace";
+    x.fillText("ID DD-0316-1300-J11", 1000, 558);
+    let bx = 760;
+    for (let i = 0; i < 40; i++) {
+      const w = Math.random() < .5 ? 3 : 5, h = 18 + Math.random() * 34;
+      x.fillStyle = "rgba(244,247,255,.85)";
+      x.fillRect(bx, 620 - h, w, h);
+      bx += w + 3;
+    }
+    x.textAlign = "left";
+    const bajar = (href, revocar) => {
+      const a = document.createElement("a");
+      a.href = href; a.download = "credencial-doomsday.png";
+      document.body.appendChild(a); a.click(); a.remove();
+      if (revocar) setTimeout(() => URL.revokeObjectURL(href), 4000);
+    };
+    if (c.toBlob) c.toBlob((b) => { if (b) bajar(URL.createObjectURL(b), true); }, "image/png");
+    else bajar(c.toDataURL("image/png"), false);
+    ddTono(980, .1, .05, "triangle");
+  }
+
+  /* --- Capítulo 3: el guantelete --- */
+  function ddParte3() {
+    if (ddLeer("guantelete") === "1") { ddFinalGuantelete(true); return; }
+    dd.gp = { ronda: 0, seq: [], pos: 0, turno: false, bloqueado: false, intentos: 0, vistas: new Set() };
+    ddPintar(`
+      <p class="dd-kicker">CAPÍTULO 03 / 04 · ENTRENAMIENTO</p>
+      <h2 class="dd-h2">El guantelete</h2>
+      <p class="dd-sub">Observa el orden de las gemas y repítelo. El miércoles depende de tu memoria.</p>
+      <div class="dd-ring" id="dd-ring">
+        <div class="dd-ring-centro"><span aria-hidden="true">✊</span><small>GUANTELETE</small></div>
+        ${DD_GEMAS.map((g, i) => {
+          const a = (-90 + i * 60) * Math.PI / 180;
+          const x = 50 + Math.cos(a) * 41, y = 50 + Math.sin(a) * 41;
+          return `<button class="dd-gema" data-g="${i}" type="button" style="--x:${x}%;--y:${y}%;--c:${g.c}" aria-label="Gema ${g.n}"><span class="dd-gema-luz"></span><b>${g.n}</b></button>`;
+        }).join("")}
+      </div>
+      <p class="dd-comentario" id="dd-comentario" aria-live="polite">> Prepárate. La primera secuencia va en 3, 2, 1…</p>
+      <div class="dd-paso"><div class="dd-barra"><i id="dd-prog"></i></div><span id="dd-paso">RONDA 1 / 3</span></div>
+      <p class="dd-nota" id="dd-gp-nota">Toca las gemas en el mismo orden. Si fallas, te la muestro otra vez. Soy así de buena gente.</p>
+    `);
+    $("dd-ring").querySelectorAll(".dd-gema").forEach((b) => { b.onclick = () => ddGema(+b.dataset.g); });
+    setTimeout(() => { if (dd.gp) ddSecuencia(); }, reducido ? 400 : 1400);
+  }
+
+  async function ddSecuencia() {
+    const id = dd.run, gp = dd.gp;
+    if (!gp) return;
+    gp.turno = false; gp.pos = 0;
+    const largo = 3 + gp.ronda;
+    gp.seq = Array.from({ length: largo }, () => Math.floor(Math.random() * DD_GEMAS.length));
+    const com = $("dd-comentario");
+    if (com) com.textContent = "> Mira bien…";
+    $("dd-paso").textContent = "RONDA " + (gp.ronda + 1) + " / 3";
+    $("dd-prog").style.width = (gp.ronda / 3 * 100) + "%";
+    await new Promise((r) => setTimeout(r, 500));
+    for (let i = 0; i < gp.seq.length; i++) {
+      if (id !== dd.run || dd.gp !== gp) return;
+      const g = gp.seq[i];
+      const el = document.querySelector('#dd-ring .dd-gema[data-g="' + g + '"]');
+      if (!el) return;
+      el.classList.add("on");
+      ddTono(320 + g * 90, .18, .045, "sine");
+      await new Promise((r) => setTimeout(r, reducido ? 260 : 470));
+      if (id !== dd.run || dd.gp !== gp) return;
+      el.classList.remove("on");
+      await new Promise((r) => setTimeout(r, reducido ? 90 : 190));
+    }
+    if (id !== dd.run || dd.gp !== gp) return;
+    gp.turno = true;
+    if (com) com.textContent = "> Tu turno. Repite la secuencia.";
+  }
+
+  function ddMensajeGema(i) {
+    const g = DD_GEMAS[i], gp = dd.gp;
+    const el = $("dd-comentario");
+    if (!el) return;
+    el.innerHTML = '<span style="color:' + g.c + '">◆ ' + g.n.toUpperCase() + '</span> ' + g.msg;
+    if (gp && !gp.vistas.has(i)) { gp.vistas.add(i); ddTono(980 + i * 40, .08, .03, "triangle"); }
+  }
+
+  function ddGema(i) {
+    const gp = dd.gp;
+    if (!gp || !gp.turno || gp.bloqueado) return;
+    const el = document.querySelector('#dd-ring .dd-gema[data-g="' + i + '"]');
+    if (!el) return;
+    el.classList.add("on");
+    setTimeout(() => { if (el.isConnected) el.classList.remove("on"); }, 230);
+    ddTono(320 + i * 90, .12, .045, "sine");
+    if (i === gp.seq[gp.pos]) {
+      gp.pos++;
+      ddMensajeGema(i);
+      if (gp.pos >= gp.seq.length) {
+        gp.turno = false;
+        ddTono(784, .12, .05, "triangle", 1175);
+        if (gp.ronda >= 2) setTimeout(() => { if (dd.gp === gp) ddSnap(); }, 700);
+        else {
+          gp.ronda++;
+          const com = $("dd-comentario");
+          if (com) com.textContent = "> Bien. Ronda " + (gp.ronda + 1) + " de 3…";
+          setTimeout(() => { if (dd.gp === gp) ddSecuencia(); }, 900);
+        }
+      }
+    } else {
+      gp.bloqueado = true;
+      gp.intentos++;
+      ddTono(140, .22, .07, "sawtooth", 70);
+      vibrar([40, 40, 40]);
+      const anillo = $("dd-ring");
+      if (anillo) { anillo.classList.remove("dd-tiembla"); void anillo.offsetWidth; anillo.classList.add("dd-tiembla"); }
+      const com = $("dd-comentario");
+      if (com) com.textContent = "> Casi. Otra vez: mira bien…";
+      setTimeout(() => { if (dd.gp === gp) { gp.bloqueado = false; ddSecuencia(); } }, 1000);
+    }
+  }
+
+  async function ddSnap() {
+    const gp = dd.gp, id = dd.run;
+    if (!gp) return;
+    gp.bloqueado = true; gp.turno = false;
+    const com = $("dd-comentario");
+    if (com) com.textContent = "> Las seis gemas están en su lugar…";
+    const gemas = [...document.querySelectorAll("#dd-ring .dd-gema")];
+    for (let i = 0; i < gemas.length; i++) {
+      if (id !== dd.run) return;
+      gemas[i].classList.add("on");
+      ddTono(220 + i * 110, .16, .045, "sine", 440 + i * 110);
+      await new Promise((r) => setTimeout(r, 170));
+    }
+    await new Promise((r) => setTimeout(r, 280));
+    if (id !== dd.run) return;
+    $("dd-flash").classList.add("on");
+    vibrar([60, 40, 120]);
+    ddTono(90, .6, .1, "sine", 40);
+    setTimeout(() => $("dd-flash").classList.remove("on"), 600);
+    ddGuardar("guantelete", "1");
+    setTimeout(() => {
+      if (id !== dd.run) return;
+      if (!reducido) confeti();
+      ddFinalGuantelete(false);
+    }, reducido ? 200 : 1100);
+  }
+
+  function ddFinalGuantelete(guardado) {
+    ddPintar(`
+      <p class="dd-kicker">CAPÍTULO 03 / 04 · MISIÓN CONFIRMADA</p>
+      <h2 class="dd-h2">⚡ SNAP</h2>
+      <p class="dd-sub">${guardado ? "Ya lo lograste una vez. El multiverso sigue a salvo." : "Seis gemas, una agente. El universo no tenía oportunidad."}</p>
+      <div class="dd-final">
+        <p class="dd-final-tag">PRÓXIMA MISIÓN</p>
+        <p class="dd-final-fecha">Miércoles 16<br><b>1:00 p.m.</b></p>
+        <p>Te paso a recoger con tiempo. Trae tu traje de héroe (o tu outfit favorito, tú decides).</p>
+        <p class="dd-final-secreto">El resto sigue clasificado. Se revela cuando se abra el día 16. 🤫</p>
+      </div>
+      <div class="dd-gemas-lista">
+        ${DD_GEMAS.map((g) => `<div class="dd-gema-item"><span style="--c:${g.c}">◆</span><b>${g.n}</b><p>${g.msg}</p></div>`).join("")}
+      </div>
+      <div class="dd-acciones">
+        <button class="dd-btn" id="dd-cerrar-gp" type="button">Cerrar y esperar la señal</button>
+        <button class="dd-enlace" id="dd-repetir-gp" type="button">Jugar otra vez</button>
+      </div>
+    `);
+    $("dd-cerrar-gp").onclick = cerrarDoomsday;
+    $("dd-repetir-gp").onclick = () => {
+      try { localStorage.removeItem(ddLlave("guantelete")); } catch {}
+      ddParte3();
+    };
+    if (!guardado) { ddTono(523, .3, .06, "triangle"); }
+  }
+
+  /* --- Capítulo 4: el día de la función --- */
+  function ddParte4() {
+    const d = ddDia(), f = d.funcion || {};
+    const abierto = ddLeer("ticket") === "1";
+    const objetivo = new Date(f.fechaISO || "2026-12-16T13:00:00-06:00");
+    const antes = objetivo - Date.now() > 0;
+    ddPintar(`
+      <p class="dd-kicker">CAPÍTULO 04 / 04 · EL DÍA</p>
+      <h2 class="dd-h2">Hoy es el día</h2>
+      <p class="dd-sub">${antes ? "Faltan unas horas para que se abra el portal." : "El portal ya está abierto. Silencio en la sala."}</p>
+      <div class="dd-cuenta">
+        <span>${antes ? "PARA LA FUNCIÓN" : "LA FUNCIÓN YA EMPEZÓ"}</span>
+        <b id="dd-cuenta">—</b>
+      </div>
+      <div id="dd-ticket-zona">
+        ${abierto ? "" : `
+        <div class="dd-sobre" id="dd-sobre">
+          <div class="dd-sobre-sello">TOP SECRET</div>
+          <p class="dd-sobre-titulo">Expediente 0316</p>
+          <p class="dd-sobre-txt">Contiene: dos asientos, una misión y una carta.</p>
+          <button class="dd-btn dd-btn-gran" id="dd-abrir-ticket" type="button">Abrir expediente</button>
+        </div>`}
+      </div>
+      <div id="dd-ticket-final" ${abierto ? "" : "hidden"}></div>
+    `);
+    const tic = () => {
+      const el = $("dd-cuenta");
+      if (el) el.textContent = ddCuenta(objetivo - Date.now());
+    };
+    tic(); clearInterval(dd.reloj); dd.reloj = setInterval(tic, 1000);
+    if (abierto) ddTicket(f, true);
+    else $("dd-abrir-ticket").onclick = () => ddPortal(f);
+  }
+
+  function ddPortal(f) {
+    const id = dd.run;
+    $("dd-portal").hidden = false;
+    ddTono(120, 1.2, .06, "sine", 900);
+    ddTono(240, 1.4, .04, "triangle", 1400);
+    setTimeout(() => {
+      if (id !== dd.run) return;
+      $("dd-portal").hidden = true;
+      ddGuardar("ticket", "1");
+      const sobre = $("dd-sobre"); if (sobre) sobre.hidden = true;
+      const zona = $("dd-ticket-final");
+      if (zona) zona.hidden = false;
+      ddTicket(f, false);
+      if (!reducido) confeti();
+      vibrar([30, 50, 80]);
+    }, reducido ? 250 : 1750);
+  }
+
+  function ddTicket(f, guardado) {
+    const d = ddDia(), zona = $("dd-ticket-final");
+    if (!zona) return;
+    zona.innerHTML = `
+      <div class="dd-ticket" role="group" aria-label="Tiquete para Avengers Doomsday">
+        <div class="dd-ticket-cuerpo">
+          <div class="dd-ticket-marvel">MARVEL · S.H.I.E.L.D. PRESENTA</div>
+          <h3>${f.pelicula || "Avengers: Doomsday"}</h3>
+          <p class="dd-ticket-cine">${f.cine || "Cinemark City Mall"} · ${f.sala || "Sala 3"}</p>
+          <div class="dd-ticket-grid">
+            <div><small>FECHA</small><b>${f.fecha || "Miércoles 16 de diciembre"}</b></div>
+            <div><small>HORA</small><b>${f.hora || "1:00 p.m."}</b></div>
+            <div><small>FILA</small><b>${f.fila || "J"}</b></div>
+            <div><small>ASIENTOS</small><b>${f.asientos || "11 y 12"}</b></div>
+          </div>
+          <div class="dd-ticket-invitados">
+            <div><small>INVITADA ESPECIAL</small><b>${d.agente || "mi niña hermosa"}</b></div>
+            <div><small>ACOMPAÑANTE</small><b>${f.acompanante || "Ignacio"}</b></div>
+          </div>
+          <p class="dd-ticket-nota">Válido solo con palomitas. Prohibido spoilear. Amor ilimitado.</p>
+        </div>
+        <div class="dd-ticket-talon">
+          <span>ADMIT TWO</span>
+          <div class="dd-ticket-barras" id="dd-ticket-barras" aria-hidden="true"></div>
+          <b>0316 · 13:00</b>
+          <small>SALA 3 · J11-J12</small>
+        </div>
+      </div>
+      <div class="dd-checklist">
+        <p class="dd-kicker">CHECKLIST DE MISIÓN</p>
+        ${[["Celular cargado", "📱"], ["Suéter (el cine es un congelador)", "🧥"], ["Elegir snack", "🍿"], ["Llegar 15 min antes", "⏰"], ["Pacto de no spoilers", "🤫"]].map(([t, e], i) => `
+          <button class="dd-check" data-c="${i}" type="button"><span>${e}</span><b>${t}</b><i>✓</i></button>`).join("")}
+      </div>
+      <div class="dd-acciones">
+        <button class="dd-btn" id="dd-ics" type="button">Agregar al calendario 📅</button>
+        <button class="dd-btn sec" id="dd-carta-abrir" type="button">Leer la carta 💌</button>
+      </div>
+      <p class="dd-nota">Te paso a recoger con tiempo. No llegues tarde, agente. (Bueno, sí, pero no tanto.)</p>
+    `;
+    const bc = $("dd-ticket-barras");
+    if (bc) for (let i = 0; i < 26; i++) {
+      const b = document.createElement("i");
+      b.style.width = Math.random() < .5 ? "2px" : "3px";
+      b.style.height = (40 + Math.random() * 60) + "%";
+      bc.appendChild(b);
+    }
+    zona.querySelectorAll(".dd-check").forEach((b) => {
+      const k = ddLlave("check-" + b.dataset.c);
+      let hecho = false; try { hecho = localStorage.getItem(k) === "1"; } catch {}
+      b.classList.toggle("hecho", hecho);
+      b.onclick = () => {
+        const ahora = !b.classList.contains("hecho");
+        b.classList.toggle("hecho", ahora);
+        try { localStorage.setItem(k, ahora ? "1" : "0"); } catch {}
+        ddTono(ahora ? 880 : 440, .07, .04, "triangle");
+      };
+    });
+    $("dd-ics").onclick = () => ddICS(f);
+    $("dd-carta-abrir").onclick = () => ddCarta(d);
+    if (!guardado) setTimeout(() => ddTono(1046, .15, .05, "triangle"), 200);
+  }
+
+  function ddICS(f) {
+    const ini = new Date(f.fechaISO || "2026-12-16T13:00:00-06:00");
+    const fin = new Date(ini.getTime() + 3 * 3600 * 1000);
+    const fmt = (x) => x.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const cuerpo = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Adviento//Doomsday//ES", "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      "UID:doomsday-20261216@calendario-adviento",
+      "DTSTAMP:" + fmt(new Date()),
+      "DTSTART:" + fmt(ini),
+      "DTEND:" + fmt(fin),
+      "SUMMARY:Avengers: Doomsday 🍿",
+      "LOCATION:" + (f.cine || "Cinemark City Mall") + " · " + (f.sala || "Sala 3"),
+      "DESCRIPTION:Fila " + (f.fila || "J") + ", asientos " + (f.asientos || "11 y 12") + ". Con mi niña hermosa 💙",
+      "BEGIN:VALARM", "TRIGGER:-PT90M", "ACTION:DISPLAY", "DESCRIPTION:¡Avengers en 90 minutos!", "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR",
+    ].join("\r\n");
+    const blob = new Blob([cuerpo], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "avengers-doomsday.ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    ddTono(784, .12, .05, "triangle", 1046);
+  }
+
+  function ddCarta(d) {
+    const c = d.carta || {};
+    $("dd-carta-titulo").textContent = c.titulo || "Para mi niña hermosa";
+    const cont = $("dd-carta-texto");
+    cont.innerHTML = "";
+    (c.parrafos || []).forEach((p) => {
+      const el = document.createElement("p");
+      el.textContent = p;
+      cont.appendChild(el);
+    });
+    $("dd-carta-firma").textContent = c.firma || "Te amo un poquito mucho,\nIgnacio";
+    $("dd-carta-velo").hidden = false;
+    document.querySelector(".dd-carta").focus({ preventScroll: true });
+  }
+  function ddCerrarCarta() {
+    $("dd-carta-velo").hidden = true;
+    const b = $("dd-carta-abrir"); if (b) b.focus({ preventScroll: true });
+  }
+
+  function abrirDoomsday(n) {
+    const d = DATOS[n] || {};
+    dd.dia = n; dd.parte = d.parte || 1;
+    dd.sono = true;
+    $("dd-sonido").textContent = "🔊";
+    $("dd-sonido").setAttribute("aria-label", "Silenciar sonido");
+    $("dd-canal").textContent = ["SEÑAL ENTRANTE", "RECLUTAMIENTO", "ENTRENAMIENTO", "DÍA DE LA FUNCIÓN"][dd.parte - 1] || "CANAL SEGURO";
+    $("dd-velo").hidden = false;
+    $("principal").inert = true;
+    document.body.style.overflow = "hidden";
+    $("dd-main").focus({ preventScroll: true });
+    if (dd.parte === 1) ddParte1();
+    else if (dd.parte === 2) ddParte2();
+    else if (dd.parte === 3) ddParte3();
+    else ddParte4();
+  }
+
+  function cerrarDoomsday() {
+    dd.run++;
+    clearInterval(dd.reloj); dd.reloj = 0;
+    cancelAnimationFrame(dd.raf); dd.raf = 0;
+    dd.quiz = null; dd.gp = null;
+    $("dd-carta-velo").hidden = true;
+    $("dd-portal").hidden = true;
+    $("dd-flash").classList.remove("on");
+    $("dd-velo").hidden = true;
+    $("principal").inert = false;
+    document.body.style.overflow = "";
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+
+  $("dd-x").onclick = cerrarDoomsday;
+  $("dd-sonido").onclick = () => {
+    dd.sono = !dd.sono;
+    $("dd-sonido").textContent = dd.sono ? "🔊" : "🔇";
+    $("dd-sonido").setAttribute("aria-label", dd.sono ? "Silenciar sonido" : "Activar sonido");
+    if (dd.sono) ddTono(880, .08, .04, "triangle");
+  };
+  $("dd-carta-x").onclick = ddCerrarCarta;
+  $("dd-carta-ok").onclick = ddCerrarCarta;
+  $("dd-carta-velo").addEventListener("click", (e) => { if (e.target === $("dd-carta-velo")) ddCerrarCarta(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (!$("dd-carta-velo").hidden) { ddCerrarCarta(); return; }
+    if (!$("dd-velo").hidden) cerrarDoomsday();
+  });
 
   /* ---------- Mapa de nuestros lugares: un corazoncito recorre el camino y en cada lugar sale un recuerdo ---------- */
   const mp = { dia: 0, corrida: 0, visto: 0, pts: [], largos: [], total: 0, andando: false, reloj: 0, audio: null, abierto: -1 };
@@ -5710,6 +6890,7 @@
       if (visible($("gr-velo"))) return "jugando a la garra en el día " + d + " 🧸";
       if (visible($("pt-velo"))) return "soplando las velitas del día " + d + " 🎂";
       if (visible($("rd-velo"))) return "en la radio del día " + d + " 📻";
+      if (visible($("dd-velo"))) return "en una misión secreta del día " + d + " 🦸";
       if (["velo", "tq-velo", "sk-velo"].some((k) => visible($(k)))) return "viendo el día " + d;
       return "viendo el calendario";
     }

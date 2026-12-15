@@ -18,6 +18,9 @@
 //  tipo: "cerca"    -> distancia en vivo entre los dos celulares (cerca.html); tú lo abres desde el Taller
 //  tipo: "mapa"     -> mapa ilustrado con un caminito: lugares[{emoji,nombre,cuando,txt,desde,foto}], final (pregunta a dónde ir); {tiempo} = contador en vivo
 //  tipo: "pastel"   -> aniversario: pide un deseo y sopla las velitas; contador en vivo y carta (desde, letrero, carta{titulo,parrafos,firma})
+//  tipo: "doomsday" -> saga de 4 capítulos (parte 1 transmisión, 2 test + credencial, 3 guantelete, 4 tiquete + carta)
+//                      campos: parte, agente, objetivo (ISO de la función),
+//                      funcion{pelicula,cine,fecha,hora,fechaISO,sala,fila,asientos,acompanante}, carta{titulo,parrafos,firma}
 //
 //  Opcionales en cualquier día:
 //    foto:   "dia5.jpg"            (guarda la imagen en la carpeta privado/fotos)
@@ -114,10 +117,34 @@ export const DIAS = [
     finalTitulo: "12 segundos", finalSub: "uno por cada día que falta para Navidad",
     finalTexto: "Ese latido no era del teléfono: era el mío. Los 12 segundos fueron la muestra; el abrazo de verdad te lo debo. Cobra cuando me veas.",
     finalFirma: "Con todo mi amor, Ignacio" },
-  { tipo: "vale",    titulo: "Vale por un desayuno en la cama", texto: "Elige el fin de semana que quieras.", pausado: true },
-  { tipo: "digital", titulo: "Un video para ti", texto: "Grabé esto pensando en ti. (Sube tu video como 'no listado' y pega el enlace.)", enlace: "https://youtube.com/", boton: "Ver video", pausado: true },
-  { tipo: "fisico",  titulo: "Algo para mimarte", texto: "Busca el paquete número 15. Pista: en el baño.", pausado: true },
-  { tipo: "digital", titulo: "Mis planes contigo", texto: "Tres cosas que quiero que hagamos el próximo año:\n1. ...\n2. ...\n3. ...", pausado: true },
+  // Día 13 · Operación Doomsday, capítulo 1: una transmisión interceptada abre la saga.
+  { tipo: "doomsday", parte: 1, titulo: "Transmisión interceptada", texto: "Una señal llegó desde muy lejos. Y es para ti.",
+    agente: "mi niña hermosa", objetivo: "2026-12-16T13:00:00-06:00" },
+  // Día 14 · capítulo 2: test de reclutamiento + credencial de agente.
+  { tipo: "doomsday", parte: 2, titulo: "Protocolo Vengador", texto: "Cinco preguntas para saber qué heroína llevas dentro.",
+    agente: "mi niña hermosa" },
+  // Día 15 · capítulo 3: el guantelete. Repite la secuencia de las gemas y confirma la misión.
+  { tipo: "doomsday", parte: 3, titulo: "El guantelete", texto: "Seis gemas, una secuencia. El miércoles depende de tu memoria.",
+    agente: "mi niña hermosa", objetivo: "2026-12-16T13:00:00-06:00" },
+  // Día 16 · capítulo 4: el día de la función. Tiquete, cuenta regresiva, checklist y carta.
+  { tipo: "doomsday", parte: 4, titulo: "El día de la función", texto: "Hoy se abre el portal. Y esta vez no hay plan B: hay palomitas.",
+    agente: "mi niña hermosa",
+    funcion: {
+      pelicula: "Avengers: Doomsday", cine: "Cinemark City Mall", sala: "Sala 3",
+      fecha: "Miércoles 16 de diciembre", hora: "1:00 p.m.",
+      fechaISO: "2026-12-16T13:00:00-06:00",
+      fila: "J", asientos: "11 y 12", acompanante: "Ignacio",
+    },
+    carta: {
+      titulo: "Para mi niña hermosa",
+      parrafos: [
+        "Hoy no te voy a dar un discurso épico. Bueno, sí, pero corto.",
+        "Desde que empezó diciembre te he estado guardando esta sorpresa: un calendario, una transmisión, un test, un guantelete… todo para llegar a este momento, verte sentada a mi lado con palomitas, esperando que empiece la película.",
+        "El universo se va a salvar otra vez (eso espero). Pero mi misión favorita sigue siendo hacerte feliz: en esta realidad, en las otras y en todas las que inventemos.",
+        "Gracias por ser mi persona favorita, mi niña hermosa. Ahora silencio, que empieza lo bueno.",
+      ],
+      firma: "Te amo un poquito mucho,\nIgnacio",
+    } },
   { tipo: "vale",    titulo: "Vale por un paseo navideño", texto: "Salimos a ver luces y tomamos algo rico.", pausado: true },
   { tipo: "fisico",  titulo: "Tu favorito", texto: "Busca el paquete número 18. Pista: donde dejas tu bolso.", pausado: true },
   { tipo: "digital", titulo: "La primera impresión", texto: "Lo que pensé la primera vez que te vi fue...", pausado: true },
