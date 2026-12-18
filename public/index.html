@@ -1394,6 +1394,192 @@
   #ab-particulas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:4; }
   @media (max-height:620px) { .ab-escena { width:min(260px, 70vw); } .ab-marco h2 { font-size:2.3rem; } .ab-guia { font-size:1.15rem; } }
 
+  /* ---------- Día 17: bola de nieve · Día 18: helado · Día 19: búsqueda del tesoro ---------- */
+  .ni-velo, .he-velo, .bu-velo { position:fixed; inset:0; z-index:56; overflow-y:auto; overscroll-behavior:contain;
+    padding:56px 12px calc(44px + env(safe-area-inset-bottom)); animation:fundido .4s; color:var(--crema);
+    font-family:"Cormorant Garamond", Georgia, serif; -webkit-tap-highlight-color:transparent; }
+  .ni-velo[hidden], .ni-velo [hidden], .he-velo[hidden], .he-velo [hidden], .bu-velo[hidden], .bu-velo [hidden] { display:none !important; }
+  .ni-x, .he-x, .bu-x { position:fixed; top:12px; right:14px; z-index:7; width:42px; height:42px; border:0; border-radius:50%;
+    background:rgba(255,255,255,.12); color:#fff; font-size:1.6rem; line-height:1; cursor:pointer; }
+  .ni-x:focus-visible, .ni-velo button:focus-visible, .ni-globo:focus-visible,
+  .he-x:focus-visible, .he-velo button:focus-visible, .he-escena:focus-visible,
+  .bu-x:focus-visible, .bu-velo button:focus-visible { outline:3px solid var(--oro2); outline-offset:3px; }
+  .ni-main, .he-main, .bu-main { position:relative; z-index:1; width:min(400px, 94vw); margin:0 auto; display:flex;
+    flex-direction:column; align-items:center; gap:10px; text-align:center; }
+  .ni-h, .he-h, .bu-h { margin:0; font:400 clamp(2.1rem, 8.6vw, 2.9rem)/1.05 "Great Vibes", cursive; color:var(--oro);
+    text-shadow:0 0 22px rgba(242,198,109,.4); }
+  .ni-guia, .he-guia, .bu-guia { margin:0; min-height:2.6em; font-size:1.2rem; font-style:italic; color:var(--crema);
+    display:flex; flex-direction:column; justify-content:flex-start; align-items:center; }
+  .ni-guia small, .he-guia small, .bu-guia small { display:block; margin-top:2px; font-size:.86rem; font-style:normal; opacity:.62; }
+  .ni-vale, .bu-vale { width:100%; margin-top:2px; opacity:0; transform:translateY(14px) scale(.97);
+    transition:opacity .55s ease, transform .6s cubic-bezier(.2,1.3,.4,1); pointer-events:none; }
+  .ni-vale.mostrar, .bu-vale.mostrar { opacity:1; transform:none; pointer-events:auto; }
+  .ni-vale .bk-vale, .bu-vale .bk-vale { animation:none; }
+
+  /* Bola de nieve */
+  .ni-velo { background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(70,110,230,.30), transparent 70%),
+    radial-gradient(ellipse at 50% 30%, rgba(29,47,107,.97), rgba(5,9,22,.99) 78%); }
+  .ni-velo::before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.55;
+    background:
+      radial-gradient(circle, rgba(255,255,255,.8) 1px, transparent 1.6px) 0 0 / 86px 86px,
+      radial-gradient(circle, rgba(255,231,168,.65) 1px, transparent 1.7px) 43px 51px / 132px 132px;
+    -webkit-mask-image:linear-gradient(180deg, #000 0%, transparent 62%); mask-image:linear-gradient(180deg, #000 0%, transparent 62%); }
+  .ni-copos { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+  .ni-copos i { position:absolute; top:-8vh; font-style:normal; color:#fff; opacity:.65; line-height:1;
+    animation:ni-caer linear infinite; will-change:transform; }
+  @keyframes ni-caer { to { transform:translate3d(var(--dx, 30px), 116vh, 0) rotate(240deg); } }
+  .ni-globo { position:relative; width:min(300px, 82vw); aspect-ratio:1; margin:12px auto 10px; cursor:grab; touch-action:none; outline:none;
+    filter:drop-shadow(0 22px 30px rgba(0,0,0,.5)); user-select:none; -webkit-user-select:none; }
+  .ni-globo:active { cursor:grabbing; }
+  .ni-globo:focus-visible { border-radius:50%; outline-offset:10px; }
+  .ni-globo.agitando { animation:ni-temblor .36s ease-in-out infinite; }
+  @keyframes ni-temblor { 0%, 100% { transform:rotate(-2.4deg) translateX(-2px); } 50% { transform:rotate(2.4deg) translateX(2px); } }
+  .ni-halo { position:absolute; inset:-17%; border-radius:50%; pointer-events:none; transition:opacity .6s;
+    background:radial-gradient(circle, rgba(110,155,255,.42) 0%, rgba(90,130,230,.16) 44%, transparent 68%); filter:blur(8px); }
+  .ni-globo.revelado .ni-halo { background:radial-gradient(circle, rgba(242,198,109,.42) 0%, rgba(242,198,109,.14) 46%, transparent 68%); }
+  .ni-esfera { position:absolute; inset:0; border-radius:50%; overflow:hidden; background:#0b1433;
+    box-shadow:inset 0 0 0 9px rgba(255,255,255,.26), inset 0 0 0 11px rgba(255,255,255,.08),
+      inset -18px -24px 48px rgba(0,0,20,.62), inset 14px 16px 34px rgba(180,210,255,.22),
+      0 0 0 2px rgba(255,255,255,.12), 0 18px 40px rgba(0,0,0,.55); }
+  .ni-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .ni-brillo { position:absolute; inset:0; z-index:3; border-radius:50%; pointer-events:none; mix-blend-mode:screen;
+    background:
+      radial-gradient(ellipse 32% 18% at 29% 16%, rgba(255,255,255,.6), transparent 70%),
+      radial-gradient(ellipse 14% 40% at 88% 62%, rgba(255,255,255,.18), transparent 70%); }
+  .ni-mensaje { position:absolute; inset:0; z-index:4; margin:0; display:grid; place-items:center; padding:15%; text-align:center;
+    color:#fff6e6; font:700 clamp(1.05rem, 4.4vw, 1.3rem)/1.22 "Caveat", cursive; white-space:pre-line;
+    opacity:0; pointer-events:none; transform:scale(.82); transition:opacity .6s ease, transform .7s cubic-bezier(.2,1.4,.4,1);
+    text-shadow:0 1px 6px rgba(0,0,20,.85), 0 0 18px rgba(0,0,20,.8);
+    background:radial-gradient(circle, rgba(5,10,28,.78) 0%, rgba(5,10,28,.42) 44%, transparent 72%); }
+  .ni-mensaje.mostrar { opacity:1; transform:scale(1); }
+  .ni-base { position:absolute; left:50%; bottom:-8px; translate:-50% 0; z-index:2; width:66%; height:31px;
+    border-radius:8px 8px 18px 18px / 8px 8px 14px 14px; display:grid; place-items:center;
+    background:linear-gradient(180deg, #e7ba68 0%, #b8862f 18%, #8a5f1e 62%, #5c3d11 100%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.45), inset 0 -2px 4px rgba(0,0,0,.4), 0 12px 22px rgba(0,0,0,.55); }
+  .ni-placa { font:400 1.05rem/1 "Great Vibes", cursive; color:#3a2405; text-shadow:0 1px 0 rgba(255,255,255,.35); }
+
+  /* Helado */
+  .he-velo { background:
+    radial-gradient(ellipse 80% 45% at 50% 106%, rgba(242,198,109,.20), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(70,110,230,.24), transparent 70%),
+    radial-gradient(ellipse at 50% 30%, rgba(29,47,107,.97), rgba(5,9,22,.99) 78%); }
+  .he-escena { position:relative; width:min(300px, 82vw); aspect-ratio:1 / 1.05; margin:6px auto 2px; cursor:pointer; touch-action:none;
+    outline:none; user-select:none; -webkit-user-select:none; }
+  .he-escena:focus-visible { border-radius:26px; outline-offset:6px; }
+  .he-escena::before { content:""; position:absolute; inset:4% 6%; border-radius:50%; pointer-events:none;
+    background:radial-gradient(circle, rgba(255,224,160,.2) 0%, transparent 62%); }
+  .he-plato { position:absolute; left:50%; bottom:0; translate:-50% 0; z-index:0; width:76%; height:9.5%; border-radius:50%;
+    background:radial-gradient(ellipse at 50% 32%, #fff8ea 0%, #f0dfbd 45%, #cfb27c 82%, #a98a52 100%);
+    box-shadow:0 12px 24px rgba(0,0,0,.5), inset 0 -3px 6px rgba(0,0,0,.16); }
+  .he-plato::after { content:""; position:absolute; inset:18% 12%; border-radius:50%; border:2px solid rgba(184,134,47,.35); }
+  .he-cucurucho { position:absolute; left:50%; bottom:6.5%; translate:-50% 0; z-index:1; width:46%; height:46%;
+    background:linear-gradient(100deg, #e6b87e 0%, #d29a5c 48%, #b1783d 100%);
+    clip-path:polygon(0 0, 100% 0, 50% 100%); filter:drop-shadow(0 8px 10px rgba(0,0,0,.35)); }
+  .he-cucurucho::before { content:""; position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(45deg, transparent 0 7px, rgba(110,64,24,.32) 7px 9px),
+      repeating-linear-gradient(-45deg, transparent 0 7px, rgba(110,64,24,.26) 7px 9px); }
+  .he-cucurucho::after { content:""; position:absolute; left:-4%; right:-4%; top:0; height:9%; border-radius:50%;
+    background:linear-gradient(180deg, #f0cd98, #c68c50); box-shadow:0 3px 5px rgba(0,0,0,.28); }
+  .he-bola { position:absolute; left:50%; translate:-50% 0; cursor:pointer; transform-origin:50% 88%;
+    border-radius:50% 50% 46% 46% / 58% 58% 42% 42%;
+    box-shadow:inset -8px -10px 16px rgba(0,0,0,.18), inset 8px 10px 14px rgba(255,255,255,.35), 0 8px 14px rgba(0,0,0,.38);
+    transition:transform .34s cubic-bezier(.3,1.25,.4,1), opacity .45s ease, filter .45s ease; }
+  .he-bola::after { content:""; position:absolute; left:20%; top:16%; width:26%; height:22%; border-radius:50%;
+    background:rgba(255,255,255,.55); filter:blur(1.5px); }
+  .he-b1 { bottom:42.5%; z-index:2; width:52%; height:25%;
+    background:radial-gradient(circle at 38% 30%, #ffd3df 0%, #ffa3c0 38%, #f2709a 78%, #d65381 100%); }
+  .he-b2 { bottom:56.5%; z-index:3; width:45%; height:22%;
+    background:radial-gradient(circle at 38% 30%, #fff5d6 0%, #ffe1a3 40%, #f7c368 80%, #d99c3f 100%); }
+  .he-b3 { bottom:69.5%; z-index:4; width:39%; height:19%;
+    background:radial-gradient(circle at 38% 30%, #e6fff5 0%, #bff1df 40%, #8fdec4 80%, #63bea4 100%); }
+  .he-bola.he-m1 { transform:translateY(3%) scale(.87) rotate(-3deg); }
+  .he-bola.he-m2 { transform:translateY(10%) scale(.71) rotate(3deg); filter:saturate(.95) brightness(.97); }
+  .he-bola.he-derretida { opacity:0; transform:translateY(46%) scale(.22); filter:blur(6px); pointer-events:none; }
+  .he-goteo { position:absolute; z-index:5; width:7px; border-radius:40% 40% 50% 50% / 26% 26% 74% 74%; pointer-events:none;
+    animation:he-gotea 1.35s cubic-bezier(.4,.05,.75,.6) forwards; }
+  @keyframes he-gotea { 0% { transform:translate(-50%, 0) scaleY(.35); opacity:.95; }
+    55% { opacity:.9; } 100% { transform:translate(-50%, var(--dy, 70px)) scaleY(1.15); opacity:0; } }
+  .he-charca { position:absolute; bottom:2.8%; translate:-50% 0; z-index:1; width:23%; height:5.2%; border-radius:50%;
+    opacity:0; filter:blur(.4px); animation:he-charca .55s ease forwards; pointer-events:none; }
+  @keyframes he-charca { from { transform:scale(.25); opacity:0; } to { transform:scale(1); opacity:.92; } }
+  .he-canvas { position:absolute; inset:0; z-index:6; width:100%; height:100%; pointer-events:none; }
+  .he-mensaje { position:absolute; left:50%; top:40%; z-index:7; translate:-50% -50%; width:96%; margin:0; text-align:center;
+    padding:13% 8%; color:#fff6e6; font:700 clamp(1.15rem, 4.8vw, 1.38rem)/1.24 "Caveat", cursive; white-space:pre-line;
+    opacity:0; pointer-events:none; transform:scale(.82); transition:opacity .6s ease, transform .7s cubic-bezier(.2,1.4,.4,1);
+    text-shadow:0 2px 8px rgba(0,0,20,.9), 0 0 22px rgba(0,0,20,.85);
+    background:radial-gradient(ellipse at center, rgba(6,10,28,.82) 0%, rgba(6,10,28,.5) 48%, transparent 74%); }
+  .he-mensaje.mostrar { opacity:1; transform:scale(1); }
+  .he-medidor { display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:99px;
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); }
+  .he-medidor i { width:11px; height:11px; border-radius:50%; background:rgba(255,255,255,.13);
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.4); transition:background .3s, box-shadow .3s, transform .3s; }
+  .he-medidor i.on { background:var(--c, #f2c66d); box-shadow:0 0 9px var(--c, #f2c66d); transform:scale(1.12); }
+  .he-premio { position:relative; width:100%; margin-top:2px; padding:16px 20px 14px; border-radius:14px; text-align:center; color:#2b2440;
+    background:linear-gradient(180deg, #fffaf0, #f3e6cc); box-shadow:0 16px 34px rgba(0,0,0,.5);
+    opacity:0; transform:translateY(14px) scale(.97); transition:opacity .55s ease, transform .6s cubic-bezier(.2,1.3,.4,1); pointer-events:none; }
+  .he-premio.mostrar { opacity:1; transform:none; pointer-events:auto; }
+  .he-premio::before { content:""; position:absolute; inset:7px; border:1.5px dashed rgba(138,100,32,.35); border-radius:9px; pointer-events:none; }
+  .he-premio-em { display:block; font-size:2.6rem; line-height:1.05; }
+  .he-premio .he-etq { display:block; margin-top:2px; font:700 .72rem "Courier Prime", monospace; letter-spacing:.16em; color:#8a6420; }
+  .he-premio h3 { margin:6px 0; font:700 1.72rem/1.12 "Caveat", cursive; color:#1d3a8a; }
+  .he-premio p { margin:0; font:500 1.14rem/1.34 "Cormorant Garamond", serif; font-style:italic; }
+  .he-premio-pie { display:block; margin-top:8px; font:700 1.05rem "Caveat", cursive; color:#8a6420; }
+
+  /* Búsqueda del tesoro */
+  .bu-velo { background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(70,110,230,.26), transparent 70%),
+    radial-gradient(ellipse at 50% 30%, rgba(29,47,107,.97), rgba(5,9,22,.99) 78%); }
+  .bu-paso { margin:0; font:700 .72rem "Courier Prime", monospace; letter-spacing:.22em; text-transform:uppercase; color:var(--oro); opacity:.85; }
+  .bu-lupa { width:min(140px, 38vw); height:auto; margin:0 auto; animation:bu-flota 3.8s ease-in-out infinite alternate;
+    filter:drop-shadow(0 12px 20px rgba(0,0,0,.45)); }
+  @keyframes bu-flota { from { transform:translateY(-4px) rotate(-3.5deg); } to { transform:translateY(4px) rotate(3.5deg); } }
+  .bu-destello { animation:bu-titila 2.4s ease-in-out infinite alternate; transform-origin:center; }
+  @keyframes bu-titila { from { opacity:.35; } to { opacity:1; } }
+  .bu-lista { width:100%; display:flex; flex-direction:column; gap:10px; }
+  .bu-pista { position:relative; width:100%; height:92px; padding:0; border:0; background:none; font:inherit; color:inherit;
+    perspective:900px; cursor:pointer; }
+  .bu-pista:focus-visible { outline:3px solid var(--oro2); outline-offset:3px; border-radius:16px; }
+  .bu-pista.bloqueada { cursor:default; }
+  .bu-pista.abierta { cursor:default; }
+  .bu-pista.temblor { animation:bu-temblor .4s; }
+  @keyframes bu-temblor { 20%, 60% { transform:translateX(-5px); } 40%, 80% { transform:translateX(5px); } }
+  .bu-carta { position:absolute; inset:0; display:block; border-radius:16px; transform-style:preserve-3d;
+    transition:transform .65s cubic-bezier(.2,1.1,.35,1); }
+  .bu-pista.abierta .bu-carta { transform:rotateY(180deg); }
+  .bu-cara { position:absolute; inset:0; display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:16px;
+    backface-visibility:hidden; -webkit-backface-visibility:hidden; text-align:left; }
+  .bu-frente { background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+    border:1px solid rgba(242,198,109,.3); box-shadow:0 10px 22px rgba(0,0,0,.3); }
+  .bu-pista:not(.bloqueada):not(.abierta) .bu-frente { animation:bu-late 2.4s ease-in-out infinite; }
+  @keyframes bu-late { 50% { border-color:rgba(242,198,109,.78); box-shadow:0 10px 26px rgba(0,0,0,.32), 0 0 18px rgba(242,198,109,.16); } }
+  .bu-pista.bloqueada .bu-frente { opacity:.42; filter:grayscale(.5); }
+  .bu-num { flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
+    background:linear-gradient(180deg, #f6d27a, #b8862f); color:#2a1a05; font:700 1.05rem "Cormorant Garamond", serif;
+    box-shadow:0 4px 10px rgba(0,0,0,.35); }
+  .bu-cuerpo { flex:1; min-width:0; display:block; }
+  .bu-frente b { display:block; font:700 1.12rem "Cormorant Garamond", serif; color:#ffe7a8; }
+  .bu-frente .bu-sub { display:block; font-size:.95rem; font-style:italic; opacity:.72; }
+  .bu-candado { margin-left:auto; font-size:1.15rem; opacity:.8; }
+  .bu-atras { transform:rotateY(180deg); justify-content:center; text-align:center; padding:10px 18px; color:#2b2440;
+    background:linear-gradient(180deg, #fffaf0, #f3e6cc); border:1px solid rgba(138,100,32,.35);
+    box-shadow:0 12px 26px rgba(0,0,0,.4); font:700 clamp(1rem, 4.4vw, 1.14rem)/1.2 "Caveat", cursive; }
+  .bu-atras::before { content:""; position:absolute; inset:5px; border:1.5px dashed rgba(138,100,32,.3); border-radius:11px; pointer-events:none; }
+  .bu-final { position:relative; width:100%; padding:18px 18px 16px; border-radius:14px; text-align:center; color:#2b2440;
+    background:linear-gradient(180deg, #fffaf0, #f3e6cc); box-shadow:0 16px 34px rgba(0,0,0,.5); }
+  .bu-final::before { content:""; position:absolute; inset:7px; border:1.5px dashed rgba(138,100,32,.35); border-radius:9px; pointer-events:none; }
+  .bu-final.mostrar { animation:bk-abre .6s cubic-bezier(.2,1.5,.4,1); }
+  .bu-etq { font:700 .72rem "Courier Prime", monospace; letter-spacing:.16em; color:#8a6420; }
+  .bu-final h3 { margin:6px 0; font:700 1.72rem/1.12 "Caveat", cursive; color:#1d3a8a; }
+  .bu-final p { margin:0; font:500 1.14rem/1.34 "Cormorant Garamond", serif; font-style:italic; }
+  .bu-boton { padding:13px 26px; border-radius:99px; border:0; cursor:pointer; background:linear-gradient(180deg, #f6d27a, #c8962f);
+    color:#3a2405; font:700 1.12rem "Cormorant Garamond", serif; box-shadow:0 10px 24px rgba(200,150,47,.45);
+    animation:bu-respira 2.2s ease-in-out infinite; }
+  .bu-boton:active { transform:scale(.96); }
+  @keyframes bu-respira { 50% { transform:scale(1.045); } }
+  .bu-logrado { margin:0; font:700 1.4rem/1.2 "Caveat", cursive; color:var(--oro); animation:bk-entra .6s cubic-bezier(.2,1.3,.4,1); }
+
   /* ---------- Operación Doomsday: la saga de los días 13 a 16 ---------- */
   .dd-velo {
     position:fixed; inset:0; z-index:57; overflow-y:auto; overscroll-behavior:contain;
@@ -2746,6 +2932,117 @@
     </div>
   </div>
 </div>
+<div class="ni-velo" id="ni-velo" role="dialog" aria-modal="true" aria-labelledby="ni-h" hidden>
+  <div class="ni-copos" id="ni-copos" aria-hidden="true"></div>
+  <button class="ni-x" id="ni-x" type="button" aria-label="Cerrar">×</button>
+  <div class="ni-main">
+    <h2 class="ni-h" id="ni-h"></h2>
+    <p class="ni-guia" id="ni-guia" aria-live="polite"></p>
+    <div class="ni-globo" id="ni-globo" role="button" tabindex="0" aria-label="Bola de nieve: tócala o agita el celular para que nieve">
+      <div class="ni-halo" aria-hidden="true"></div>
+      <div class="ni-esfera">
+        <canvas class="ni-canvas" id="ni-canvas" aria-hidden="true"></canvas>
+        <div class="ni-brillo" aria-hidden="true"></div>
+        <p class="ni-mensaje" id="ni-mensaje"></p>
+      </div>
+      <div class="ni-base" aria-hidden="true"><span class="ni-placa">te amo</span></div>
+    </div>
+    <button class="bk-otra" id="ni-otra" type="button" hidden>↺ Agitar de nuevo</button>
+    <div class="ni-vale" id="ni-vale" hidden>
+      <div class="bk-vale">
+        <div class="bk-sello" id="ni-sello">GANADO ✓</div>
+        <div class="bk-vale-sup" id="ni-vale-sup"></div>
+        <div class="bk-vale-em" id="ni-vale-em"></div>
+        <div class="bk-vale-titulo" id="ni-vale-titulo"></div>
+        <p class="bk-vale-txt" id="ni-vale-txt"></p>
+        <div class="bk-vale-pie"><span id="ni-vale-valido"></span><span id="ni-vale-num"></span></div>
+        <div class="bk-vale-firma" id="ni-vale-firma"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="he-velo" id="he-velo" role="dialog" aria-modal="true" aria-labelledby="he-h" hidden>
+  <button class="he-x" id="he-x" type="button" aria-label="Cerrar">×</button>
+  <div class="he-main">
+    <h2 class="he-h" id="he-h"></h2>
+    <p class="he-guia" id="he-guia" aria-live="polite"></p>
+    <div class="he-escena" id="he-escena" role="button" tabindex="0" aria-label="Helado: toca las bolas para lamerlas">
+      <div class="he-plato" aria-hidden="true"></div>
+      <div class="he-cucurucho" aria-hidden="true"></div>
+      <div class="he-bola he-b1" data-bola="0"></div>
+      <div class="he-bola he-b2" data-bola="1"></div>
+      <div class="he-bola he-b3" data-bola="2"></div>
+      <canvas class="he-canvas" id="he-canvas" aria-hidden="true"></canvas>
+      <p class="he-mensaje" id="he-mensaje"></p>
+    </div>
+    <div class="he-medidor" id="he-medidor" aria-hidden="true">
+      <i style="--c:#ff9dbb"></i><i style="--c:#ff9dbb"></i><i style="--c:#ff9dbb"></i>
+      <i style="--c:#f7c368"></i><i style="--c:#f7c368"></i><i style="--c:#f7c368"></i>
+      <i style="--c:#8fdec4"></i><i style="--c:#8fdec4"></i><i style="--c:#8fdec4"></i>
+    </div>
+    <button class="bk-otra" id="he-otra" type="button" hidden>↺ Volver a congelar</button>
+    <div class="he-premio" id="he-premio" hidden>
+      <span class="he-premio-em" id="he-premio-em" aria-hidden="true"></span>
+      <span class="he-etq" id="he-premio-etq"></span>
+      <h3 id="he-premio-titulo"></h3>
+      <p id="he-premio-txt"></p>
+      <span class="he-premio-pie" id="he-premio-pie"></span>
+    </div>
+  </div>
+</div>
+<div class="bu-velo" id="bu-velo" role="dialog" aria-modal="true" aria-labelledby="bu-h" hidden>
+  <button class="bu-x" id="bu-x" type="button" aria-label="Cerrar">×</button>
+  <div class="bu-main">
+    <p class="bu-paso" id="bu-paso"></p>
+    <h2 class="bu-h" id="bu-h"></h2>
+    <svg class="bu-lupa" viewBox="0 0 140 140" aria-hidden="true">
+      <defs>
+        <radialGradient id="bu-lente" cx="42%" cy="38%" r="65%">
+          <stop offset="0%" stop-color="#31498f"/><stop offset="55%" stop-color="#17234c"/><stop offset="100%" stop-color="#080f26"/>
+        </radialGradient>
+        <linearGradient id="bu-mango" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f6d27a"/><stop offset="100%" stop-color="#9a6b22"/>
+        </linearGradient>
+        <clipPath id="bu-recorte"><circle cx="60" cy="58" r="34"/></clipPath>
+      </defs>
+      <circle cx="60" cy="58" r="52" fill="rgba(242,198,109,.10)"/>
+      <g clip-path="url(#bu-recorte)">
+        <circle cx="60" cy="58" r="34" fill="url(#bu-lente)"/>
+        <circle cx="44" cy="40" r="1.3" fill="#fff" opacity=".8"/>
+        <circle cx="72" cy="36" r="1" fill="#ffe7a8" opacity=".8"/>
+        <circle cx="80" cy="50" r="1.2" fill="#fff" opacity=".65"/>
+        <path d="M24 80c10-9 22-11 36-8s24 2 36-2v28H24z" fill="#dbe8ff" opacity=".88"/>
+        <rect x="49" y="58" width="24" height="18" rx="2" fill="#fff6e6"/>
+        <path d="M45 60 61 47l16 13z" fill="#f2c66d"/>
+        <path d="M45 60 61 47l16 13" fill="none" stroke="#fff6e6" stroke-width="2" stroke-linejoin="round" opacity=".8"/>
+        <rect x="58" y="65" width="6" height="11" rx="1" fill="#1d3a8a"/>
+        <rect x="51.5" y="63" width="4.5" height="4.5" rx="1" fill="#ffd98a"/>
+        <rect x="66" y="63" width="4.5" height="4.5" rx="1" fill="#ffd98a"/>
+        <rect x="66" y="49" width="4" height="8" rx="1" fill="#b86b4b"/>
+        <path d="M78 68s-3.4-2-3.4-4.2a1.9 1.9 0 0 1 3.4-1.1 1.9 1.9 0 0 1 3.4 1.1C81.4 66 78 68 78 68z" fill="#ff8fa3"/>
+        <path d="M52 84c2-3 5-4 8-4s6 2 8 4" fill="none" stroke="#f2c66d" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 4"/>
+      </g>
+      <circle cx="60" cy="58" r="34" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>
+      <circle cx="60" cy="58" r="36.5" fill="none" stroke="#f2c66d" stroke-width="5"/>
+      <path d="M88 87 118 117" fill="none" stroke="url(#bu-mango)" stroke-width="12" stroke-linecap="round"/>
+      <path d="M86 85 92 91" fill="none" stroke="#8a5f1e" stroke-width="14" stroke-linecap="round"/>
+      <path d="M40 41a24 24 0 0 1 13-9" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/>
+      <g class="bu-destello" fill="#ffe7a8">
+        <path d="M108 24l2.2 6.3 6.3 2.2-6.3 2.2-2.2 6.3-2.2-6.3-6.3-2.2 6.3-2.2z"/>
+        <path d="M22 92l1.5 4.2 4.2 1.5-4.2 1.5-1.5 4.2-1.5-4.2-4.2-1.5 4.2-1.5z" opacity=".8"/>
+      </g>
+    </svg>
+    <p class="bu-guia" id="bu-guia" aria-live="polite"></p>
+    <div class="bu-lista" id="bu-lista"></div>
+    <div class="bu-final" id="bu-final" hidden>
+      <span class="bu-etq" id="bu-final-etq"></span>
+      <h3 id="bu-final-h"></h3>
+      <p id="bu-final-txt"></p>
+    </div>
+    <button class="bu-boton" id="bu-boton" type="button" hidden></button>
+    <p class="bu-logrado" id="bu-logrado" hidden></p>
+  </div>
+</div>
 <div class="aviso" id="aviso" role="status" hidden></div>
 <canvas id="confeti" aria-hidden="true"></canvas>
 <canvas id="viaje" aria-hidden="true"></canvas>
@@ -2809,6 +3106,15 @@
     sticker: { etiqueta: "Mensaje misterioso", icono: svg(
       '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>' +
       '<path d="M10.2 9.2a1.8 1.8 0 1 1 2.6 1.6c-.5.3-.8.7-.8 1.2M12 14.2v.1"/>') },
+    nieve: { etiqueta: "Bola de nieve", icono: svg(
+      '<circle cx="12" cy="10" r="6.5"/><path d="M8.5 18.2h7l-.8 2.3H9.3z"/>' +
+      '<path d="M12 6.6v5.2M9.8 7.9l4.4 2.6M14.2 7.9l-4.4 2.6"/>') },
+    helado: { etiqueta: "Sorpresa dulce", icono: svg(
+      '<path d="M8 11.5h8L12 21z"/><path d="M6.8 11.5a5.2 5.2 0 0 1 10.4 0"/>' +
+      '<path d="M9.4 7a3 3 0 0 1 5.2 0"/><path d="M9.8 14h4.4"/>') },
+    buscar: { etiqueta: "Búsqueda del tesoro", icono: svg(
+      '<circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5.3 5.3"/>' +
+      '<path d="M10.5 13.3s-2.2-1.3-2.2-2.8a1.3 1.3 0 0 1 2.2-.8 1.3 1.3 0 0 1 2.2.8c0 1.5-2.2 2.8-2.2 2.8z"/>') },
   };
   document.querySelectorAll("[data-icono]").forEach((el) => { el.innerHTML = TIPOS[el.dataset.icono].icono; });
   // Orden desordenado, como un calendario de adviento de verdad
@@ -3028,6 +3334,9 @@
       else if (tipo === "cerca") abrirCerca(n);
       else if (tipo === "abrazo") abrirAbrazo(n);
       else if (tipo === "doomsday") abrirDoomsday(n);
+      else if (tipo === "nieve") abrirNieve(n);
+      else if (tipo === "helado") abrirHelado(n);
+      else if (tipo === "buscar") abrirBusqueda(n);
       else if (primera && tipo === "fisico") desenvolver(n);
       else if (primera && tipo === "vale") rascar(n);
       else mostrar(n, !yaAbierta);
@@ -4471,6 +4780,666 @@
     $("ab-sonido").setAttribute("aria-label", abz.sonido ? "Silenciar sonido" : "Activar sonido");
   };
   $("ab-sonido").addEventListener("pointerdown", (e) => e.stopPropagation());
+
+  /* ---------- Día 17: la bola de nieve ---------- */
+  const ni = { dia: 0, texto: "", hecho: false, agitando: false, presionando: false, agito: false, revelado: false,
+    raf: 0, pararTimer: 0, copos: [], ultimo: 0, paradoEn: 0, cx: null, cvW: 0, cvH: 0, dpr: 1 };
+  const niLlave = () => "adviento-nieve-" + ni.dia;
+  const niSuelo = (x, W, H) => H * (0.84 - 0.095 * Math.sin(Math.PI * Math.min(1, Math.max(0, x / W))));
+
+  function niGuia(txt, sub) {
+    const g = $("ni-guia"); g.textContent = txt || "";
+    if (sub) { const s = document.createElement("small"); s.textContent = sub; g.append(s); }
+  }
+
+  function niAjustar() {
+    const cv = $("ni-canvas"), r = cv.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    ni.dpr = Math.min(devicePixelRatio || 1, 2);
+    ni.cvW = r.width; ni.cvH = r.height;
+    cv.width = Math.round(r.width * ni.dpr); cv.height = Math.round(r.height * ni.dpr);
+    ni.cx = cv.getContext("2d"); ni.cx.setTransform(ni.dpr, 0, 0, ni.dpr, 0, 0);
+  }
+
+  function niColocar() {
+    const W = ni.cvW, H = ni.cvH;
+    for (const c of ni.copos) {
+      c.x = W * (0.2 + Math.random() * 0.6);
+      c.y = niSuelo(c.x, W, H) + c.capa;
+      c.vx = 0; c.vy = 0; c.reposo = true;
+    }
+  }
+
+  function niCrearCopos() {
+    const W = ni.cvW || 300, H = ni.cvH || 300;
+    ni.copos = Array.from({ length: 130 }, () => ({
+      x: 0, y: 0, vx: 0, vy: 0, r: 0.9 + Math.pow(Math.random(), 1.6) * 2.2,
+      capa: Math.random() * H * 0.05, fase: Math.random() * Math.PI * 2, reposo: true,
+    }));
+    niColocar();
+  }
+
+  function niPintar() {
+    const cx = ni.cx; if (!cx || !ni.cvW) return;
+    const W = ni.cvW, H = ni.cvH, U = W / 300, TAU = Math.PI * 2;
+    cx.clearRect(0, 0, W, H);
+    let g = cx.createRadialGradient(W * 0.4, H * 0.3, W * 0.06, W * 0.5, H * 0.5, W * 0.74);
+    g.addColorStop(0, "#3d5cad"); g.addColorStop(0.5, "#1b2b5c"); g.addColorStop(1, "#070d24");
+    cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    const estrellas = [[40, 78], [58, 52], [84, 40], [116, 50], [142, 34], [186, 40], [214, 60], [252, 92], [268, 130], [30, 128], [46, 168], [258, 168]];
+    estrellas.forEach(([x, y], i) => {
+      cx.globalAlpha = 0.35 + ((i * 29) % 5) / 10;
+      cx.fillStyle = i % 4 === 0 ? "#ffe7a8" : "#ffffff";
+      cx.beginPath(); cx.arc(x * U, y * U, (i % 3 === 0 ? 1.7 : 1.1) * U, 0, TAU); cx.fill();
+    });
+    cx.globalAlpha = 1;
+    // luna
+    cx.save(); cx.shadowColor = "rgba(255,226,150,.85)"; cx.shadowBlur = 18 * U;
+    cx.fillStyle = "#ffe7a8"; cx.beginPath(); cx.arc(222 * U, 90 * U, 16 * U, 0, TAU); cx.fill(); cx.restore();
+    cx.fillStyle = "rgba(30,46,96,.78)"; cx.beginPath(); cx.arc(229 * U, 84 * U, 14 * U, 0, TAU); cx.fill();
+    // pino nevado
+    const pino = (x0, base) => {
+      cx.fillStyle = "#6b4426"; cx.fillRect((x0 - 3) * U, (base - 12) * U, 6 * U, 14 * U);
+      const capa = (top, half, bottom, col) => {
+        cx.fillStyle = col; cx.beginPath(); cx.moveTo(x0 * U, top * U);
+        cx.lineTo((x0 - half) * U, bottom * U); cx.lineTo((x0 + half) * U, bottom * U); cx.closePath(); cx.fill();
+      };
+      capa(base - 46, 21, base - 16, "#1f5b47");
+      capa(base - 60, 18, base - 34, "#247056");
+      capa(base - 74, 14, base - 50, "#2b8064");
+      cx.fillStyle = "rgba(240,247,255,.94)";
+      const nieve = (top, half, bottom) => {
+        cx.beginPath(); cx.moveTo(x0 * U, top * U);
+        cx.lineTo((x0 - half) * U, bottom * U); cx.lineTo((x0 - half * 0.35) * U, (bottom - 5) * U);
+        cx.lineTo(x0 * U, (bottom - 2) * U); cx.lineTo((x0 + half * 0.45) * U, (bottom - 5) * U);
+        cx.lineTo((x0 + half) * U, bottom * U); cx.closePath(); cx.fill();
+      };
+      nieve(base - 74, 14, base - 50); nieve(base - 60, 18, base - 34); nieve(base - 46, 21, base - 16);
+    };
+    pino(88, 236);
+    // casita
+    cx.fillStyle = "#7a4b32"; cx.fillRect(170 * U, 188 * U, 64 * U, 44 * U);
+    cx.strokeStyle = "rgba(0,0,0,.18)"; cx.lineWidth = 1.2 * U;
+    for (let y = 200; y < 232; y += 11) { cx.beginPath(); cx.moveTo(170 * U, y * U); cx.lineTo(234 * U, y * U); cx.stroke(); }
+    cx.fillStyle = "#5b3522"; cx.beginPath(); cx.moveTo(160 * U, 190 * U); cx.lineTo(202 * U, 158 * U); cx.lineTo(244 * U, 190 * U); cx.closePath(); cx.fill();
+    cx.fillStyle = "#eef5ff"; cx.beginPath(); cx.moveTo(202 * U, 154 * U); cx.lineTo(156 * U, 188 * U);
+    cx.quadraticCurveTo(176 * U, 186 * U, 189 * U, 178 * U); cx.quadraticCurveTo(200 * U, 172 * U, 212 * U, 178 * U);
+    cx.quadraticCurveTo(228 * U, 188 * U, 248 * U, 188 * U); cx.closePath(); cx.fill();
+    // chimenea
+    cx.fillStyle = "#8a5a3c"; cx.fillRect(222 * U, 164 * U, 9 * U, 18 * U);
+    cx.fillStyle = "#eef5ff"; cx.beginPath(); cx.ellipse(226.5 * U, 163 * U, 7 * U, 3.4 * U, 0, 0, TAU); cx.fill();
+    // puerta
+    cx.fillStyle = "#3d2415"; cx.beginPath(); cx.moveTo(194 * U, 232 * U); cx.lineTo(194 * U, 208 * U);
+    cx.quadraticCurveTo(202 * U, 199 * U, 210 * U, 208 * U); cx.lineTo(210 * U, 232 * U); cx.closePath(); cx.fill();
+    cx.fillStyle = "#f2c66d"; cx.beginPath(); cx.arc(207 * U, 220 * U, 1.6 * U, 0, TAU); cx.fill();
+    // ventana encendida
+    cx.save(); cx.shadowColor = "rgba(255,200,90,.9)"; cx.shadowBlur = 12 * U;
+    cx.fillStyle = "#ffd98a"; cx.fillRect(216 * U, 204 * U, 12 * U, 12 * U); cx.restore();
+    cx.strokeStyle = "#7a4b32"; cx.lineWidth = 1.4 * U;
+    cx.beginPath(); cx.moveTo(222 * U, 204 * U); cx.lineTo(222 * U, 216 * U); cx.moveTo(216 * U, 210 * U); cx.lineTo(228 * U, 210 * U); cx.stroke();
+    // nieve del suelo
+    cx.beginPath(); cx.moveTo(0, H);
+    for (let x = 0; x <= W; x += W / 24) cx.lineTo(x, niSuelo(x, W, H));
+    cx.lineTo(W, H); cx.closePath();
+    const sg = cx.createLinearGradient(0, H * 0.72, 0, H);
+    sg.addColorStop(0, "#f2f7ff"); sg.addColorStop(0.5, "#dbe8ff"); sg.addColorStop(1, "#a9c1ef");
+    cx.fillStyle = sg; cx.fill();
+    cx.strokeStyle = "rgba(255,255,255,.75)"; cx.lineWidth = 2 * U;
+    cx.beginPath();
+    for (let x = 0; x <= W; x += W / 24) { const y = niSuelo(x, W, H); x ? cx.lineTo(x, y) : cx.moveTo(x, y); }
+    cx.stroke();
+    // copos
+    cx.fillStyle = "#ffffff";
+    for (const c of ni.copos) { cx.beginPath(); cx.arc(c.x, c.y, c.r * U, 0, TAU); cx.fill(); }
+  }
+
+  function niPaso(t) {
+    if ($("ni-velo").hidden) { ni.raf = 0; return; }
+    if (!ni.ultimo) ni.ultimo = t;
+    const dt = Math.min(34, Math.max(8, t - ni.ultimo)); ni.ultimo = t;
+    const W = ni.cvW, H = ni.cvH, k = dt / 16.67;
+    if (ni.agitando) {
+      ni.paradoEn = 0;
+      for (const c of ni.copos) {
+        c.reposo = false;
+        const dx = W / 2 - c.x, dy = H * 0.44 - c.y;
+        c.vx += ((Math.random() - 0.5) * 2.7 + dx * 0.0011) * k;
+        c.vy += ((Math.random() - 0.5) * 2.3 + dy * 0.0011 - 0.32) * k;
+      }
+    } else if (!ni.paradoEn) ni.paradoEn = t;
+    let quietos = 0;
+    for (const c of ni.copos) {
+      if (ni.agitando) { c.vx *= 0.985; c.vy *= 0.985; }
+      else {
+        c.vy += 0.06 * k;
+        c.vx += Math.sin(t / 640 + c.fase) * 0.02 * k;
+        c.vx *= 0.972; c.vy *= 0.976;
+      }
+      c.x += c.vx * k; c.y += c.vy * k;
+      const dx = c.x - W / 2, dy = c.y - H / 2, dist = Math.hypot(dx, dy) || 1, lim = W / 2 - c.r - 1;
+      if (dist > lim) {
+        const nx = dx / dist, ny = dy / dist;
+        c.x = W / 2 + nx * lim; c.y = H / 2 + ny * lim;
+        const vn = c.vx * nx + c.vy * ny;
+        if (vn > 0) { c.vx -= 1.5 * vn * nx; c.vy -= 1.5 * vn * ny; }
+      }
+      const piso = niSuelo(c.x, W, H) + c.capa;
+      if (c.y > piso && c.vy >= 0) {
+        c.y = piso;
+        if (ni.agitando) { c.vy = -Math.abs(c.vy) * 0.45 - 0.35; c.vx += (Math.random() - 0.5) * 1.3; }
+        else {
+          c.vy *= -0.16; c.vx *= 0.55;
+          if (Math.abs(c.vy) < 0.15) { c.vy = 0; c.reposo = true; }
+        }
+      }
+      if (!ni.agitando && (c.reposo || (Math.abs(c.vx) + Math.abs(c.vy) < 0.32 && c.y > piso - 5))) quietos++;
+    }
+    niPintar();
+    if (!ni.agitando && ni.agito && !ni.revelado && ni.paradoEn) {
+      const espera = t - ni.paradoEn;
+      if ((espera > 650 && quietos >= ni.copos.length * 0.82) || espera > 2400) { ni.raf = 0; niRevelar(); return; }
+    }
+    if (ni.revelado && !ni.agitando) { ni.raf = 0; return; }
+    ni.raf = requestAnimationFrame(niPaso);
+  }
+
+  function niRevelar() {
+    if (ni.revelado) return;
+    ni.revelado = true;
+    $("ni-globo").classList.add("revelado");
+    $("ni-mensaje").classList.add("mostrar");
+    $("ni-otra").hidden = false;
+    const v = $("ni-vale");
+    v.hidden = false; void v.offsetWidth; v.classList.add("mostrar");
+    const s = $("ni-sello"); s.classList.remove("bk-fijo", "bk-pum"); void s.offsetWidth; s.classList.add("bk-pum");
+    niGuia("La nieve ya se asentó ❄️", "¿La agitas otra vez?");
+    if (!ni.hecho) { ni.hecho = true; try { localStorage.setItem(niLlave(), "1"); } catch {} }
+    if (!reducido) confeti();
+    sonido("campanas"); vibrar([30, 30, 60]);
+  }
+
+  function niMostrarFinal() {
+    ni.revelado = true;
+    $("ni-globo").classList.add("revelado");
+    $("ni-mensaje").classList.add("mostrar");
+    $("ni-otra").hidden = false;
+    const v = $("ni-vale"); v.hidden = false; v.classList.add("mostrar");
+    $("ni-sello").classList.add("bk-fijo");
+  }
+
+  function niAmbiente() {
+    const capa = $("ni-copos"); if (capa.childElementCount) return;
+    const glifos = ["❄", "❅", "❆", "•"];
+    for (let i = 0; i < 16; i++) {
+      const c = document.createElement("i");
+      c.textContent = glifos[i % glifos.length];
+      c.style.left = (Math.random() * 96).toFixed(1) + "%";
+      c.style.fontSize = (9 + Math.random() * 13).toFixed(0) + "px";
+      c.style.animationDuration = (11 + Math.random() * 15).toFixed(1) + "s";
+      c.style.animationDelay = (-Math.random() * 24).toFixed(1) + "s";
+      c.style.setProperty("--dx", ((Math.random() - 0.5) * 120).toFixed(0) + "px");
+      c.style.opacity = (0.35 + Math.random() * 0.45).toFixed(2);
+      capa.append(c);
+    }
+  }
+
+  function niEmpezarAgitar() {
+    if ($("ni-velo").hidden) return;
+    if (reducido) { niRevelar(); return; }
+    if (!ni.agitando) {
+      ni.agitando = true; ni.agito = true; ni.paradoEn = 0;
+      if (ni.revelado) {
+        ni.revelado = false;
+        $("ni-globo").classList.remove("revelado");
+        $("ni-mensaje").classList.remove("mostrar");
+        const v = $("ni-vale"); v.classList.remove("mostrar"); v.hidden = true;
+        $("ni-otra").hidden = true;
+        $("ni-sello").classList.remove("bk-pum", "bk-fijo");
+      }
+      $("ni-globo").classList.add("agitando");
+      niGuia(ni.texto, "¡más fuerte!");
+      for (const c of ni.copos) c.reposo = false;
+    }
+    if (!ni.raf) { ni.ultimo = 0; ni.raf = requestAnimationFrame(niPaso); }
+  }
+
+  function niPararAgitar() {
+    if (!ni.agitando) return;
+    ni.agitando = false;
+    $("ni-globo").classList.remove("agitando");
+    if (!ni.revelado) niGuia("Deja que la nieve se asiente…", "shhh…");
+  }
+
+  function niSacudida() {
+    if ($("ni-velo").hidden) return;
+    if (reducido) { niRevelar(); return; }
+    niEmpezarAgitar();
+    clearTimeout(ni.pararTimer);
+    ni.pararTimer = setTimeout(() => { if (!ni.presionando) niPararAgitar(); }, 280);
+  }
+
+  function abrirNieve(n) {
+    const d = DATOS[n] || {};
+    ni.dia = n; ni.texto = d.texto || "Agítala con el dedo…";
+    $("ni-h").textContent = d.titulo || "Nuestra bola de nieve";
+    $("ni-mensaje").textContent = d.mensaje || "Te amo un poquito mucho,\nmi niña hermosa. ❄️💙";
+    const v = d.vale || {};
+    $("ni-vale-sup").textContent = v.sup || "★ VALE ESPECIAL · VALE POR ★";
+    $("ni-vale-em").textContent = v.emoji || "🧸";
+    $("ni-vale-titulo").textContent = v.titulo || "Una tarde de solo nosotros";
+    $("ni-vale-txt").textContent = v.texto || "Media hora de abrazo, charla y cero celulares. Con mantita obligatoria.";
+    $("ni-vale-valido").textContent = v.valido || "VÁLIDO: CUANDO TÚ QUIERAS";
+    $("ni-vale-num").textContent = v.num || ("N.º " + String(n).padStart(2, "0"));
+    $("ni-vale-firma").textContent = v.firma || "Con amor, tu novio";
+
+    $("ni-velo").hidden = false;
+    $("principal").inert = true;
+    document.body.style.overflow = "hidden";
+    cancelAnimationFrame(ni.raf); ni.raf = 0; clearTimeout(ni.pararTimer);
+    ni.agitando = false; ni.presionando = false; ni.agito = false; ni.revelado = false; ni.paradoEn = 0; ni.ultimo = 0;
+    $("ni-globo").classList.remove("agitando", "revelado");
+    $("ni-mensaje").classList.remove("mostrar");
+    const vc = $("ni-vale"); vc.classList.remove("mostrar"); vc.hidden = true;
+    $("ni-sello").classList.remove("bk-pum", "bk-fijo");
+    $("ni-otra").hidden = true;
+    niAmbiente();
+    niAjustar(); niCrearCopos(); niPintar();
+    let hecho = false; try { hecho = localStorage.getItem(niLlave()) === "1"; } catch {}
+    ni.hecho = hecho;
+    if (hecho) {
+      niMostrarFinal();
+      niGuia("La nieve ya se asentó ❄️", "¿La agitas otra vez?");
+    } else if (reducido) {
+      niRevelar();
+    } else {
+      niGuia(ni.texto, "toca la bola o agita tu celular");
+      $("ni-globo").focus({ preventScroll: true });
+    }
+  }
+
+  function cerrarNieve() {
+    cancelAnimationFrame(ni.raf); ni.raf = 0; clearTimeout(ni.pararTimer);
+    ni.agitando = false; ni.presionando = false;
+    $("ni-globo").classList.remove("agitando");
+    $("ni-velo").hidden = true;
+    $("principal").inert = false;
+    document.body.style.overflow = "";
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+
+  $("ni-x").onclick = cerrarNieve;
+  $("ni-globo").addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    try { $("ni-globo").setPointerCapture?.(e.pointerId); } catch {}
+    ni.presionando = true; clearTimeout(ni.pararTimer); niEmpezarAgitar();
+  });
+  const niSoltar = () => { if (!ni.presionando) return; ni.presionando = false; niPararAgitar(); };
+  window.addEventListener("pointerup", niSoltar);
+  window.addEventListener("pointercancel", niSoltar);
+  window.addEventListener("blur", () => { ni.presionando = false; niPararAgitar(); });
+  $("ni-globo").addEventListener("contextmenu", (e) => e.preventDefault());
+  $("ni-globo").addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    if (e.repeat) return;
+    niEmpezarAgitar();
+    clearTimeout(ni.pararTimer);
+    ni.pararTimer = setTimeout(() => { if (!ni.presionando) niPararAgitar(); }, 750);
+  });
+  $("ni-otra").onclick = () => {
+    niEmpezarAgitar();
+    clearTimeout(ni.pararTimer);
+    ni.pararTimer = setTimeout(() => { if (!ni.presionando) niPararAgitar(); }, 750);
+  };
+  let niUltA = null, niUltT = 0;
+  window.addEventListener("devicemotion", (e) => {
+    if ($("ni-velo").hidden) return;
+    const a = e.accelerationIncludingGravity || e.acceleration; if (!a) return;
+    const t = performance.now(); if (t - niUltT < 55) return;
+    if (niUltA) {
+      const d = Math.abs((a.x || 0) - niUltA.x) + Math.abs((a.y || 0) - niUltA.y) + Math.abs((a.z || 0) - niUltA.z);
+      if (d > 24) niSacudida();
+    }
+    niUltA = { x: a.x || 0, y: a.y || 0, z: a.z || 0 }; niUltT = t;
+  }, { passive: true });
+  window.addEventListener("resize", () => {
+    if ($("ni-velo").hidden) return;
+    niAjustar(); niCrearCopos(); niPintar();
+  });
+
+  /* ---------- Día 18: el helado ---------- */
+  const he = { dia: 0, texto: "", hecho: false, revelado: false, lamidas: 0, porBola: [0, 0, 0], raf: 0, partes: [],
+    cx: null, cvW: 0, cvH: 0, dpr: 1 };
+  const heLlave = () => "adviento-helado-" + he.dia;
+  const HE_COLORES = ["#ff9dbb", "#f7c368", "#8fdec4"];
+  const HE_NOMBRES = ["fresa 🍓", "vainilla 🍦", "menta 🌿"];
+
+  function heGuia(txt, sub) {
+    const g = $("he-guia"); g.textContent = txt || "";
+    if (sub) { const s = document.createElement("small"); s.textContent = sub; g.append(s); }
+  }
+  function heBolas() { return [...document.querySelectorAll("#he-escena .he-bola")]; }
+
+  function heAjustar() {
+    const cv = $("he-canvas"), r = cv.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    he.dpr = Math.min(devicePixelRatio || 1, 2);
+    he.cvW = r.width; he.cvH = r.height;
+    cv.width = Math.round(r.width * he.dpr); cv.height = Math.round(r.height * he.dpr);
+    he.cx = cv.getContext("2d"); he.cx.setTransform(he.dpr, 0, 0, he.dpr, 0, 0);
+  }
+
+  function heParticula(x, y, color, fuerza) {
+    he.partes.push({ x, y, vx: (Math.random() - 0.5) * 5 * fuerza, vy: -Math.random() * 2.6 * fuerza,
+      r: 1.4 + Math.random() * 2.5, color, vida: 1 });
+  }
+
+  function heMover() {
+    if ($("he-velo").hidden) { he.raf = 0; he.partes = []; return; }
+    const cx = he.cx;
+    if (cx) {
+      cx.clearRect(0, 0, he.cvW, he.cvH);
+      for (let i = he.partes.length - 1; i >= 0; i--) {
+        const p = he.partes[i];
+        p.vy += 0.26; p.x += p.vx; p.y += p.vy; p.vida -= 0.022;
+        if (p.vida <= 0 || p.y > he.cvH + 8) { he.partes.splice(i, 1); continue; }
+        cx.globalAlpha = Math.max(0, Math.min(1, p.vida));
+        cx.fillStyle = p.color;
+        cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, Math.PI * 2); cx.fill();
+      }
+      cx.globalAlpha = 1;
+    }
+    he.raf = he.partes.length ? requestAnimationFrame(heMover) : 0;
+  }
+
+  function heGoteo(x, y, color) {
+    const escena = $("he-escena");
+    const d = document.createElement("i");
+    d.className = "he-goteo";
+    d.style.left = x + "px"; d.style.top = y + "px"; d.style.background = color;
+    d.style.height = (10 + Math.random() * 12).toFixed(0) + "px";
+    d.style.setProperty("--dy", (he.cvH * (0.16 + Math.random() * 0.12)).toFixed(0) + "px");
+    d.addEventListener("animationend", () => d.remove());
+    escena.append(d);
+  }
+
+  function heCharca(i) {
+    const c = document.createElement("i");
+    c.className = "he-charca";
+    c.style.left = [38, 50, 62][i] + "%";
+    const col = HE_COLORES[i];
+    c.style.background = "radial-gradient(ellipse at 45% 40%, rgba(255,255,255,.55) 0%, " + col + " 45%, " + col + "cc 100%)";
+    $("he-escena").append(c);
+  }
+
+  function heLamer(i) {
+    if ($("he-velo").hidden || he.revelado) return;
+    const b = heBolas()[i]; if (!b || b.classList.contains("he-derretida")) return;
+    he.porBola[i]++; he.lamidas++;
+    const n = he.porBola[i];
+    const e = $("he-escena").getBoundingClientRect(), r = b.getBoundingClientRect();
+    const x = r.left - e.left + r.width / 2, y = r.top - e.top + r.height * 0.62;
+    for (let k = 0; k < 13; k++) heParticula(x + (Math.random() - 0.5) * r.width * 0.55, y + (Math.random() - 0.5) * 10, HE_COLORES[i], 1);
+    heGoteo(x, r.top - e.top + r.height * 0.72, HE_COLORES[i]);
+    if (Math.random() < 0.75) heGoteo(x + (Math.random() - 0.5) * r.width * 0.5, r.top - e.top + r.height * 0.75, HE_COLORES[i]);
+    if (!he.raf) he.raf = requestAnimationFrame(heMover);
+    b.classList.remove("he-m1", "he-m2");
+    if (n >= 3) { b.classList.add("he-derretida"); heCharca(i); sonido("pop"); }
+    else { b.classList.add(n === 1 ? "he-m1" : "he-m2"); sonido("raspar"); }
+    vibrar(12);
+    const puntos = $("he-medidor").children;
+    if (puntos[i * 3 + n - 1]) puntos[i * 3 + n - 1].classList.add("on");
+    if (he.lamidas >= 9) {
+      heGuia("¡Se derritió todo! 🫠", "");
+      setTimeout(heRevelar, 420);
+    } else {
+      const falta = 9 - he.lamidas;
+      heGuia("¡Rico! " + he.lamidas + " de 9 lamidas 🍦",
+        he.porBola[i] >= 3 ? "esa ya está… sigue con otra" : "sigue con la de " + HE_NOMBRES[i] + (falta === 1 ? " · ¡solo falta una!" : ""));
+    }
+  }
+
+  function heRevelar() {
+    if (he.revelado || $("he-velo").hidden) return;
+    he.revelado = true;
+    $("he-escena").classList.add("he-completo");
+    $("he-mensaje").classList.add("mostrar");
+    $("he-otra").hidden = false;
+    const p = $("he-premio"); p.hidden = false; void p.offsetWidth; p.classList.add("mostrar");
+    heGuia("Se derritió todo… ¡y te ganaste un helado! 🍦", "¿La vuelves a congelar?");
+    if (!he.hecho) { he.hecho = true; try { localStorage.setItem(heLlave(), "1"); } catch {} }
+    if (!reducido) confeti();
+    sonido("campanas"); vibrar([30, 30, 60]);
+  }
+
+  function hePonerTodo() {
+    he.porBola = [3, 3, 3]; he.lamidas = 9; he.revelado = true;
+    heBolas().forEach((b, i) => {
+      b.classList.remove("he-m1", "he-m2"); b.classList.add("he-derretida"); heCharca(i);
+    });
+    [...$("he-medidor").children].forEach((p) => p.classList.add("on"));
+    $("he-escena").classList.add("he-completo");
+    $("he-mensaje").classList.add("mostrar");
+    $("he-otra").hidden = false;
+    const p = $("he-premio"); p.hidden = false; p.classList.add("mostrar");
+  }
+
+  function heReiniciar() {
+    heBolas().forEach((b) => b.classList.remove("he-m1", "he-m2", "he-derretida"));
+    document.querySelectorAll("#he-escena .he-charca, #he-escena .he-goteo").forEach((n) => n.remove());
+    [...$("he-medidor").children].forEach((p) => p.classList.remove("on"));
+    he.lamidas = 0; he.porBola = [0, 0, 0]; he.revelado = false; he.partes = [];
+    cancelAnimationFrame(he.raf); he.raf = 0;
+    if (he.cx) he.cx.clearRect(0, 0, he.cvW, he.cvH);
+    $("he-escena").classList.remove("he-completo");
+    $("he-mensaje").classList.remove("mostrar");
+    $("he-otra").hidden = true;
+    const vc = $("he-premio"); vc.classList.remove("mostrar"); vc.hidden = true;
+    heGuia(he.texto, "3 bolas · 3 lamidas cada una");
+    vibrar(10);
+    $("he-escena").focus({ preventScroll: true });
+  }
+
+  function abrirHelado(n) {
+    const d = DATOS[n] || {};
+    he.dia = n; he.texto = d.texto || "Toca el helado para lamerlo…";
+    $("he-h").textContent = d.titulo || "Un helado para ti";
+    $("he-mensaje").textContent = d.mensaje || "Te amo un poquito mucho,\nmi niña hermosa. 🍦💙";
+    const p = d.premio || {};
+    $("he-premio-em").textContent = p.emoji || "🍦";
+    $("he-premio-etq").textContent = p.etiqueta || "¡PREMIO DESBLOQUEADO!";
+    $("he-premio-titulo").textContent = p.titulo || "Te ganaste un helado 🍦";
+    $("he-premio-txt").textContent = p.texto || "Uno de verdad, de los que se comen: te lo voy a llevar yo. 💙";
+    $("he-premio-pie").textContent = p.pie || "Con amor, tu novio";
+
+    $("he-velo").hidden = false;
+    $("principal").inert = true;
+    document.body.style.overflow = "hidden";
+    cancelAnimationFrame(he.raf); he.raf = 0; he.partes = [];
+    heBolas().forEach((b) => b.classList.remove("he-m1", "he-m2", "he-derretida"));
+    document.querySelectorAll("#he-escena .he-charca, #he-escena .he-goteo").forEach((x) => x.remove());
+    [...$("he-medidor").children].forEach((p) => p.classList.remove("on"));
+    he.lamidas = 0; he.porBola = [0, 0, 0]; he.revelado = false;
+    $("he-escena").classList.remove("he-completo");
+    $("he-mensaje").classList.remove("mostrar");
+    const pc = $("he-premio"); pc.classList.remove("mostrar"); pc.hidden = true;
+    $("he-otra").hidden = true;
+    let hecho = false; try { hecho = localStorage.getItem(heLlave()) === "1"; } catch {}
+    he.hecho = hecho;
+    heAjustar();
+    if (he.cx) he.cx.clearRect(0, 0, he.cvW, he.cvH);
+    if (hecho || reducido) {
+      hePonerTodo();
+      heGuia("Se derritió todo… ¡y te ganaste un helado! 🍦", "¿La vuelves a congelar?");
+    } else {
+      heGuia(he.texto, "3 bolas · 3 lamidas cada una");
+      $("he-escena").focus({ preventScroll: true });
+    }
+  }
+
+  function cerrarHelado() {
+    cancelAnimationFrame(he.raf); he.raf = 0; he.partes = [];
+    if (he.cx) he.cx.clearRect(0, 0, he.cvW, he.cvH);
+    $("he-velo").hidden = true;
+    $("principal").inert = false;
+    document.body.style.overflow = "";
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+
+  $("he-x").onclick = cerrarHelado;
+  $("he-otra").onclick = heReiniciar;
+  function heSiguiente() {
+    for (let i = 0; i < 3; i++) {
+      if (he.porBola[i] < 3) { heLamer(i); return; }
+    }
+  }
+  $("he-escena").addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    const b = e.target.closest(".he-bola");
+    if (b) heLamer(+b.dataset.bola); else heSiguiente();
+  });
+  $("he-escena").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (!e.repeat) heSiguiente(); }
+    else if (e.key === "1" || e.key === "2" || e.key === "3") { e.preventDefault(); heLamer(+e.key - 1); }
+  });
+  document.addEventListener("keydown", (e) => {
+    if ($("he-velo").hidden) return;
+    if (e.key === "1" || e.key === "2" || e.key === "3") heLamer(+e.key - 1);
+  });
+  window.addEventListener("resize", () => { if (!$("he-velo").hidden) heAjustar(); });
+
+  /* ---------- Día 19: la búsqueda del tesoro ---------- */
+  const bu = { dia: 0, pistas: [], abiertas: 0, hecho: false, textoBoton: "¡Ya lo encontré! 🎁", textoLogrado: "¡Eso es mi niña hermosa! 💙" };
+  const buLlave = () => "adviento-buscar-" + bu.dia;
+
+  function buGuia(txt, sub) {
+    const g = $("bu-guia"); g.textContent = txt || "";
+    if (sub) { const s = document.createElement("small"); s.textContent = sub; g.append(s); }
+  }
+  function buGuardar() {
+    try { localStorage.setItem(buLlave(), JSON.stringify({ abiertas: bu.abiertas, hecho: bu.hecho })); } catch {}
+  }
+
+  function buActualizar() {
+    const total = bu.pistas.length;
+    [...$("bu-lista").children].forEach((b, i) => {
+      const abierta = i < bu.abiertas;
+      b.classList.toggle("abierta", abierta);
+      b.classList.toggle("bloqueada", i > bu.abiertas);
+      b.setAttribute("aria-expanded", abierta ? "true" : "false");
+      const c = b.querySelector(".bu-candado"); if (c) c.textContent = abierta ? "✓" : (i > bu.abiertas ? "🔒" : "✉️");
+    });
+    const completa = bu.abiertas >= total;
+    const fin = $("bu-final"), boton = $("bu-boton"), logrado = $("bu-logrado");
+    if (completa) {
+      if (fin.hidden) { fin.hidden = false; fin.classList.remove("mostrar"); void fin.offsetWidth; fin.classList.add("mostrar"); }
+      if (bu.hecho) {
+        boton.hidden = true;
+        logrado.hidden = false; logrado.textContent = bu.textoLogrado;
+      } else {
+        boton.hidden = false; boton.textContent = bu.textoBoton;
+        logrado.hidden = true;
+      }
+    } else {
+      fin.hidden = true; fin.classList.remove("mostrar");
+      boton.hidden = true; logrado.hidden = true;
+    }
+  }
+
+  function buPintarLista() {
+    const lista = $("bu-lista"); lista.innerHTML = "";
+    bu.pistas.forEach((pista, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "bu-pista";
+      b.innerHTML =
+        '<span class="bu-carta">' +
+          '<span class="bu-cara bu-frente">' +
+            '<span class="bu-num">' + (i + 1) + '</span>' +
+            '<span class="bu-cuerpo"><b>Pista ' + (i + 1) + '</b><span class="bu-sub">' +
+              (i === 0 ? "Toca para abrirla" : "Ábrela cuando estés lista") + '</span></span>' +
+            '<span class="bu-candado" aria-hidden="true">✉️</span>' +
+          '</span>' +
+          '<span class="bu-cara bu-atras"><span class="bu-txt"></span></span>' +
+        '</span>';
+      b.querySelector(".bu-txt").textContent = pista;
+      b.addEventListener("click", () => buAbrir(i));
+      lista.append(b);
+    });
+    buActualizar();
+  }
+
+  function buAbrir(i) {
+    if (bu.hecho) return;
+    const btn = $("bu-lista").children[i]; if (!btn) return;
+    if (i > bu.abiertas) {
+      btn.classList.remove("temblor"); void btn.offsetWidth; btn.classList.add("temblor");
+      return;
+    }
+    if (i < bu.abiertas) return;
+    bu.abiertas++; buGuardar(); buActualizar();
+    sonido("rasgar"); vibrar(12);
+    if (bu.abiertas < bu.pistas.length) {
+      buGuia("Pista " + bu.abiertas + " de " + bu.pistas.length, "toca la siguiente nota");
+    } else {
+      buGuia("¡Última pista! Ahora sí… a buscar 👀", "tu regalo te espera");
+      setTimeout(() => { if (!$("bu-velo").hidden) sonido("campanas"); }, 520);
+    }
+  }
+
+  function buEncontrado() {
+    if (bu.hecho) return;
+    bu.hecho = true; buGuardar();
+    if (!reducido) confeti();
+    sonido("campanas"); vibrar([30, 30, 60]);
+    $("bu-boton").hidden = true;
+    const l = $("bu-logrado"); l.hidden = false; l.textContent = bu.textoLogrado;
+    buGuia("¡Lo encontraste! 🎁", "Disfrútalo mucho, mi amor");
+  }
+
+  function abrirBusqueda(n) {
+    const d = DATOS[n] || {};
+    bu.dia = n;
+    bu.pistas = Array.isArray(d.pistas) && d.pistas.length
+      ? d.pistas.map((p) => String(p))
+      : ["Está dentro de la casa, en un lugar seguro 🙈", "Busca donde guardas las fotos de nosotros 📸"];
+    bu.textoBoton = d.boton || "¡Ya lo encontré! 🎁";
+    bu.textoLogrado = d.despues || "¡Eso es mi niña hermosa! 💙";
+    $("bu-paso").textContent = "Misión de hoy · día " + n;
+    $("bu-h").textContent = d.titulo || "Busca tu regalo";
+    const fin = d.final || {};
+    $("bu-final-etq").textContent = fin.etiqueta || "¡TU REGALO ESTÁ AQUÍ!";
+    $("bu-final-h").textContent = fin.titulo || bu.pistas[bu.pistas.length - 1];
+    $("bu-final-txt").textContent = fin.texto || "";
+    let guardado = null; try { guardado = JSON.parse(localStorage.getItem(buLlave()) || "null"); } catch {}
+    bu.abiertas = Math.min(bu.pistas.length, Math.max(0, +(guardado && guardado.abiertas) || 0));
+    bu.hecho = !!(guardado && guardado.hecho);
+    buPintarLista();
+    $("bu-velo").hidden = false;
+    $("principal").inert = true;
+    document.body.style.overflow = "hidden";
+    if (bu.hecho) buGuia("¡Lo encontraste! 🎁", "Disfrútalo mucho, mi amor");
+    else if (bu.abiertas >= bu.pistas.length) buGuia("¡Última pista! Ahora sí… a buscar 👀", "tu regalo te espera");
+    else buGuia(d.texto || "Tu regalo de hoy está escondido en la casa. Abre las pistas una por una.",
+      bu.abiertas ? "Pista " + bu.abiertas + " de " + bu.pistas.length : "toca la primera nota para empezar");
+    const sig = $("bu-lista").children[Math.min(bu.abiertas, bu.pistas.length - 1)];
+    if (sig) sig.focus({ preventScroll: true });
+  }
+
+  function cerrarBusqueda() {
+    $("bu-velo").hidden = true;
+    $("principal").inert = false;
+    document.body.style.overflow = "";
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+
+  $("bu-x").onclick = cerrarBusqueda;
+  $("bu-boton").onclick = buEncontrado;
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (!$("ni-velo").hidden) cerrarNieve();
+    else if (!$("he-velo").hidden) cerrarHelado();
+    else if (!$("bu-velo").hidden) cerrarBusqueda();
+  });
 
   /* ---------- Operación Doomsday: la saga de los días 13 a 16 ---------- */
   const DD_HEROES = {

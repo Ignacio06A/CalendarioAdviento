@@ -21,6 +21,9 @@
 //  tipo: "doomsday" -> saga de 4 capítulos (parte 1 transmisión, 2 test + credencial, 3 guantelete, 4 tiquete + carta)
 //                      campos: parte, agente, objetivo (ISO de la función),
 //                      funcion{pelicula,cine,fecha,hora,fechaISO,sala,fila,asientos,acompanante}, carta{titulo,parrafos,firma}
+//  tipo: "nieve"    -> bola de nieve: la agita y al asentarse sale mensaje + vale (mensaje, vale{emoji,titulo,texto,valido,firma})
+//  tipo: "helado"   -> helado de 3 bolas: 3 lamidas a cada una y al derretirse sale mensaje + premio (mensaje, premio{emoji,etiqueta,titulo,texto,pie})
+//  tipo: "buscar"   -> búsqueda del tesoro: pistas que se abren en orden y botón de "encontrado" (pistas[], final{etiqueta,titulo,texto}, boton, despues)
 //
 //  Opcionales en cualquier día:
 //    foto:   "dia5.jpg"            (guarda la imagen en la carpeta privado/fotos)
@@ -151,9 +154,33 @@ export const DIAS = [
       ],
       firma: "Te amo un poquito mucho,\nIgnacio",
     } },
-  { tipo: "vale",    titulo: "Vale por un paseo navideño", texto: "Salimos a ver luces y tomamos algo rico.", pausado: true },
-  { tipo: "fisico",  titulo: "Tu favorito", texto: "Busca el paquete número 18. Pista: donde dejas tu bolso.", pausado: true },
-  { tipo: "digital", titulo: "La primera impresión", texto: "Lo que pensé la primera vez que te vi fue...", pausado: true },
+  // Día 17: bola de nieve. La agita con el dedo (o sacudiendo el celular), la nieve se asienta y aparece el mensaje + vale.
+  { tipo: "nieve", titulo: "Nuestra bola de nieve ❄️",
+    texto: "Agítala con el dedo… cuando la nieve se asiente, aparecerá mi mensaje. 💙",
+    mensaje: "Te amo un poquito mucho,\nmi niña hermosa. ❄️💙",
+    vale: { emoji: "🧸", titulo: "Una tarde de solo nosotros", texto: "Media hora de abrazo, charla y cero celulares. Con mantita obligatoria.",
+      valido: "VÁLIDO: CUANDO TÚ QUIERAS", firma: "Con amor, tu novio" } },
+
+  // Día 18: helado. Toca cada bola 3 veces para lamerla; cuando se derrite aparece el mensaje + el premio (se ganó un helado de verdad).
+  { tipo: "helado", titulo: "Un helado para ti 🍦",
+    texto: "Lame el helado tocando cada bola… cuando se derrita, aparecerá mi mensaje. 💙",
+    mensaje: "Te amo un poquito mucho,\nmi niña hermosa. 🍦💙",
+    premio: { emoji: "🍦", etiqueta: "¡PREMIO DESBLOQUEADO!", titulo: "Te ganaste un helado 🍦",
+      texto: "Uno de verdad, de los que se comen: te lo voy a llevar yo",
+      pie: "Con amor, tu novio" } },
+
+  // Día 19: búsqueda del tesoro. El regalo está escondido en la casa; abre las pistas una por una.
+  { tipo: "buscar", titulo: "Busca tu regalo",
+    texto: "Hoy tu regalo no cabe en la pantalla… está escondido en algún lugar de la casa. Abre las pistas una por una. 🔍",
+    pistas: [
+      "Está dentro de la casa, en un lugar seguro 🙈",
+      "No está en la cocina ni en la sala… está cerca de tus recuerdos 💙",
+      "Está donde guardas las fotos de nosotros 📸",
+    ],
+    final: { etiqueta: "¡TU REGALO ESTÁ AHÍ!", titulo: "Donde guardas las fotos de nosotros 📸",
+      texto: "Ahí te espera tu sorpresa de hoy. Búscala con calma… y cuando la encuentres, cuéntame qué te parece" },
+    boton: "¡Ya lo encontré! 🎁",
+    despues: "¡Eso es mi niña hermosa! Espero que te guste y te funcione mi amor 💙" },
   { tipo: "vale",    titulo: "Vale por hornear galletas", texto: "Prometo lavar los platos después.", pausado: true },
   { tipo: "fisico",  titulo: "Un detalle para llevar", texto: "Busca el paquete número 21. Pista: en el árbol de Navidad.", pausado: true },
   { tipo: "digital", titulo: "Gracias", texto: "Gracias por...", pausado: true },
